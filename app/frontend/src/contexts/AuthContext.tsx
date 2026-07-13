@@ -97,20 +97,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setLoading(true);
       setError(null);
 
-      // First try the built-in Atoms Cloud auth (Google OIDC flow)
-      try {
-        const resp = await client.auth.me();
-        if (resp?.data) {
-          const base = resp.data as User;
-          const enriched = await enrichWithProfile(base);
-          setUser(enriched);
-          return;
-        }
-      } catch {
-        // Built-in auth not available, fall through
-      }
-
-      // Fall back to custom email/password JWT token in localStorage
+      // This app uses its own FastAPI backend with email/password JWT tokens
+      // stored in localStorage. The built-in Atoms Cloud auth (/api/v1/auth/me)
+      // is not wired up for this project and would 404, so we skip it.
       const token = localStorage.getItem('token');
       if (token) {
         const payload = decodeJwtPayload(token);
@@ -146,26 +135,19 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   const login = async () => {
-    try {
-      setError(null);
-      await client.auth.toLogin();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
-    }
+    // Email/password login is handled directly on the /login page via the
+    // custom FastAPI backend. This context method is kept as a no-op to
+    // preserve the AuthContext interface for any callers that still rely on
+    // it; navigation to /login should be done at the caller instead.
+    setError(null);
   };
 
   const logout = async () => {
     try {
       setError(null);
-      // Clear custom JWT token
+      // Clear custom JWT token issued by the FastAPI backend.
       localStorage.removeItem('token');
       localStorage.setItem('isLougOutManual', 'true');
-      // Also try built-in logout
-      try {
-        await client.auth.logout();
-      } catch {
-        // Ignore if built-in auth not available
-      }
       setUser(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Logout failed');
