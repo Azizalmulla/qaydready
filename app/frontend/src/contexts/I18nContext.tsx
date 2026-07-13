@@ -65,7 +65,7 @@ const EN: Dict = {
   'hero.headline2': 'Files XBRL by 2027.',
   'hero.headline3': 'Be Ready.',
   'hero.subtext':
-    "QaydReady is a filing preparation workspace for Kuwait's Qayd system. Enter your financial data, track every required field, and generate a Qayd-ready XBRL file — for accountant review before submission.",
+    'QaydReady turns the financial statements you already prepare into Qayd-ready XBRL files. Every required field checked before export — for accountant review, before submission.',
   'hero.ctaPrimary': 'See the Demo',
   'hero.ctaSecondary': 'Talk to Us About Your Firm',
 
@@ -84,13 +84,13 @@ const EN: Dict = {
   // ===================================================================
   // LANDING — Section 3: The Deadline
   // ===================================================================
-  'deadline.big1': '1 JAN 2027',
+  'deadline.big1': '1 January 2027',
   'deadline.small1':
     'XBRL filing becomes mandatory for every Kuwait entity.',
-  'deadline.big2': 'ALL ENTITIES',
+  'deadline.big2': 'All Entities',
   'deadline.small2':
     'No exceptions — every registered legal entity in Kuwait must file.',
-  'deadline.big3': '18 FIELDS',
+  'deadline.big3': '18 Fields',
   'deadline.small3':
     'Required per filing. QaydReady tracks every one.',
 
@@ -112,6 +112,9 @@ const EN: Dict = {
   'how.step4Title': 'Generate the XBRL File',
   'how.step4Body':
     'At 18/18, export a complete IFRS-tagged XBRL instance document, ready to upload to the Qayd portal.',
+  'how.checkTitle': 'Nothing Leaves Without a Check',
+  'how.checkBody':
+    "Every file is validated against all 18 required Qayd fields before export. If anything is missing, QaydReady tells you exactly what — and the XBRL file stays locked until it's complete.",
 
   // ===================================================================
   // LANDING — Section 5: Features (5 cards)
@@ -142,19 +145,20 @@ const EN: Dict = {
   'audience.firm.eyebrow': 'PRIMARY',
   'audience.firm.title': 'For Accounting Firms',
   'audience.firm.body':
-    'You file for dozens or hundreds of clients. QaydReady gives your firm one workspace for every client file, tracks readiness across your whole book, and generates every XBRL file your team needs before the deadline.',
-  'audience.firm.b1': 'Unlimited team members',
-  'audience.firm.b2': 'One workspace per client entity',
-  'audience.firm.b3': 'Firm-wide readiness dashboard',
-  'audience.firm.b4': 'Annual contract, billed per client file',
+    'Take the financial statements you already prepare — income statement, balance sheet, cash flows, equity, and notes — and turn them into a Qayd-ready XBRL file for every client you file for. Every file is checked against all 18 required fields before it leaves your firm, so you know it is complete before you submit it.',
+  'audience.firm.b1': 'Financial statements in, XBRL file out',
+  'audience.firm.b2': 'Every client entity in one workspace',
+  'audience.firm.b3': '18-point completeness check on every file',
+  'audience.firm.b4': 'Firm-wide readiness dashboard',
+  'audience.firm.b5': 'Unlimited team members',
   'audience.firm.cta': 'Book a Conversation',
   'audience.single.eyebrow': 'DIRECT FILER',
   'audience.single.title': 'For Companies Filing Directly',
   'audience.single.body':
-    'One company, one filing. Enter your audited figures, check your readiness, and download your XBRL file.',
-  'audience.single.b1': 'Single entity workspace',
-  'audience.single.b2': 'Same 18-point readiness check',
-  'audience.single.b3': 'Same XBRL export',
+    'Enter your audited financial statements and QaydReady converts them into a Qayd-ready XBRL file — with the same completeness check applied before you download it.',
+  'audience.single.b1': 'Financial statements in, XBRL file out',
+  'audience.single.b2': 'Single entity workspace',
+  'audience.single.b3': 'Same 18-point completeness check',
   'audience.single.cta': 'Prepare a Single Filing',
 
   // ===================================================================
@@ -171,11 +175,11 @@ const EN: Dict = {
     'Founding partner pricing is available for a limited number of firms for the first filing season.',
   'pricing.firm.cta': 'Request Firm Pricing',
   'pricing.single.eyebrow': 'SINGLE FILING',
-  'pricing.single.price': 'KWD 199',
-  'pricing.single.period': '/ filing',
+  'pricing.single.title': 'Single Filing',
   'pricing.single.b1': 'One entity. One fiscal year.',
   'pricing.single.b2': 'Full 18-point readiness check.',
   'pricing.single.b3': 'XBRL file download.',
+  'pricing.single.launchNote': 'Pricing announced at launch.',
   'pricing.single.cta': 'Coming Soon',
 
   // ===================================================================
@@ -843,7 +847,7 @@ const AR: Dict = {
   'hero.headline2': 'تُقدّم XBRL بحلول 2027.',
   'hero.headline3': 'كن جاهزاً.',
   'hero.subtext':
-    'QaydReady هي مساحة عمل لإعداد الملفات لمنظومة قيد الكويتية. أدخل بياناتك المالية، تتبع كل حقل مطلوب، وأنشئ ملف XBRL جاهزاً لقيد — لمراجعة المحاسب قبل التقديم.',
+    'تُحوّل QaydReady القوائم المالية التي تُعدّها فعلاً إلى ملفات XBRL جاهزة لقيد. يتم فحص كل حقل مطلوب قبل التصدير — لمراجعة المحاسب، قبل التقديم.',
   'hero.ctaPrimary': 'شاهد العرض التوضيحي',
   'hero.ctaSecondary': 'تحدث معنا عن شركتك',
 
@@ -868,6 +872,9 @@ const AR: Dict = {
   'deadline.big3': '18 حقلاً',
   'deadline.small3':
     'مطلوبة في كل ملف تقديم. QaydReady تتابعها جميعاً.',
+  'how.checkTitle': 'لا شيء يُصدَّر دون فحص',
+  'how.checkBody':
+    'يتم التحقق من كل ملف مقابل الحقول الـ 18 المطلوبة من قيد قبل التصدير. إذا كان هناك أي نقص، تُخبرك QaydReady بالضبط بما هو ناقص — ويبقى ملف XBRL مُقفلاً حتى يكتمل.',
 
   // Section 4 — How It Works
   'how.heading': 'كيف يعمل',
@@ -911,19 +918,20 @@ const AR: Dict = {
   'audience.firm.eyebrow': 'الأساسي',
   'audience.firm.title': 'لشركات المحاسبة',
   'audience.firm.body':
-    'أنت تُقدّم لعشرات أو مئات العملاء. تمنح QaydReady شركتك مساحة عمل واحدة لكل ملف عميل، وتتابع الجاهزية عبر محفظتك بالكامل، وتنشئ كل ملف XBRL يحتاجه فريقك قبل الموعد النهائي.',
-  'audience.firm.b1': 'أعضاء فريق غير محدودين',
-  'audience.firm.b2': 'مساحة عمل واحدة لكل منشأة عميل',
-  'audience.firm.b3': 'لوحة جاهزية على مستوى الشركة',
-  'audience.firm.b4': 'عقد سنوي، مفوتر لكل ملف عميل',
+    'خذ القوائم المالية التي تُعدّها فعلاً — قائمة الدخل، المركز المالي، التدفقات النقدية، حقوق الملكية، والإيضاحات — وحوّلها إلى ملف XBRL جاهز لقيد لكل عميل تُقدّم له. يتم فحص كل ملف مقابل جميع الحقول الـ 18 المطلوبة قبل أن يغادر شركتك، لتعرف أنه مكتمل قبل تقديمه.',
+  'audience.firm.b1': 'قوائم مالية داخلة، ملف XBRL خارج',
+  'audience.firm.b2': 'كل منشأة عميل في مساحة عمل واحدة',
+  'audience.firm.b3': 'فحص اكتمال من 18 نقطة على كل ملف',
+  'audience.firm.b4': 'لوحة جاهزية على مستوى الشركة',
+  'audience.firm.b5': 'أعضاء فريق غير محدودين',
   'audience.firm.cta': 'احجز محادثة',
   'audience.single.eyebrow': 'التقديم المباشر',
   'audience.single.title': 'للشركات التي تُقدّم مباشرة',
   'audience.single.body':
-    'شركة واحدة، ملف تقديم واحد. أدخل أرقامك المدققة، افحص جاهزيتك، ونزّل ملف XBRL الخاص بك.',
-  'audience.single.b1': 'مساحة عمل لمنشأة واحدة',
-  'audience.single.b2': 'نفس فحص الجاهزية من 18 نقطة',
-  'audience.single.b3': 'نفس تصدير XBRL',
+    'أدخل قوائمك المالية المدققة وتقوم QaydReady بتحويلها إلى ملف XBRL جاهز لقيد — مع تطبيق نفس فحص الاكتمال قبل تنزيله.',
+  'audience.single.b1': 'قوائم مالية داخلة، ملف XBRL خارج',
+  'audience.single.b2': 'مساحة عمل لمنشأة واحدة',
+  'audience.single.b3': 'نفس فحص الاكتمال من 18 نقطة',
   'audience.single.cta': 'إعداد ملف تقديم واحد',
 
   // Section 7 — Pricing
@@ -938,11 +946,11 @@ const AR: Dict = {
     'يتوفر تسعير الشريك المؤسس لعدد محدود من الشركات لموسم التقديم الأول.',
   'pricing.firm.cta': 'اطلب تسعير الشركة',
   'pricing.single.eyebrow': 'ملف تقديم واحد',
-  'pricing.single.price': '199 د.ك',
-  'pricing.single.period': '/ ملف تقديم',
+  'pricing.single.title': 'ملف تقديم واحد',
   'pricing.single.b1': 'منشأة واحدة. سنة مالية واحدة.',
   'pricing.single.b2': 'فحص جاهزية كامل من 18 نقطة.',
   'pricing.single.b3': 'تنزيل ملف XBRL.',
+  'pricing.single.launchNote': 'يُعلَن عن السعر عند الإطلاق.',
   'pricing.single.cta': 'قريباً',
 
   // Section 8 — Disclaimer

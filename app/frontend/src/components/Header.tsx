@@ -100,8 +100,14 @@ export default function Header() {
               className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
             >
               <span
-                className="text-xl font-bold text-gold"
-                style={{ fontFamily: "'Playfair Display', serif" }}
+                className="text-gold"
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontSize: '28px',
+                  fontWeight: 900,
+                  letterSpacing: '-0.01em',
+                  lineHeight: 1,
+                }}
               >
                 QaydReady
               </span>
@@ -220,8 +226,14 @@ export default function Header() {
             className="flex items-center gap-2.5 hover:opacity-80 transition-opacity flex-shrink-0"
           >
             <span
-              className={`text-xl font-bold transition-colors duration-300 ${logoClass}`}
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              className={`transition-colors duration-300 ${logoClass}`}
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: '28px',
+                fontWeight: 900,
+                letterSpacing: '-0.01em',
+                lineHeight: 1,
+              }}
             >
               QaydReady
             </span>

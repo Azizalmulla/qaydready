@@ -1,0 +1,85 @@
+# QAYDREADY LANDING PAGE — REVISION PROMPT
+
+Apply the following changes to the existing landing page. Do not rebuild the page. Keep all current structure, colours, fonts, and layout unless stated below.
+
+---
+
+## 1. LOGO SIZE
+Increase the QaydReady wordmark in the top-left navigation. It is currently too small relative to the nav links. Increase font size by roughly 40% and increase font weight. It should be clearly the dominant element in the navigation bar.
+
+## 2. REMOVE ALL-CAPS TREATMENT
+Remove uppercase text-transform from all display headings and statistics. All-caps reads as aggressive and does not suit the brand. Apply sentence case or title case instead.
+
+Specifically, in the deadline stats section, change:
+- `1 JAN 2027` → `1 January 2027`
+- `ALL ENTITIES` → `All Entities`
+- `18 FIELDS` → `18 Fields`
+
+Keep small uppercase letter-spaced text ONLY for tiny eyebrow labels (e.g. "QAYD / XBRL FILING PREPARATION", "PRIMARY", "DIRECT FILER", "FOR ACCOUNTING FIRMS"). Those are fine. Everything larger than 14px should not be uppercase.
+
+## 3. NAVIGATION
+Keep the `Sign Up` button exactly as it is.
+
+Hide the `Platform Admin` button from the public landing page navigation. It should only be visible to logged-in platform admins, never to visitors.
+
+## 4. PRICING — REMOVE THE SINGLE FILING PRICE
+In the Pricing section, in the "Single Filing" card:
+- DELETE the `KWD 199 / filing` price entirely. Do not replace it with a different number.
+- Replace it with the heading `Single Filing` in Playfair Display, gold.
+- Keep the three bullet points as they are.
+- Keep the disabled `Coming Soon` button.
+- Add one line of small grey text below the bullets: `Pricing announced at launch.`
+
+The Firm Plan card stays exactly as it is.
+
+## 5. "TWO WAYS TO USE QAYDREADY" — REWRITE THE CARD BODIES
+The current copy does not explain what the product actually does to the financial statements. Rewrite both card bodies to make the transformation explicit.
+
+**LEFT CARD — For Accounting Firms**
+
+Body copy:
+`Take the financial statements you already prepare — income statement, balance sheet, cash flows, equity, and notes — and turn them into a Qayd-ready XBRL file for every client you file for. Every file is checked against all 18 required fields before it leaves your firm, so you know it is complete before you submit it.`
+
+Bullets (replace existing):
+- Financial statements in, XBRL file out
+- Every client entity in one workspace
+- 18-point completeness check on every file
+- Firm-wide readiness dashboard
+- Unlimited team members
+
+CTA button: `Book a Conversation` (unchanged)
+
+**RIGHT CARD — For Companies Filing Directly**
+
+Body copy:
+`Enter your audited financial statements and QaydReady converts them into a Qayd-ready XBRL file — with the same completeness check applied before you download it.`
+
+Bullets (replace existing):
+- Financial statements in, XBRL file out
+- Single entity workspace
+- Same 18-point completeness check
+
+CTA button: `Prepare a Single Filing` (unchanged)
+
+## 6. ADD A FINAL CHECK CALLOUT TO THE HOW IT WORKS SECTION
+Below the four How It Works cards, add a single full-width horizontal strip. Off-white background, thin gold left border, generous padding.
+
+Icon: shield or checkmark, gold.
+
+Heading (Playfair Display, navy, ~24px):
+`Nothing Leaves Without a Check`
+
+Body (Inter, grey, one line):
+`Every file is validated against all 18 required Qayd fields before export. If anything is missing, QaydReady tells you exactly what — and the XBRL file stays locked until it's complete.`
+
+## 7. HERO SUBHEADLINE — SHARPEN
+Replace the current hero subheadline with:
+`QaydReady turns the financial statements you already prepare into Qayd-ready XBRL files. Every required field checked before export — for accountant review, before submission.`
+
+---
+
+## DO NOT CHANGE
+- The disclaimer strip. Leave it exactly as written.
+- The contact form. It is correct.
+- The colour palette, fonts, or card styling.
+- The Firm Plan pricing card.

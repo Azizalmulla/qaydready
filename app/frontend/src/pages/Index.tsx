@@ -338,6 +338,7 @@ export default function LandingPage() {
     'audience.firm.b2',
     'audience.firm.b3',
     'audience.firm.b4',
+    'audience.firm.b5',
   ];
 
   const singleBullets = [
@@ -570,6 +571,50 @@ export default function LandingPage() {
               ))}
             </div>
           </div>
+
+          {/* "Nothing Leaves Without a Check" — full-width callout below the
+              four How It Works cards. Off-white bg, thin gold left border,
+              shield icon in gold, Playfair navy heading, single-line body. */}
+          <Reveal delay={GROUP_BASE + howSteps.length * GROUP_STEP}>
+            <div
+              className="mt-10 rounded-xl flex items-start gap-5"
+              style={{
+                backgroundColor: '#F8F7F4',
+                borderInlineStart: '4px solid #C9A84C',
+                padding: '28px 32px',
+              }}
+            >
+              <div
+                className="flex-shrink-0 w-11 h-11 rounded-sm flex items-center justify-center"
+                style={{ backgroundColor: 'rgba(201,168,76,0.15)' }}
+              >
+                <Shield className="w-6 h-6 text-gold" strokeWidth={2.2} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3
+                  className="text-navy mb-1.5"
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontSize: 24,
+                    fontWeight: 700,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {t('how.checkTitle')}
+                </h3>
+                <p
+                  className="leading-relaxed"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: 15,
+                    color: '#6B7280',
+                  }}
+                >
+                  {t('how.checkBody')}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -869,7 +914,8 @@ export default function LandingPage() {
               </div>
             </Reveal>
 
-            {/* Block B — Single Filing (smaller, Coming Soon) */}
+            {/* Block B — Single Filing (smaller, Coming Soon). Price
+                intentionally removed — announced at launch. */}
             <Reveal delay={GROUP_BASE + GROUP_STEP} className="lg:col-span-2">
               <div
                 className="rounded-2xl p-8 h-full flex flex-col"
@@ -884,25 +930,18 @@ export default function LandingPage() {
                 >
                   {t('pricing.single.eyebrow')}
                 </div>
-                <div className="flex items-baseline gap-2 mb-2">
-                  <span
-                    className="text-4xl font-bold leading-none"
-                    style={{
-                      fontFamily: "'Playfair Display', serif",
-                      color: '#C9A84C',
-                    }}
-                    dir="ltr"
-                  >
-                    {t('pricing.single.price')}
-                  </span>
-                  <span
-                    className="text-white/70"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: 16 }}
-                  >
-                    {t('pricing.single.period')}
-                  </span>
-                </div>
-                <ul className="space-y-2 mt-4 mb-8">
+                <h3
+                  className="mb-4 leading-tight"
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    color: '#C9A84C',
+                    fontSize: 34,
+                    fontWeight: 700,
+                  }}
+                >
+                  {t('pricing.single.title')}
+                </h3>
+                <ul className="space-y-2 mb-4">
                   {[
                     'pricing.single.b1',
                     'pricing.single.b2',
@@ -921,6 +960,15 @@ export default function LandingPage() {
                     </li>
                   ))}
                 </ul>
+                <p
+                  className="mb-8 text-white/50"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: 13,
+                  }}
+                >
+                  {t('pricing.single.launchNote')}
+                </p>
                 <div className="mt-auto">
                   <button
                     type="button"
