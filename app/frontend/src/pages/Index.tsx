@@ -867,37 +867,48 @@ export default function LandingPage() {
           </div>
 
           <div className="grid lg:grid-cols-5 gap-6 max-w-5xl mx-auto items-stretch">
-            {/* Block A — Firms (larger, gold border) */}
+            {/* Block A — Firms (dominant: white bg, 2px gold border, drop
+                shadow, navy heading on dark grey body text). */}
             <Reveal delay={GROUP_BASE} className="lg:col-span-3">
               <div
                 className="rounded-2xl p-8 lg:p-10 h-full flex flex-col"
                 style={{
-                  backgroundColor: '#243352',
-                  border: '1px solid rgba(201,168,76,0.5)',
-                  boxShadow: '0 0 40px rgba(201,168,76,0.08)',
+                  backgroundColor: '#FFFFFF',
+                  border: '2px solid #C9A84C',
+                  boxShadow:
+                    '0 20px 45px rgba(0,0,0,0.18), 0 0 32px rgba(201,168,76,0.10)',
                 }}
               >
                 <div
-                  className="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-3"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  className="text-[11px] uppercase tracking-[0.22em] font-semibold mb-3"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    color: '#C9A84C',
+                  }}
                 >
                   {t('pricing.firm.eyebrow')}
                 </div>
                 <h3
-                  className="text-2xl lg:text-3xl font-bold text-white mb-4 leading-tight"
+                  className="text-2xl lg:text-3xl font-bold text-navy mb-4 leading-tight"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
                   {t('pricing.firm.title')}
                 </h3>
                 <p
-                  className="text-white/85 leading-relaxed mb-4"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  className="leading-relaxed mb-4"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    color: '#374151',
+                  }}
                 >
                   {t('pricing.firm.line1')}
                 </p>
                 <p
-                  className="text-white/75 leading-relaxed mb-8 text-[14px]"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  className="leading-relaxed mb-8 text-[14px]"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    color: '#6B7280',
+                  }}
                 >
                   {t('pricing.firm.line2')}
                 </p>
@@ -914,19 +925,23 @@ export default function LandingPage() {
               </div>
             </Reveal>
 
-            {/* Block B — Single Filing (smaller, Coming Soon). Price
-                intentionally removed — announced at launch. */}
+            {/* Block B — Single Filing (secondary: lighter navy #26385C
+                on the navy section, muted grey-blue border, no gold border,
+                light-grey body text, disabled Coming Soon button). */}
             <Reveal delay={GROUP_BASE + GROUP_STEP} className="lg:col-span-2">
               <div
                 className="rounded-2xl p-8 h-full flex flex-col"
                 style={{
-                  backgroundColor: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  backgroundColor: '#26385C',
+                  border: '1px solid rgba(148,163,184,0.35)',
                 }}
               >
                 <div
-                  className="text-[11px] uppercase tracking-[0.22em] text-white/60 font-semibold mb-3"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  className="text-[11px] uppercase tracking-[0.22em] font-semibold mb-3"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    color: 'rgba(226,232,240,0.7)',
+                  }}
                 >
                   {t('pricing.single.eyebrow')}
                 </div>
@@ -949,8 +964,11 @@ export default function LandingPage() {
                   ].map((key) => (
                     <li
                       key={key}
-                      className="flex items-start gap-2 text-white/85 text-[14px]"
-                      style={{ fontFamily: "'Inter', sans-serif" }}
+                      className="flex items-start gap-2 text-[14px]"
+                      style={{
+                        fontFamily: "'Inter', sans-serif",
+                        color: 'rgba(226,232,240,0.9)',
+                      }}
                     >
                       <Check
                         className="w-4 h-4 text-gold flex-shrink-0 mt-0.5"
@@ -961,10 +979,11 @@ export default function LandingPage() {
                   ))}
                 </ul>
                 <p
-                  className="mb-8 text-white/50"
+                  className="mb-8"
                   style={{
                     fontFamily: "'Inter', sans-serif",
                     fontSize: 13,
+                    color: 'rgba(203,213,225,0.65)',
                   }}
                 >
                   {t('pricing.single.launchNote')}
@@ -975,9 +994,9 @@ export default function LandingPage() {
                     disabled
                     className="w-full rounded-lg text-base font-bold cursor-not-allowed"
                     style={{
-                      backgroundColor: 'rgba(255,255,255,0.08)',
-                      color: 'rgba(255,255,255,0.5)',
-                      border: '1px solid rgba(255,255,255,0.15)',
+                      backgroundColor: 'rgba(255,255,255,0.06)',
+                      color: 'rgba(226,232,240,0.55)',
+                      border: '1px solid rgba(148,163,184,0.3)',
                       paddingTop: 14,
                       paddingBottom: 14,
                       fontFamily: "'Inter', sans-serif",

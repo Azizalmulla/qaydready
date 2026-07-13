@@ -226,13 +226,14 @@ export default function Header() {
             className="flex items-center gap-2.5 hover:opacity-80 transition-opacity flex-shrink-0"
           >
             <span
-              className={`transition-colors duration-300 ${logoClass}`}
+              className="transition-colors duration-300 text-gold"
               style={{
                 fontFamily: "'Playfair Display', serif",
                 fontSize: '28px',
                 fontWeight: 900,
                 letterSpacing: '-0.01em',
                 lineHeight: 1,
+                color: '#C9A84C',
               }}
             >
               QaydReady
