@@ -12,6 +12,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { client } from '@/lib/api';
+import QaydReadyLogo from '@/components/QaydReadyLogo';
 
 /** Password strength requirements */
 const PASSWORD_RULES = [
@@ -95,9 +96,9 @@ export default function ResetPasswordPage() {
         <div className="p-6">
           <Link
             to="/"
-            className="text-xl font-heading font-bold text-gold hover:opacity-80 transition-opacity"
+            className="hover:opacity-80 transition-opacity inline-block"
           >
-            InvoiceIQ
+            <QaydReadyLogo tone="light" size={24} />
           </Link>
         </div>
         <div className="flex-1 flex items-center justify-center px-4 pb-16">
@@ -139,9 +140,9 @@ export default function ResetPasswordPage() {
       <div className="p-6">
         <Link
           to="/"
-          className="text-xl font-heading font-bold text-gold hover:opacity-80 transition-opacity"
+          className="hover:opacity-80 transition-opacity inline-block"
         >
-          InvoiceIQ
+          <QaydReadyLogo tone="light" size={24} />
         </Link>
       </div>
 

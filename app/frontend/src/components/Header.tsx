@@ -6,6 +6,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { client } from '@/lib/api';
 import { useI18n } from '@/contexts/I18nContext';
 import LanguageToggle from '@/components/LanguageToggle';
+import QaydReadyLogo from '@/components/QaydReadyLogo';
 
 // The platform owner's email. This account always sees Platform Admin + Firm
 // Admin buttons regardless of the backend check, so a stale DB state can never
@@ -99,18 +100,9 @@ export default function Header() {
               onClick={() => navigate('/')}
               className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
             >
-              <span
-                className="text-gold"
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontSize: '28px',
-                  fontWeight: 900,
-                  letterSpacing: '-0.01em',
-                  lineHeight: 1,
-                }}
-              >
-                QaydReady
-              </span>
+              {/* Dashboard header sits on a WHITE nav bar => tone="dark"
+                  (Qayd navy, Ready gold). */}
+              <QaydReadyLogo tone="dark" />
             </button>
 
             <div className="flex items-center gap-3">
@@ -201,7 +193,10 @@ export default function Header() {
   const navClass = scrolled
     ? 'sticky top-0 z-50 bg-white border-b border-gray-200 transition-colors duration-300'
     : 'sticky top-0 z-50 bg-navy transition-colors duration-300';
-  const logoClass = scrolled ? 'text-navy' : 'text-gold';
+  // Landing nav logo tone is context-aware:
+  //   scrolled=true  => white nav bar (light bg) => tone="dark"
+  //   scrolled=false => navy nav bar (dark bg)   => tone="light"
+  const logoTone: 'light' | 'dark' = scrolled ? 'dark' : 'light';
   const linkClass = scrolled
     ? 'text-sm font-body text-navy/70 hover:text-navy transition-colors'
     : 'text-sm font-body text-white/80 hover:text-white transition-colors';
@@ -225,19 +220,9 @@ export default function Header() {
             onClick={() => navigate('/')}
             className="flex items-center gap-2.5 hover:opacity-80 transition-opacity flex-shrink-0"
           >
-            <span
-              className="transition-colors duration-300 text-gold"
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: '28px',
-                fontWeight: 900,
-                letterSpacing: '-0.01em',
-                lineHeight: 1,
-                color: '#C9A84C',
-              }}
-            >
-              QaydReady
-            </span>
+            {/* Two-tone wordmark. tone switches when the sticky nav swaps
+                between transparent navy (top of page) and white (scrolled). */}
+            <QaydReadyLogo tone={logoTone} />
           </button>
 
           <nav className="hidden md:flex flex-1 items-center justify-center gap-10 lg:gap-14">

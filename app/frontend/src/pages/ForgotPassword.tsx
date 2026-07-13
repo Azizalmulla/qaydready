@@ -12,6 +12,7 @@ import {
   Check,
 } from 'lucide-react';
 import { client } from '@/lib/api';
+import QaydReadyLogo from '@/components/QaydReadyLogo';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -77,9 +78,9 @@ export default function ForgotPasswordPage() {
       <div className="p-6">
         <Link
           to="/"
-          className="text-xl font-heading font-bold text-gold hover:opacity-80 transition-opacity"
+          className="hover:opacity-80 transition-opacity inline-block"
         >
-          InvoiceIQ
+          <QaydReadyLogo tone="light" size={24} />
         </Link>
       </div>
 

@@ -315,7 +315,7 @@ export default function Dashboard() {
       type: 'text/csv;charset=utf-8;',
     });
 
-    const filename = `InvoiceIQ_Unassigned_${getExportDateString()}.csv`;
+    const filename = `QaydReady_Unassigned_${getExportDateString()}.csv`;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -350,7 +350,7 @@ export default function Dashboard() {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, t('dashboard.sheetName'));
 
-    const filename = `InvoiceIQ_Unassigned_${getExportDateString()}.xlsx`;
+    const filename = `QaydReady_Unassigned_${getExportDateString()}.xlsx`;
     XLSX.writeFile(wb, filename);
 
     toast.success(
@@ -442,6 +442,9 @@ export default function Dashboard() {
               />
               {t('dashboard.refresh')}
             </Button>
+            {/* Export dropdown hidden by QaydReady rebrand (invoice UI). */}
+            {/* eslint-disable-next-line no-constant-binary-expression */}
+            {false && (
             <div className="relative">
               <Button
                 variant="outline"
@@ -485,6 +488,10 @@ export default function Dashboard() {
                 </>
               )}
             </div>
+            )}
+            {/* Upload Invoice button hidden by QaydReady rebrand (invoice UI). */}
+            {/* eslint-disable-next-line no-constant-binary-expression */}
+            {false && (
             <label>
               <Button
                 size="sm"
@@ -510,6 +517,7 @@ export default function Dashboard() {
                 disabled={isProcessing}
               />
             </label>
+            )}
           </div>
         </div>
 
@@ -600,6 +608,13 @@ export default function Dashboard() {
           </div>
         )}
 
+        {/* Drop zone, Unassigned Invoices heading, search, and
+            invoice table are all hidden by the QaydReady UI rebrand. The
+            markup stays intact behind a `false` guard so it can be
+            restored without re-wiring state/handlers. */}
+        {/* eslint-disable-next-line no-constant-binary-expression */}
+        {false && (
+        <>
         {/* Upload Drop Zone */}
         <div
           onDragOver={(e) => {
@@ -659,6 +674,9 @@ export default function Dashboard() {
           onMoveToClient={handleMoveClick}
           showMoveAction={true}
         />
+
+        </>
+        )}
 
         <MoveToClientDialog
           open={moveDialogOpen}

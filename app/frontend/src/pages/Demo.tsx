@@ -28,6 +28,7 @@ import {
   Search,
   Settings,
   Shield,
+  ShieldCheck,
   TrendingUp,
   Trash2,
   Upload,
@@ -443,11 +444,14 @@ interface StatCard {
 }
 
 const FIRM_STATS: StatCard[] = [
-  { label: 'Invoices This Month', value: '312', icon: FileText },
+  // QaydReady rebrand: demo dashboard now surfaces client-file
+  // filing-readiness stats instead of invoice throughput / MOCI averages.
+  // Values are static demo numbers derived from the 3-client sample set
+  // (Al Saqr ready + Gulf Star / Bayan not ready).
+  { label: 'Total Client Files', value: '3', icon: FileText },
+  { label: 'Ready for Filing', value: '1', icon: ShieldCheck },
+  { label: 'Not Ready Yet', value: '2', icon: AlertTriangle },
   { label: 'Active Users This Month', value: '4', icon: UserCheck },
-  { label: 'Avg Invoices Per User', value: '78', icon: TrendingUp },
-  { label: 'Avg MOCI Compliance This Month', value: '8.2/10', icon: Award },
-  { label: 'XBRL Readiness This Month', value: '1/3', icon: FileDown },
 ];
 
 // XBRL Readiness breakdown — mirrors the structure of the real
@@ -634,7 +638,13 @@ export default function DemoPage() {
                 className="text-xl font-bold text-gold"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                InvoiceIQ
+                {/* QaydReady rebrand: swap plain wordmark for the shared
+                    two-tone logo. Demo mock nav renders on the pale demo
+                    canvas so tone="dark" (navy + gold) is correct. */}
+                <span className="align-middle">
+                  <span className="text-navy">Qayd</span>
+                  <span className="text-gold">Ready</span>
+                </span>
               </span>
             </button>
             <div className="flex items-center gap-4">
@@ -3396,7 +3406,7 @@ function FirmAdminView() {
             className="text-sm text-gray-500 mt-1"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            Firm-wide invoice analytics and team management
+            Firm-wide filing readiness and team management
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -3447,9 +3457,15 @@ function FirmAdminView() {
 
       {/* Stats grid — 5 supervisory KPIs. The XBRL Readiness card is
           clickable and opens a firm-wide readiness breakdown modal. */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {FIRM_STATS.map((s) => {
-          const isXbrlCard = s.label === 'XBRL Readiness This Month';
+          // Any of the 3 readiness-related cards should open the XBRL
+          // readiness breakdown modal; only the pure user-count card
+          // ('Active Users This Month') is non-interactive.
+          const isXbrlCard =
+            s.label === 'Total Client Files' ||
+            s.label === 'Ready for Filing' ||
+            s.label === 'Not Ready Yet';
           const handleClick = isXbrlCard
             ? () => setXbrlDetailOpen(true)
             : undefined;

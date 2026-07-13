@@ -931,7 +931,7 @@ export default function FirmAdminDashboard() {
               Firm Admin Dashboard
             </h1>
             <p className="font-body text-gray-500 mt-1">
-              Firm-wide invoice analytics and team management
+              Firm-wide filing readiness and team management
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -1137,52 +1137,57 @@ export default function FirmAdminDashboard() {
               </div>
             )}
 
-            {/* 1. OVERVIEW CARDS — 5 supervisory stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+            {/* 1. OVERVIEW CARDS — filing-readiness supervisory stats.
+                Rebrand hides the invoice-count / MOCI-average cards and
+                surfaces client-file readiness instead. Card values are
+                derived from the XBRL detail dataset (lazy-loaded when the
+                modal opens); until it loads we fall back to the overview
+                readiness percentage. No DB schema changes. */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {[
                 {
-                  label: 'Invoices This Month',
-                  value: String(overview?.total_invoices_this_month ?? 0),
+                  label: 'Total Client Files',
+                  value:
+                    xbrlDetail && xbrlDetail.total_scored != null
+                      ? String(xbrlDetail.total_scored)
+                      : '—',
                   icon: FileText,
                   color: 'text-navy',
+                  clickable: true,
+                  onClick: openXbrlReadinessDetail,
+                  ariaLabel: 'Open filing readiness breakdown',
+                },
+                {
+                  label: 'Ready for Filing',
+                  value:
+                    xbrlDetail && xbrlDetail.ready_count != null
+                      ? String(xbrlDetail.ready_count)
+                      : overview?.xbrl_readiness_this_month == null
+                        ? '—'
+                        : String(overview.xbrl_readiness_this_month.toFixed(1)) + '%',
+                  icon: ShieldCheck,
+                  color: 'text-gold',
+                  clickable: true,
+                  onClick: openXbrlReadinessDetail,
+                  ariaLabel: 'Open filing readiness breakdown',
+                },
+                {
+                  label: 'Not Ready Yet',
+                  value:
+                    xbrlDetail && xbrlDetail.total_scored != null && xbrlDetail.ready_count != null
+                      ? String(Math.max(xbrlDetail.total_scored - xbrlDetail.ready_count, 0))
+                      : '—',
+                  icon: AlertTriangle,
+                  color: 'text-navy',
+                  clickable: true,
+                  onClick: openXbrlReadinessDetail,
+                  ariaLabel: 'Open filing readiness breakdown',
                 },
                 {
                   label: 'Active Users This Month',
                   value: String(overview?.active_users_this_month ?? 0),
                   icon: UserCheck,
                   color: 'text-gold',
-                },
-                {
-                  label: 'Avg Invoices Per User',
-                  value: String(overview?.avg_invoices_per_user ?? 0),
-                  icon: TrendingUp,
-                  color: 'text-navy',
-                },
-                {
-                  label: 'Avg MOCI Compliance This Month',
-                  // Show em-dash when no invoices were scored this month.
-                  value:
-                    overview?.avg_moci_this_month == null
-                      ? '—/10'
-                      : `${overview.avg_moci_this_month.toFixed(1)}/10`,
-                  icon: ShieldCheck,
-                  color: 'text-gold',
-                },
-                {
-                  label: 'XBRL Readiness This Month',
-                  // Share of clients whose Financial Statements
-                  // completeness score meets the XBRL-ready threshold
-                  // (FS score ≥ 80/100). Card is clickable and opens a
-                  // firm-wide readiness breakdown modal.
-                  value:
-                    overview?.xbrl_readiness_this_month == null
-                      ? '—%'
-                      : `${overview.xbrl_readiness_this_month.toFixed(1)}%`,
-                  icon: FileDown,
-                  color: 'text-navy',
-                  clickable: true,
-                  onClick: openXbrlReadinessDetail,
-                  ariaLabel: 'Open XBRL readiness breakdown',
                 },
               ].map((card) => {
                 const isClickable = Boolean(
@@ -1342,7 +1347,13 @@ export default function FirmAdminDashboard() {
               )}
             </div>
 
-            {/* ── MOCI COMPLIANCE BY MEMBER (second chart) ──────────────── */}
+            {/* ── MOCI COMPLIANCE BY MEMBER (second chart) ────────────────
+                 Hidden by the QaydReady rebrand — MOCI compliance metrics
+                 are removed from the firm admin dashboard UI. The chart
+                 markup is kept as-is behind a `false` guard so it can be
+                 restored without re-writing all the render logic. */}
+            {/* eslint-disable-next-line no-constant-binary-expression */}
+            {false && (
             <div className="bg-white premium-shadow-md p-6 mb-8">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                 <div>
@@ -1494,6 +1505,8 @@ export default function FirmAdminDashboard() {
                 </ResponsiveContainer>
               )}
             </div>
+
+            )}
 
             {/* TEAM MANAGEMENT SECTION (Firm-Wide Invoices section removed entirely) */}
             <div className="bg-white premium-shadow-md p-6">
@@ -1653,9 +1666,13 @@ export default function FirmAdminDashboard() {
                       <TableHead className="font-body font-semibold text-navy">
                         Usage This Month
                       </TableHead>
+                      {/* Avg Compliance column hidden by QaydReady rebrand. */}
+                      {/* eslint-disable-next-line no-constant-binary-expression */}
+                      {false && (
                       <TableHead className="font-body font-semibold text-navy">
                         Avg Compliance
                       </TableHead>
+                      )}
                       <TableHead className="font-body font-semibold text-navy">
                         Last Login (AST)
                       </TableHead>
@@ -1668,7 +1685,7 @@ export default function FirmAdminDashboard() {
                     {teamMembers.length === 0 ? (
                       <TableRow>
                         <TableCell
-                          colSpan={7}
+                          colSpan={6}
                           className="text-center py-8 font-body text-gray-400"
                         >
                           No team members found.
@@ -1756,6 +1773,9 @@ export default function FirmAdminDashboard() {
                                 )}
                               </div>
                             </TableCell>
+                            {/* Avg Compliance cell hidden by QaydReady rebrand. */}
+                            {/* eslint-disable-next-line no-constant-binary-expression */}
+                            {false && (
                             <TableCell className="font-mono text-sm">
                               {(() => {
                                 // Avg MOCI compliance for invoices processed
@@ -1784,6 +1804,7 @@ export default function FirmAdminDashboard() {
                                 );
                               })()}
                             </TableCell>
+                            )}
                             <TableCell className="font-mono text-sm text-navy/70">
                               {formatAST(member.last_login_at)}
                             </TableCell>

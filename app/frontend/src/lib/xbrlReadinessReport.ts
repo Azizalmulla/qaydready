@@ -120,7 +120,7 @@ function drawPdfHeader(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(255, 255, 255);
-  const mark = 'InvoiceIQ';
+  const mark = 'QaydReady';
   const markW = doc.getTextWidth(mark);
   doc.text(mark, pageWidth - marginX - markW, 36);
 }
@@ -145,7 +145,7 @@ function drawPdfFooter(doc: jsPDF): void {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...NAVY);
-    doc.text('InvoiceIQ • XBRL Readiness Report', marginX, pageHeight - 18);
+    doc.text('QaydReady • XBRL Readiness Report', marginX, pageHeight - 18);
 
     const footer = `Page ${i} of ${totalPages}`;
     const w = doc.getTextWidth(footer);

@@ -6,7 +6,7 @@
  *   2. `generateMemberComplianceReportPDF`        — Individual member report
  *   3. `generateTeamPerformanceReportPDF`         — Team performance report
  *
- * All three share the same InvoiceIQ brand styling (navy #1B2A4A headings,
+ * All three share the same QaydReady brand styling (navy #1B2A4A headings,
  * gold #C9A84C accents) via the `drawPdfHeader` / `drawPdfFooter` helpers so
  * the three PDFs stay visually consistent.
  */
@@ -414,7 +414,7 @@ export function generateComplianceReportPDF(data: ComplianceReportData): void {
   });
 
   drawPdfFooter(doc, {
-    brandMark: 'InvoiceIQ • Compliance Report',
+    brandMark: 'QaydReady • Compliance Report',
     disclaimer: COMPLIANCE_DISCLAIMER,
   });
 
@@ -558,7 +558,7 @@ export function generateMemberComplianceReportPDF(
   });
 
   drawPdfFooter(doc, {
-    brandMark: 'InvoiceIQ • Individual Member Report',
+    brandMark: 'QaydReady • Individual Member Report',
     disclaimer: COMPLIANCE_DISCLAIMER,
   });
 
@@ -653,7 +653,7 @@ export function generateTeamPerformanceReportPDF(
   });
 
   drawPdfFooter(doc, {
-    brandMark: 'InvoiceIQ • Team Performance Report',
+    brandMark: 'QaydReady • Team Performance Report',
   });
 
   const filename = `${sanitizeForFilename(data.firm_name)}_Team_Performance_${data.report_month}.pdf`;

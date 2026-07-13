@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Mail, Lock, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { client } from '@/lib/api';
+import QaydReadyLogo from '@/components/QaydReadyLogo';
 
 export default function LoginPage() {
   const { login, user, loading: authLoading, refetch } = useAuth();
@@ -83,9 +84,11 @@ export default function LoginPage() {
       <div className="p-6">
         <Link
           to="/"
-          className="text-xl font-heading font-bold text-gold hover:opacity-80 transition-opacity"
+          className="hover:opacity-80 transition-opacity inline-block"
         >
-          InvoiceIQ
+          {/* Auth screens sit on a NAVY page => tone="light"
+              (Qayd white, Ready gold). */}
+          <QaydReadyLogo tone="light" size={24} />
         </Link>
       </div>
 
@@ -97,7 +100,7 @@ export default function LoginPage() {
               Welcome Back
             </h1>
             <p className="font-body text-gray-400">
-              Sign in to your InvoiceIQ account
+              Sign in to your QaydReady account
             </p>
           </div>
 

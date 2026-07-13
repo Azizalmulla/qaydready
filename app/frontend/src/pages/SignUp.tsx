@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { client } from '@/lib/api';
+import QaydReadyLogo from '@/components/QaydReadyLogo';
 
 /** Password strength requirements */
 const PASSWORD_RULES = [
@@ -122,7 +123,7 @@ export default function SignUpPage() {
           to="/"
           className="text-xl font-heading font-bold text-gold hover:opacity-80 transition-opacity"
         >
-          InvoiceIQ
+          <QaydReadyLogo tone="light" size={24} />
         </Link>
       </div>
 

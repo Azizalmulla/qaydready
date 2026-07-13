@@ -1,0 +1,129 @@
+# QAYDREADY — DEMO & APP REBRAND + LOGO FIX (UI ONLY, PASS 1)
+
+## CRITICAL CONSTRAINT — READ FIRST
+
+**This is a UI-only pass. Do not modify the underlying data model. Do not delete any database tables, fields, or relations. Do not remove the invoice extraction pipeline from the codebase.**
+
+Invoice records are currently related to client files. Deleting those structures risks breaking client file records. This pass removes invoice elements from the *interface only*. The data model cleanup happens later, in a separate pass.
+
+If a change would require altering a database table or relation, skip it and report it rather than doing it.
+
+---
+
+## 1. LOGO — FIX CONTRAST WITH A TWO-TONE WORDMARK
+
+The QaydReady wordmark is currently gold on every background. Gold on white has poor contrast and looks washed out. Make the logo context-aware by splitting it into two colours.
+
+The wordmark reads `QaydReady` as a single word with no space, but the two halves are coloured differently:
+
+**On light backgrounds (white nav bar, off-white sections):**
+- `Qayd` → navy `#1B2A4A`
+- `Ready` → gold `#C9A84C`
+
+**On dark backgrounds (navy hero, navy footer, navy sections):**
+- `Qayd` → white `#FFFFFF`
+- `Ready` → gold `#C9A84C`
+
+Rules:
+- No space, no gap, no separator between the two halves — it must still read as one word
+- Same font (Playfair Display), same weight, same size throughout — only the colour changes
+- Keep the increased logo size and weight from the previous revision
+
+Apply this to every place the logo appears: landing page nav, demo page nav, app / dashboard nav, footer, auth screens, email templates.
+
+## 2. GLOBAL REBRAND — EVERY SCREEN
+
+Replace every instance of `InvoiceIQ` with `QaydReady` across the entire application, not just the landing page. This includes:
+- The logo in the demo page navigation (currently still says InvoiceIQ)
+- The logo in the app and dashboard navigation
+- The browser tab title and all page meta titles
+- Email templates
+- Any footer, sidebar, modal, tooltip, or placeholder text
+
+## 3. CLIENT FILE VIEW — HIDE THE INVOICES TAB
+
+The client file currently shows 7 tabs. Hide the Invoices tab from the interface so it is no longer reachable by a user. Do not delete the underlying invoice data.
+
+Resulting visible tab structure (6 tabs):
+1. Income Statement
+2. Balance Sheet
+3. Cash Flows
+4. Equity
+5. Notes
+6. Generate XBRL
+
+In the client file header:
+- Remove the `Upload Invoice` button. Replace it with `Upload Trial Balance` (gold, primary).
+- Remove the `4 invoices` subtitle beneath the client name.
+- Replace that subtitle with the XBRL readiness status:
+
+```
+Al Saqr Trading Co. W.L.L
+18/18 required fields  ·  QAYD READY        [green badge]
+```
+
+- Keep the `Refresh` button.
+- Remove the `Export` dropdown if it only exports invoice data.
+
+## 4. HIDE INVOICE ELEMENTS FROM ALL OTHER SCREENS
+
+Hide from the interface (do not delete the underlying data or pipelines):
+- The unassigned invoices section on the dashboard
+- All invoice-related stat cards on the Firm Admin dashboard
+- Any drag-and-drop invoice upload zones
+- The MOCI invoice compliance check module and its scores
+- Any "AVG MOCI COMPLIANCE" labels or metrics
+- Duplicate invoice detection UI
+- Invoice counts wherever they appear
+
+## 5. FIRM ADMIN DASHBOARD — REPLACE THE INVOICE STATS
+
+Keep the Firm Admin dashboard. It is a core feature and must not be removed.
+
+Replace the hidden invoice stat cards with these four:
+- `Client Files` — total client files in the firm
+- `Qayd Ready` — number of client files at 18/18
+- `Qayd Pending` — number of client files below 18/18
+- `Average Readiness` — average across all client files, shown as X/18
+
+Keep the team performance table and the XBRL readiness by client file view. Remove the MOCI compliance score column from the team table.
+
+## 6. DEMO PAGE — UPDATE SAMPLE DATA
+
+Keep the three sample Kuwait client files, the Accountant / Firm Admin view toggle, and the DEMO MODE badge.
+
+Each sample client file must now show financial statement data, not invoices:
+
+**Al Saqr Trading Co. W.L.L** — 18/18, QAYD READY (green badge)
+All fields populated across all five statements. Generate XBRL File button active.
+
+**Gulf Star Logistics W.L.L** — 11/18, QAYD PENDING (amber badge)
+Missing fields clearly flagged. Generate XBRL File button locked.
+
+**Bayan Commercial Group W.L.L** — 4/18, QAYD PENDING (amber badge)
+Mostly empty. Generate XBRL File button locked.
+
+All figures in KWD with 3 decimal places, realistic for Kuwaiti SMEs.
+
+## 7. DEMO PAGE HERO SUBTITLE
+
+Current: `Explore the exact interface your team will use`
+
+Change to: `Three sample client files at different stages of Qayd readiness. Explore the interface your team will use.`
+
+---
+
+## AFTER BUILDING — VERIFY THESE STILL WORK
+
+The app must still run end to end. Confirm:
+- [ ] Client files still open without errors
+- [ ] All 6 tabs load
+- [ ] The Generate XBRL tab still produces a file
+- [ ] The Firm Admin dashboard loads
+- [ ] All three demo client files open
+- [ ] Arabic RTL still renders correctly on every changed screen
+- [ ] The logo renders two-tone correctly on both light and dark backgrounds
+- [ ] The word "InvoiceIQ" appears nowhere, including the browser tab
+- [ ] No invoice UI is reachable by a user
+
+If any of the above breaks, report what broke rather than attempting a workaround.

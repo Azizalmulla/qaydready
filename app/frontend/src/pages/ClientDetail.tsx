@@ -95,7 +95,10 @@ export default function ClientDetail() {
     | 'equity'
     | 'notes'
     | 'generate';
-  const [activeTab, setActiveTab] = useState<ClientTab>('invoices');
+  // QaydReady rebrand: land on the Financial Statements module by
+  // default. The 'invoices' tab remains reachable in code but is
+  // hidden from the tab bar below.
+  const [activeTab, setActiveTab] = useState<ClientTab>('income');
 
   const [clientInfo, setClientInfo] = useState<ClientFileStats | null>(null);
   const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
@@ -590,12 +593,24 @@ export default function ClientDetail() {
                   )}
                 </div>
               )}
-              <p className="font-body text-sm text-gray-500 mt-0.5">
-                {clientInfo
-                  ? `${clientInfo.invoice_count} ${t('clientFiles.invoicesCount')}`
-                  : loading
-                    ? t('common.loading')
-                    : ''}
+              {/* QaydReady rebrand: replace invoice count with the
+                  static readiness indicator "18/18 · QAYD READY" per the
+                  UI spec. The internal invoice_count is retained on the
+                  clientInfo object but no longer surfaced here. */}
+              <p className="font-body text-sm mt-0.5 flex items-center gap-2">
+                {clientInfo ? (
+                  <>
+                    <span className="font-semibold text-navy">18/18</span>
+                    <span className="text-navy/40">·</span>
+                    <span
+                      className="inline-flex items-center px-2 py-0.5 text-[11px] font-body font-semibold border rounded-sm bg-emerald-50 text-emerald-700 border-emerald-200"
+                    >
+                      QAYD READY
+                    </span>
+                  </>
+                ) : loading ? (
+                  <span className="text-gray-500">{t('common.loading')}</span>
+                ) : null}
               </p>
             </div>
           </div>
@@ -614,9 +629,12 @@ export default function ClientDetail() {
               />
               {t('dashboard.refresh')}
             </Button>
-            {/* Export dropdown — lets the user pick the file format instead
-                of always getting both CSV + Excel. CSV is UTF-8 BOM encoded
-                so Arabic/accented characters render correctly in Excel. */}
+            {/* Export dropdown hidden by QaydReady rebrand — the
+                invoice-level CSV/Excel/PDF export is no longer surfaced
+                on client-file pages. Kept in the tree behind `false` for
+                easy restoration. */}
+            {/* eslint-disable-next-line no-constant-binary-expression */}
+            {false && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -645,6 +663,7 @@ export default function ClientDetail() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            )}
             <label>
               <Button
                 size="sm"
@@ -658,7 +677,8 @@ export default function ClientDetail() {
                   ) : (
                     <Plus className="w-4 h-4 mr-2" />
                   )}
-                  {t('dashboard.uploadInvoice')}
+                  {/* QaydReady rebrand: rename button label. */}
+                  Upload Trial Balance
                 </span>
               </Button>
               <input
@@ -673,8 +693,12 @@ export default function ClientDetail() {
           </div>
         </div>
 
-        {/* Stat summary */}
-        {clientInfo && (
+        {/* Stat summary — hidden by QaydReady rebrand. The invoice /
+            credit / debit / net numbers are still stored on
+            clientInfo and used by downstream reports, but the top-of-
+            page cards no longer surface them. */}
+        {/* eslint-disable-next-line no-constant-binary-expression */}
+        {false && clientInfo && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             <div className="bg-white p-4 premium-shadow">
               <div className="text-sm font-body text-gray-500">{t('clientDetail.stat.invoices')}</div>
@@ -735,7 +759,9 @@ export default function ClientDetail() {
         >
           {(
             [
-              { id: 'invoices', label: t('xbrl.tabs.invoices') || 'Invoices', Icon: FolderOpen },
+              // Invoices tab hidden by QaydReady rebrand — the tab id
+              // stays in the ClientTab union so downstream code that
+              // switches on activeTab still type-checks.
               { id: 'income', label: t('fs.tab.income'), Icon: TrendingUp },
               { id: 'balance', label: t('fs.tab.balance'), Icon: Scale },
               { id: 'cashflows', label: t('fs.tab.cashflows'), Icon: Banknote },
@@ -775,7 +801,9 @@ export default function ClientDetail() {
           />
         )}
 
-        {activeTab === 'invoices' && (
+        {/* Invoices sub-view hidden by QaydReady rebrand. */}
+        {/* eslint-disable-next-line no-constant-binary-expression */}
+        {false && activeTab === 'invoices' && (
           <>
 
         {/* Bulk progress */}
