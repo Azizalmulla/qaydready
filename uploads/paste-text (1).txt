@@ -1,0 +1,19 @@
+Redesign the entire visual style of the app with the following specific changes:
+COLOR SCHEME: Primary color is deep navy #1B2A4A. Accent color is gold #C9A84C. White #FFFFFF for text on dark backgrounds. Light grey #F5F5F5 for app interior backgrounds.
+TYPOGRAPHY: Use 'Playfair Display' from Google Fonts for all headings and hero text. Use 'Inter' from Google Fonts for all body text, descriptions, labels, and UI elements.
+LANDING PAGE SECTIONS — use dark navy backgrounds:
+- Header/Navigation: Full navy background. 'InvoiceIQ' in gold Playfair Display on the left. Nav links in white Inter. 'Get Started' button with gold background and navy text.
+- Hero Section: Full navy background. Large white Playfair Display headline. Light grey Inter subheadline. Primary button in gold with navy text, secondary button as white outline. Remove the stock image — replace with a clean minimal card showing extracted invoice fields: Vendor, Date, Amount, Category with a subtle gold border.
+- How It Works Section: Navy background. Three clean white cards with gold step numbers, navy headings, grey body text. Replace all stock photos and AI brain images with simple minimal line icons.
+- Stats Section: Navy background. Gold numbers in large Playfair Display. White labels underneath.
+- Built For Accounting Firms Section: Navy background. White text. Gold checkmarks on the feature list.
+- Call To Action Section: Navy background. White headline. Gold button.
+- Footer: Deep navy. Gold InvoiceIQ logo. White links.
+DASHBOARD AND APP INTERIOR — use clean white backgrounds:
+- Dashboard background: Light grey #F5F5F5.
+- Top navigation bar: White background with navy text and gold active states.
+- Upload area: White card with navy dashed border and gold upload icon in the center.
+- Invoice data table: White background. Navy header row. Alternating light grey rows. Gold status badges.
+- Buttons inside the app: Gold background with navy text for primary actions. Navy outline for secondary actions.
+- All cards and panels inside the dashboard: White background with subtle grey shadow. Sharp corners.
+OVERALL FEEL: Premium financial SaaS. Think Goldman Sachs meets modern fintech. Dark and impressive on the landing page. Clean and functional inside the app. No gradients. No rounded pill shapes. No stock photography. Sharp, confident, trustworthy.

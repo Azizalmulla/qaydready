@@ -1,0 +1,69 @@
+Update the InvoiceIQ landing page with the following changes:
+1. Hero section
+Change the headline to:
+Line 1 (white, Playfair Display): "Financial Compliance."
+Line 2 (white, Playfair Display): "Statements."
+Line 3 (gold, Playfair Display): "Automated."
+Change the subtitle to: "AI extracts data from Arabic and English invoices and financial documents, prepares complete IFRS financial statements, runs automatic MOCI compliance checks, and generates Qayd-ready XBRL files — all in one platform built exclusively for Kuwait."
+Keep "Request a Demo" and "See It In Action" buttons.
+Change the bottom caption to: "Built exclusively for Kuwait — MOCI and Qayd compliant by design."
+Replace the hero visual (the invoice extraction card) with a new visual showing the Generate XBRL tab: display a card with "Generate XBRL Filing" as the header, a Readiness Summary showing 85/100 with a green "QAYD READY" badge, five progress bars (Income Statement 9/10, Balance Sheet 18/20, Cash Flows 10/12, Equity 7/8, Notes 5/6), and a gold "Generate XBRL File" button at the bottom. Style it as a clean white card on the navy hero background matching the existing card design.
+2. Stats row
+Keep all four stats but update the labels:
+
+KWD 10,000 — "Maximum MOCI fine per violation"
+5 — "Complete IFRS financial statements prepared per client file" (change from "10 MOCI checks")
+95%+ — "AI extraction accuracy on Kuwait financial documents" (change from "B2B invoices")
+Jan 2027 — "Qayd XBRL filing becomes mandatory for all Kuwait entities" (keep)
+
+3. How It Works section
+Change subtitle to: "Four steps from document to Qayd-ready XBRL filing"
+Replace the three steps with four:
+01 — Upload
+Icon: upload. Title: "Upload Documents"
+Body: "Drag and drop invoices, trial balances, financial statement PDFs, or Excel schedules — Arabic, English, or bilingual. Up to 10MB each."
+02 — AI Extracts
+Icon: AI/scan. Title: "AI Extracts & Maps"
+Body: "Our AI reads every field and maps figures directly to the correct IFRS taxonomy tags across all five financial statements — automatically."
+03 — Review & Complete
+Icon: checklist. Title: "Review & Complete"
+Body: "Review extracted data, complete any remaining fields, run MOCI compliance checks, and verify your balance sheet balances before filing."
+04 — Generate & Submit
+Icon: document/export. Title: "Generate XBRL & Submit"
+Body: "Generate a complete IFRS-tagged XBRL instance document covering all five statements, ready for direct submission to the Qayd portal by January 2027."
+4. Features bento grid
+Keep: AI Invoice Extraction, MOCI Compliance Check, Client Files, Firm Admin Dashboard, Export Anywhere, Duplicate Detection.
+Remove: "Soft Cap Alerts" card entirely.
+Add two new cards:
+"Financial Statements Module" — icon: document stack in gold. Body: "Prepare all five IFRS financial statements per client file — Income Statement, Balance Sheet, Cash Flows, Equity, and Notes — with AI-assisted data extraction from uploaded documents."
+"Qayd XBRL Filing" — icon: shield/submit in gold. Body: "Generate a complete XBRL instance document covering all five statements with correct ifrs-full taxonomy tags. Readiness scored out of 100 before every export."
+5. What InvoiceIQ Can Read section
+Change the section title to: "What InvoiceIQ Can Read"
+Change the subtitle to: "Our AI is optimised for the financial documents Kuwait accounting firms actually work with."
+Keep: PDF Invoices, Invoice Images, Screenshots, Arabic Invoices, Scanned Documents.
+Add two new cards:
+"Trial Balances" — icon: table/grid. Body: "Excel and PDF trial balances extracted and mapped to IFRS line items automatically."
+"Financial Statements" — icon: document. Body: "Existing financial statement PDFs read and mapped to the correct IFRS taxonomy fields for XBRL tagging."
+6. Comparison table — InvoiceIQ column
+Add two new rows:
+
+"Complete IFRS financial statements module (5 statements)" — ✓ InvoiceIQ, ✗ Generic Global Tools
+"Qayd XBRL instance document generation" — ✓ InvoiceIQ, ✗ Generic Global Tools
+
+7. Built for Accounting Firms section
+Change the body text to: "InvoiceIQ is built exclusively for Kuwait accounting firms. From invoice processing to complete IFRS financial statement preparation and Qayd XBRL filing — every feature is designed around how your team actually works."
+Update the bullet points:
+
+"AI extraction of Arabic and English invoices and financial documents in seconds"
+"Complete IFRS financial statements — Income Statement, Balance Sheet, Cash Flows, Equity, and Notes — prepared per client file"
+"Automatic MOCI compliance check on every invoice uploaded"
+"Qayd XBRL export — complete instance document covering all 5 statements, ready for January 2027 mandatory filing"
+"Firm admin dashboard — monitor team performance, MOCI compliance, and client XBRL readiness in real time"
+"Export to CSV, Excel, or PDF — compatible with QuickBooks, Zoho Books, Tally Prime, Odoo, and your existing workflow"
+"Automatic duplicate invoice detection — flags double entries instantly"
+"5-year invoice archive maintained automatically for MOCI inspection readiness"
+
+8. Footer CTA
+Change "Ready to automate your invoices?" to: "Ready to file with Qayd?"
+Change the subtitle if present to: "InvoiceIQ prepares your complete IFRS financial statements and generates Qayd-ready XBRL files — before January 2027."
+Keep everything else exactly the same.

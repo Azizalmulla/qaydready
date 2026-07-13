@@ -1,0 +1,44 @@
+{
+    "title": "user_profiles",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "user_id": {
+            "type": "string",
+            "description": "User ID"
+        },
+        "full_name": {
+            "type": "string",
+            "description": "Full name"
+        },
+        "company_name": {
+            "type": "string",
+            "description": "Company name"
+        },
+        "firm_id": {
+            "type": "integer",
+            "description": "Firm ID"
+        },
+        "role": {
+            "type": "string",
+            "description": "Role"
+        },
+        "invited_by": {
+            "type": "string",
+            "description": "Invited by"
+        },
+        "is_super_admin": {
+            "type": "boolean",
+            "description": "Super admin flag"
+        }
+    },
+    "required": [
+        "id",
+        "user_id",
+        "full_name",
+        "company_name"
+    ]
+}

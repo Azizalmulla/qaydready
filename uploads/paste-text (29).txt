@@ -1,0 +1,70 @@
+Add an XBRL Validation layer to the Generate XBRL tab in the client file detail view. This validation runs automatically after the user clicks "Generate XBRL File" and before the file downloads. The validation checks the generated XML against four layers of rules, then displays a Validation Report panel.
+Validation trigger:
+When "Generate XBRL File" is clicked, run all validation checks first. If any blocking errors exist, prevent the download and show the Validation Report. If only warnings exist, show the Validation Report with a "Download Anyway" option. If all checks pass, show a brief green success banner and download immediately.
+The four validation layers and their specific checks:
+Layer 1 — XML Structure (Blocking Errors)
+XML is well-formed — all tags properly opened and closed
+All namespace declarations present (xbrl, xbrli, ifrs-full, iso4217, moci, xsi)
+Every fact element has a valid contextRef that matches a defined context ID in the document
+Every numeric fact element has a unitRef attribute
+Every monetary fact has unitRef="KWD" — no other currency allowed
+Every monetary fact has decimals="3" — KWD requires 3 decimal places
+No duplicate fact elements with the same element name and contextRef but different values (inconsistent duplicates — these cause Qayd rejection)
+Context period: startDate must be before endDate — never equal, never reversed
+Context instant date must be a valid calendar date
+Layer 2 — IFRS Business Rules (Blocking Errors)
+Total Assets = Total Equity and Liabilities (balance sheet must balance — tolerance of KWD 0.001)
+Gross Profit = Revenue minus Cost of Sales (tolerance KWD 0.001)
+Profit before tax = Gross Profit minus Distribution Costs minus Administrative Expenses minus Other Expenses plus Finance Income minus Finance Costs plus Share of Profit of Associates (tolerance KWD 0.001)
+Profit for the period = Profit before tax minus Income Tax Expense (tolerance KWD 0.001)
+Total Comprehensive Income = Profit for the period plus Other Comprehensive Income (tolerance KWD 0.001)
+Net cash increase/decrease = Operating + Investing + Financing cash flows (tolerance KWD 0.001)
+Closing equity in equity statement must match Total Equity on Balance Sheet (tolerance KWD 0.001)
+Total Assets cannot be negative
+Total Equity and Liabilities cannot be negative
+Revenue cannot be negative
+Cash and cash equivalents at end of period must match balance sheet cash figure (tolerance KWD 0.001)
+Layer 3 — Required Fields (Blocking Errors)
+moci:ReportingEntityName must be present and non-empty
+moci:CommercialRegistrationNumber must be present and non-empty
+moci:AuditFirmName must be present and non-empty
+moci:AuditorName must be present and non-empty
+moci:AccountingStandard must be present with value "IFRS"
+moci:ReportingCurrency must be present with value "KWD"
+Context startDate must be present and valid
+Context endDate must be present and valid
+ifrs-full:Revenue must be present
+ifrs-full:Assets must be present
+ifrs-full:Equity must be present
+Layer 4 — Data Quality Warnings (Non-blocking)
+Cost of Sales greater than Revenue — unusual, flag as warning "Cost of Sales exceeds Revenue — verify figures"
+Negative retained earnings — flag as warning "Negative retained earnings detected — verify opening balances"
+Zero total assets — flag as warning "Total Assets is zero — balance sheet may be incomplete"
+Zero revenue AND zero cost of sales — flag as warning "No income statement data detected — income statement may be incomplete"
+Fiscal year end date more than 12 months after start date — flag as warning "Fiscal period exceeds 12 months — verify dates"
+Fiscal year start date is in the future — flag as warning "Fiscal year start date is in the future — verify dates"
+Any numeric value exceeding KWD 100,000,000 — flag as warning "Unusually large value detected — verify figures"
+Validation Report UI:
+Display a panel titled "XBRL Validation Report" directly above the Generate XBRL File button, replacing the readiness summary temporarily. Show three sections:
+✅ Passed (green) — list of all checks that passed, collapsed by default, expandable
+⚠️ Warnings (amber) — list of non-blocking issues, each with: check name, description, and "Go to field →" link directing to the specific tab and field
+❌ Errors (red) — list of blocking errors, each with: check name, description of the problem, specific value that caused it where applicable, and "Go to field →" link directing to the specific tab and field
+Below the three sections show:
+Total passed count in green
+Total warnings count in amber
+Total errors count in red
+If errors > 0: red "Fix X errors before exporting" button — clicking dismisses the report and scrolls to the first error field
+If errors = 0 and warnings > 0: gold "Download with X warnings" button + grey "Review warnings" button
+If errors = 0 and warnings = 0: gold "Download XBRL File ✓ Validated" button — clicking downloads immediately
+The "Go to field →" links:
+Each error and warning must link to the exact tab and field causing the issue:
+Balance sheet errors → Balance Sheet tab, scroll to relevant field
+Income statement calculation errors → Income Statement tab, scroll to relevant field
+Cash flow errors → Cash Flows tab
+Entity information errors → Generate XBRL tab, Entity Information section
+Date errors → Generate XBRL tab, fiscal year date fields
+Re-validation:
+After the accountant fixes errors and returns to the Generate XBRL tab, show a "Re-run Validation" button. Validation does not re-run automatically — only when explicitly triggered or when Generate XBRL File is clicked again.
+Demo page:
+In the demo, Al Saqr Trading Co. W.L.L (the complete client file at 85/100) should show the validation passing all checks with zero errors and zero warnings — green "Download XBRL File ✓ Validated" button active. Gulf Star Logistics W.L.L (55/100) should show 3 blocking errors when validation is attempted — missing auditor name, balance sheet incomplete, cash flows empty.
+Keep everything else exactly the same.

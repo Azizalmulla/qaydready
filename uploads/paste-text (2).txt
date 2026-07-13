@@ -1,0 +1,36 @@
+Add a pricing section to the landing page between the 'Built for Accounting Firms' section and the Call To Action section. Here are the exact requirements:
+SECTION BACKGROUND: Navy #1B2A4A
+TITLE: 'Simple, Transparent Pricing' in white Playfair Display, centered
+SUBTITLE: 'Per user. No hidden fees. Cancel anytime.' in light grey Inter, centered
+TOGGLE: Directly below the subtitle add a monthly/annual toggle switch. Two options: 'Monthly' and 'Annual'. When Annual is selected show a small gold badge next to it saying '2 months free'. Default to Monthly. The toggle should be gold when active and navy outline when inactive.
+PRICING CARDS: Show 3 cards side by side on a slightly lighter navy background. All cards have white background, sharp corners, subtle gold border.
+CARD 1 — STARTER:
+- Navy label at top: 'STARTER'
+- Subtitle: '1 to 5 users'
+- Monthly price: '5 KWD' in large gold Playfair Display with '/user/month' in small grey
+- Annual price (shown when annual toggle selected): '50 KWD' in large gold with '/user/year' in small grey
+- When annual is selected show a green badge under the price saying 'Save 10 KWD per user'
+- Gold divider line
+- Feature list with gold checkmarks: Unlimited invoice uploads | AI data extraction | Bilingual Arabic & English | Google Sheets export | Visual charts | Email support
+- Navy 'Get Started' button at bottom
+CARD 2 — GROWTH (make this card slightly larger and add a gold 'MOST POPULAR' badge at the top):
+- Navy label: 'GROWTH'
+- Subtitle: '6 to 15 users'
+- Monthly price: '4.500 KWD' in large gold Playfair Display with '/user/month' in small grey
+- Annual price (shown when annual toggle selected): '45 KWD' in large gold with '/user/year' in small grey
+- When annual is selected show a green badge under the price saying 'Save 9 KWD per user'
+- Gold divider line
+- Feature list with gold checkmarks: Everything in Starter | Faster processing priority | Advanced chart reporting | Dedicated account setup
+- Gold 'Get Started' button at bottom
+CARD 3 — SCALE:
+- Navy label: 'SCALE'
+- Subtitle: '16 to 30 users'
+- Monthly price: '4 KWD' in large gold Playfair Display with '/user/month' in small grey
+- Annual price (shown when annual toggle selected): '40 KWD' in large gold with '/user/year' in small grey
+- When annual is selected show a green badge under the price saying 'Save 8 KWD per user'
+- Gold divider line
+- Feature list with gold checkmarks: Everything in Growth | Maximum volume discount | Priority support | Early access to new features
+- Navy 'Get Started' button at bottom
+BELOW THE CARDS: Show this text in light grey centered: '30+ users? Contact us for a custom enterprise plan.' Make 'Contact us' a gold clickable link that opens a mailto to hello@invoiceiq.com.kw
+ANNUAL TOGGLE BEHAVIOUR: When the user switches to Annual, all three prices update simultaneously to show yearly rates, the green savings badges appear under each price, and a subtle gold banner appears above the cards saying 'Pay annually — get 2 months completely free'
+Keep everything else on the page exactly the same.

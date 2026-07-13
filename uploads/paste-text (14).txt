@@ -1,0 +1,45 @@
+Three changes — hero card extracted state, demo page invoice detail view, and landing page export copy:
+1. Hero card — fix extracted state
+Keep the invoice state (image 1) exactly as is — it looks good. Keep the Processing animation exactly as is. Only change the extracted state card (image 2):
+Remove the "Extracted Invoice" plain header. Replace with a small gold uppercase label "AI EXTRACTION COMPLETE" in Inter tracking-widest, 11px, above a larger "✓ Completed" badge in green aligned right — these two sit on the same row as a proper header bar.
+Expand the fields shown — display all of these in two columns of field rows (icon + label + value format, same style as current):
+Left column: Vendor, Invoice #, Date, Amount (KWD), Category
+Right column: CR Number, Buyer, Payment Terms, Line Items (show "3 items extracted"), Status
+Below the fields, a thin divider line, then two badges side by side but larger and more prominent than current:
+MOCI badge: navy #1B2A4A background, gold shield icon, gold text "9/10 MOCI Compliant" — pill shape, padding 10px 18px, font-size 14px bold.
+Confidence badge: green background #16A34A, white checkmark, white text "High Confidence — 94%" — same size pill.
+Below the badges, one small grey disclaimer line: "CR number validity is not verified against official registry."
+Remove the empty white space below the badges — card should end just below the disclaimer with appropriate padding, no blank area.
+
+2. Demo page — clickable invoice rows with detail view
+In the Accountant View tab, make every invoice row in the Unassigned Invoices table clickable. Clicking a row opens a full invoice detail view within the demo (same tab, swap the content area, no page navigation). Add a "← Back to Invoices" link top left that returns to the dashboard view.
+Show this layout for each invoice:
+Top section: firm folder icon + vendor name as h1 + invoice number in small grey. Right side: Refresh, Export buttons visual only.
+Four stat cards in a row: Confidence Score (percentage in green/amber matching the badge), MOCI Score (X/10), Status pill, Invoice Date.
+Two-column detail panel below, white card, labelled sections:
+Extracted Fields (left column, editable-looking inputs with light grey background): Vendor Name, Buyer Name, Invoice Number, Invoice Date, Payment Terms, Total Amount (KWD), Category, CR Number.
+Line Items table below the two columns: Description | Qty | Unit Price (KWD) | Total (KWD). Show realistic line items matching each invoice.
+Right column: Confidence Check breakdown — five fields each with a score bar:
+
+Invoice Number: High 100% — green
+Total Amount: High 100% — green
+Vendor Name: High/Medium — green or amber matching overall badge
+Invoice Date: High 100% — green
+Line Items: Medium 70% — amber
+
+Below that: MOCI Compliance — the 10-point checklist with green checks and amber/red marks matching the invoice's MOCI score.
+Use this data:
+Row 1 — Al Noor Contracting Co., INV-2026-0118, 2026-04-12, Construction, 94% confidence, 9/10 MOCI:
+Buyer: Kuwait Infrastructure W.L.L | Payment Terms: Net 30 | Amount: KWD 4,750.000 | CR Number: 78432/2021
+Line items: Site Survey & Assessment — 1 — KWD 1,200.000 — KWD 1,200.000 | Civil Works Supervision — 3 — KWD 850.000 — KWD 2,550.000 | Material Supply Management — 1 — KWD 1,000.000 — KWD 1,000.000
+MOCI: 9/10 — all green except Delivery date present (amber)
+Row 2 — National Supply Services W.L.L, INV-2026-0094, 2026-03-28, Wholesale Trade, 71% confidence, 6/10 MOCI:
+Buyer: Al Rashidi Trading Co. | Payment Terms: Net 15 | Amount: KWD 2,180.500 | CR Number: —
+Line items: Office Supplies Bulk Order — 50 — KWD 12.500 — KWD 625.000 | Stationery & Print Materials — 30 — KWD 8.500 — KWD 255.000 | Storage & Packaging Materials — 20 — KWD 65.025 — KWD 1,300.500
+MOCI: 6/10 — green on Arabic present, invoice date, quantities, KWD pricing, invoice number, line items — amber on seller MOCI number, buyer address, delivery date, itemized descriptions
+
+3. Landing page — update export compatibility copy
+In the Features bento grid, update the "Export Anywhere" card body text to: "Export to CSV, Excel, or PDF with UTF-8 Arabic encoding. Compatible with QuickBooks, Zoho Books, Tally Prime, Odoo, and any accounting software your firm already uses."
+In the "Built for Accounting Firms" section, update the export bullet point from "Export to CSV, Excel, or PDF with UTF-8 encoding for Arabic text" to "Export to CSV, Excel, or PDF — feeds directly into QuickBooks, Zoho Books, Tally Prime, Odoo, and your existing workflow."
+In the How It Works section, Step 3 "Review & Export" body text, add at the end: "Compatible with all major accounting platforms used in Kuwait."
+Keep everything else exactly the same.

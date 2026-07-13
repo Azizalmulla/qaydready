@@ -1,0 +1,140 @@
+Add a Qayd XBRL Export module to InvoiceIQ. This module sits inside the existing client file detail view as a new tab. Apply the full InvoiceIQ design system throughout — navy #1B2A4A, gold #C9A84C, Playfair Display headings, Inter body.
+
+1. New "XBRL Export" tab in client file detail view
+Add a third tab in the client file detail view labeled "XBRL Export" with a small green pill badge "Qayd Ready" next to the label. This tab contains the full XBRL generation interface. The tab sits alongside the existing invoice list tab and any other existing tabs — do not remove or modify existing tabs.
+
+2. XBRL Export tab layout
+Entity Information section — white card, full width, heading "Entity Information" in Playfair Display navy. Editable form fields in two columns, pre-filled from firm data where available:
+Left column:
+
+Reporting Entity Name — pre-filled from client file name
+Commercial Registration Number (CR Number) — text field
+Fiscal Year Start Date — date picker
+Accounting Standard — pre-filled "IFRS" locked field, not editable
+
+Right column:
+
+Audit Firm Name — text field
+Auditor Name — text field
+Fiscal Year End Date — date picker
+Reporting Currency — pre-filled "KWD" locked field, not editable
+
+
+Financial Summary section — four white stat cards in a row, automatically calculated from all invoices in the client file:
+
+Total Revenue — sum of all credit invoices — value in green
+Total Expenses — sum of all debit invoices — value in red
+Gross Profit — net credit minus debit — green if positive, red if negative
+Total Invoices Included — count of all invoices in client file — value in navy
+
+
+IFRS Taxonomy Mapping table — white card, full width. Heading "IFRS Taxonomy Mapping" in Playfair Display navy. Subtitle in grey: "Your invoice data mapped to IFRS XBRL tags for Qayd submission."
+Table with navy header row: Financial Item | InvoiceIQ Source | XBRL Tag | Value (KWD)
+Rows — all values dynamically calculated from client file invoice data:
+
+Revenue | Credit invoices total | ifrs-full:Revenue | [calculated]
+Cost of Sales | Debit invoices total | ifrs-full:CostOfSales | [calculated]
+Gross Profit | Net (Credit minus Debit) | ifrs-full:GrossProfit | [calculated]
+Professional Services | Category: Professional Services | ifrs-full:ProfessionalFeesExpense | [calculated]
+Construction | Category: Construction | ifrs-full:OtherExpenseByNature | [calculated]
+Wholesale Trade | Category: Wholesale Trade | ifrs-full:CostOfMerchandiseSold | [calculated]
+Food & Beverage | Category: Food & Beverage | ifrs-full:OtherExpenseByNature | [calculated]
+Logistics | Category: Logistics | ifrs-full:OtherExpenseByNature | [calculated]
+Other | All remaining categories | ifrs-full:OtherExpenses | [calculated]
+
+If a category has no invoices the row shows KWD 0.000 — do not hide empty rows.
+
+Validation Checklist section — white card, full width. Heading "XBRL Readiness Check" in Playfair Display navy.
+Two column checklist — each item shows green ✅ if complete or amber ⚠️ if missing with a short action note:
+Left column:
+
+Reporting entity name present
+CR number entered
+Fiscal year start date set
+Fiscal year end date set
+Accounting standard confirmed (IFRS)
+
+Right column:
+
+Revenue data available
+Expense data available
+Currency confirmed (KWD)
+Auditor name entered
+Audit firm name entered
+
+Overall readiness score below checklist: large "X/10" in Playfair bold navy. Status pill:
+
+10/10 — green "Ready to Export"
+7-9/10 — amber "Almost Ready — complete missing fields"
+Below 7 — red "Complete required fields before exporting"
+
+
+3. Action buttons row
+Three buttons below the validation checklist:
+"Generate XBRL File" — gold #C9A84C filled, dark navy text, bold — primary action. Only fully active when readiness score is 7/10 or above. Below 7/10 it shows as greyed out with tooltip "Complete required fields to enable export."
+"Download Sample File" — outline navy, secondary — always active. Downloads a pre-filled example XBRL file using Al Saqr Trading Co. W.L.L demo data with realistic Kuwait values.
+"View Qayd Portal" — outline navy, secondary — opens https://qayd.moci.gov.kw in a new tab.
+
+4. Generated XBRL file structure
+When "Generate XBRL File" is clicked, generate and download a valid .xml XBRL instance document. File named: [ClientName]_XBRL_[FiscalYearEnd].xml
+The file must follow XBRL 2.1 specification with IFRS taxonomy and MOCI Kuwait identifiers:
+xml<?xml version="1.0" encoding="UTF-8"?>
+<xbrl 
+  xmlns="http://www.xbrl.org/2003/instance"
+  xmlns:xbrli="http://www.xbrl.org/2003/instance"
+  xmlns:ifrs-full="http://xbrl.ifrs.org/taxonomy/2023/ifrs-full"
+  xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+  xmlns:moci="https://qayd.moci.gov.kw/taxonomy"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <context id="CurrentPeriod">
+    <entity>
+      <identifier scheme="https://qayd.moci.gov.kw/cr">[CR_NUMBER]</identifier>
+    </entity>
+    <period>
+      <startDate>[FISCAL_YEAR_START]</startDate>
+      <endDate>[FISCAL_YEAR_END]</endDate>
+    </period>
+  </context>
+
+  <unit id="KWD">
+    <measure>iso4217:KWD</measure>
+  </unit>
+
+  <!-- Entity Information -->
+  <moci:ReportingEntityName contextRef="CurrentPeriod">[ENTITY_NAME]</moci:ReportingEntityName>
+  <moci:CommercialRegistrationNumber contextRef="CurrentPeriod">[CR_NUMBER]</moci:CommercialRegistrationNumber>
+  <moci:AuditFirmName contextRef="CurrentPeriod">[AUDIT_FIRM_NAME]</moci:AuditFirmName>
+  <moci:AuditorName contextRef="CurrentPeriod">[AUDITOR_NAME]</moci:AuditorName>
+  <moci:AccountingStandard contextRef="CurrentPeriod">IFRS</moci:AccountingStandard>
+  <moci:ReportingCurrency contextRef="CurrentPeriod">KWD</moci:ReportingCurrency>
+
+  <!-- Income Statement -->
+  <ifrs-full:Revenue contextRef="CurrentPeriod" unitRef="KWD" decimals="3">[TOTAL_CREDIT]</ifrs-full:Revenue>
+  <ifrs-full:CostOfSales contextRef="CurrentPeriod" unitRef="KWD" decimals="3">[TOTAL_DEBIT]</ifrs-full:CostOfSales>
+  <ifrs-full:GrossProfit contextRef="CurrentPeriod" unitRef="KWD" decimals="3">[NET]</ifrs-full:GrossProfit>
+
+  <!-- Expense Breakdown by Category -->
+  <ifrs-full:ProfessionalFeesExpense contextRef="CurrentPeriod" unitRef="KWD" decimals="3">[PROFESSIONAL_SERVICES]</ifrs-full:ProfessionalFeesExpense>
+  <ifrs-full:CostOfMerchandiseSold contextRef="CurrentPeriod" unitRef="KWD" decimals="3">[WHOLESALE_TRADE]</ifrs-full:CostOfMerchandiseSold>
+  <ifrs-full:OtherExpenses contextRef="CurrentPeriod" unitRef="KWD" decimals="3">[OTHER]</ifrs-full:OtherExpenses>
+
+</xbrl>
+All values in brackets populated dynamically from the client file data and entity information form. All KWD values formatted to exactly 3 decimal places. Dates formatted as YYYY-MM-DD.
+
+5. Qayd submission instructions panel
+Collapsible panel below the action buttons — collapsed by default, click to expand. Title: "How to Submit to Qayd Portal" with a chevron icon.
+When expanded shows three steps in a clean numbered layout:
+
+Step 1: Complete all entity information fields above and ensure readiness score is 10/10
+Step 2: Click "Generate XBRL File" to download your formatted submission file
+Step 3: Visit qayd.moci.gov.kw, log in with Kuwait Mobile ID, and upload your .xml file
+
+Small note in grey below steps: "Qayd electronic filing is optional throughout 2026 and becomes mandatory for all legal entities from January 1, 2027 under Kuwait Companies Law No. 1 of 2016. Non-compliance may result in commercial license penalties."
+
+6. Landing page updates
+In the InvoiceIQ landing page Features bento grid add a new card: gold document-check icon, heading "Qayd XBRL Export", body text: "Generate Qayd-ready XBRL files from your extracted invoice data in one click. Be compliant before Kuwait's mandatory January 2027 deadline — no specialist software or consultants needed."
+In the Built for Accounting Firms section add a new bullet point to the two-column list: "Qayd XBRL export — generate compliant IFRS-tagged financial statement files for Kuwait's mandatory 2027 electronic filing requirement, directly from your extracted invoice data."
+In the MOCI Compliance section add one new checklist item to the 10-point MOCI checklist display: "Qayd XBRL financial statement filing" with an amber dot — upcoming requirement, not yet mandatory.
+
+Keep everything else exactly the same.

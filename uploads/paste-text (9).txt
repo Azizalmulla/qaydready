@@ -1,0 +1,41 @@
+Replace the entire demo page with a two-tab static showcase. No upload interactions, no processing buttons. All data is hardcoded and realistic. Tabs: "Accountant View" and "Firm Admin View". Tab switcher sits below the page heading, styled with the active tab in navy #1B2A4A and inactive in outline. Page heading stays: "See InvoiceIQ in Action" with subtitle "Explore the exact interface your team will use."
+
+TAB 1 — ACCOUNTANT VIEW
+Replicate the real dashboard layout exactly:
+Top bar: "Dashboard" in Playfair Display h1, subtitle "Upload, organize, and review your invoices". Right side buttons: Refresh (outline), Export (outline with dropdown arrow), Upload Invoice (gold #C9A84C, disabled/non-functional).
+Monthly Usage bar card (full width, white card): Left side shows "MONTHLY USAGE" in small uppercase grey, "Premium" in bold navy below it. Right side shows "47 / 750" bold and "invoices this month" in small grey. Gold progress bar below at ~6% fill. "6% used" label beneath bar.
+Net legend row: "Net legend:" label then "positive" in green, "negative" in red, "zero" in grey.
+"Client Files" section heading with "Drag cards to reorder. Click a card to open its dedicated workspace, or mark it complete when you're done." subtitle. Right side: Refresh (outline), New Client File (navy, non-functional).
+Three client file cards in a row:
+Card 1 — Al Saqr Trading Co. W.L.L, "4 invoices", green COMPLETE badge top right (solid green, no arrow bleed), Mark Incomplete button at bottom. CREDIT 2,340.500 green, DEBIT 890.250 red, NET 1,450.250 green.
+Card 2 — Gulf Star Logistics W.L.L, "6 invoices", no complete badge, Mark Complete button at bottom. CREDIT 5,120.000 green, DEBIT 1,875.000 red, NET 3,245.000 green.
+Card 3 — Bayan Commercial Group W.L.L, "2 invoices", no complete badge, Mark Complete button. CREDIT 780.500 green, DEBIT 780.500 red, NET 0.000 in default grey.
+Below the cards: dashed upload zone with gold upload icon, "Drag & drop invoices here" bold, "PDF, JPG, or PNG — up to 10MB each." in grey. Non-functional.
+"Unassigned Invoices" section heading, subtitle "Invoices that haven't been moved into a client file yet." Search bar (non-functional, placeholder text "Search by vendor, buyer, invoice number, category, CR number...").
+Table with navy header row: Vendor | Invoice # | Date | Category | Confidence Check | MOCI Compliance | Status | Actions
+Two rows:
+Row 1: Al Noor Contracting Co. | INV-2026-0118 | 2026-04-12 | Construction | Green badge "94%" | Green badge "9/10" | "completed" pill outline | eye icon, three-dot icon, delete icon (red trash)
+Row 2: National Supply Services W.L.L | INV-2026-0094 | 2026-03-28 | Wholesale Trade | Amber badge "71%" | Amber badge "6/10" | "pending" pill outline | eye icon, three-dot icon, delete icon
+
+TAB 2 — FIRM ADMIN VIEW
+Replicate the real firm admin dashboard exactly:
+Top bar: "Firm Admin Dashboard" in Playfair Display h1, subtitle "Firm-wide invoice analytics and team management". Right side: Reports dropdown (outline), Firm Settings (outline), Refresh (outline). All non-functional.
+Four stat cards in a row (white cards, light grey icon top left):
+
+Invoices This Month: 312
+Active Users This Month: 4
+Avg Invoices Per User: 78
+Avg MOCI Compliance This Month: 8.2/10
+
+Team Performance card (white, full width): "Team Performance" bold with gold bar chart icon, subtitle "Invoices processed per team member this month". Daily/Weekly/Monthly toggle — Monthly active (navy). Bar chart showing 4 bars for: Sara Al Rashidi (94 invoices, navy), Mohammed Al Fahad (88 invoices, navy), Layla Al Mutairi (76 invoices, navy), Ahmad Al Shammari (54 invoices, navy). Y-axis 0–100, clean gridlines.
+MOCI Compliance by Member card (white, full width): "MOCI Compliance by Member" bold with gold shield icon, subtitle "Average MOCI score per team member this month (0–10 scale)". Daily/Weekly/Monthly toggle — Monthly active. Legend: ≥8 Strong (green), 5–7.9 Moderate (amber), <5 Weak (deep red #8B2E2E). Bar chart: Sara Al Rashidi 8.8 (green), Mohammed Al Fahad 8.1 (green), Layla Al Mutairi 7.4 (amber), Ahmad Al Shammari 6.9 (amber).
+Team Management card (white, full width): "Team Management" bold with gold people icon. "Invite Member" gold button top right (non-functional). Table with columns: Name | Email | Role | Usage This Month | Avg Compliance | Last Login (AST) | Actions
+Four rows:
+
+Sara Al Rashidi | sara@alfirmkw.com | member pill (outline) | progress bar 94/750 showing 13% | green "8.8/10" pill | 28 Apr 2026, 08:14 | Edit (outline), Remove (red text)
+Mohammed Al Fahad | m.fahad@alfirmkw.com | member | 88/750 12% | green "8.1/10" | 27 Apr 2026, 17:42 | Edit, Remove
+Layla Al Mutairi | layla@alfirmkw.com | member | 76/750 10% | amber "7.4/10" | 28 Apr 2026, 07:55 | Edit, Remove
+Ahmad Al Shammari | ahmad@alfirmkw.com | admin pill (gold outline) | 54/750 7% | amber "6.9/10" | 26 Apr 2026, 14:30 | Edit, Remove
+
+
+Apply the full design system throughout: navy #1B2A4A, gold #C9A84C, Playfair Display headings, Inter body, white cards on light grey background, no bright red except #8B2E2E for non-compliant states. All buttons and interactions are visual only — nothing is functional. Keep everything else exactly the same.

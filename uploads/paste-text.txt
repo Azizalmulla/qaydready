@@ -1,0 +1,12 @@
+Build a SaaS web application called "InvoiceIQ" for accounting firms in Kuwait. Here is exactly what it should do and look like:
+LANDING PAGE
+Clean, professional design with a dark navy and white color scheme. Header with logo "InvoiceIQ" on the left and a "Login / Sign Up" button on the right. Hero section with the headline: "Turn Any Invoice Into Clean Financial Data — In Seconds." Subheadline: "Built for Kuwait's accounting firms. Upload invoices in Arabic or English and get structured data and visual reports automatically." A clear CTA button: "Start Free Trial". Below the hero, show 3 feature cards: 1) "Upload Any Invoice" — drag and drop or click to upload PDF, JPG, or PNG 2) "AI Extracts Everything" — Vendor, date, amount, invoice number, category extracted automatically 3) "Instant Google Sheets Report" — Clean structured data plus automatic charts generated instantly. At the bottom add a simple footer with "InvoiceIQ © 2026".
+AUTHENTICATION
+Simple sign up and login pages. Sign up requires: Full name, company name, email, password. Login requires email and password. After login redirect to the dashboard.
+DASHBOARD
+After login, show a clean dashboard with: A welcome message showing the user's company name. A large upload area in the center — dashed border box saying "Drag & Drop Invoice Here or Click to Upload". Support PDF, JPG, PNG files up to 10MB. Below the upload area show a table of previously processed invoices with columns: Invoice #, Vendor, Date, Amount, Category, Status. A "View Report" button next to each processed invoice.
+PROCESSING PAGE
+After upload show a processing screen with a simple loading animation and the text "Extracting invoice data..." When complete show the extracted data fields clearly: Vendor Name, Invoice Number, Invoice Date, Due Date, Total Amount, Tax Amount, Category. Allow the user to edit any field before confirming. A "Confirm & Save to Google Sheets" button at the bottom.
+DESIGN REQUIREMENTS
+Professional and minimal. Mobile responsive. Navy blue (#1B2A4A) and white color scheme with gold (#C9A84C) accent color. Clean sans-serif font. No clutter.
+Do not build payment integration yet. Do not build Google Sheets API connection yet — just show a success message saying "Saved to Google Sheets" as a placeholder. Focus on making the UI clean, professional and fully functional for the upload and display flow.

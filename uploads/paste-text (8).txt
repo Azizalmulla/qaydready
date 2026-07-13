@@ -1,0 +1,61 @@
+Update the landing page with the following changes:
+1. Navigation
+Add a "Demo" link in gold to the navigation bar, placed immediately after "Pricing" in the nav links. The navigation should read left to right: How It Works, Features, Pricing, Demo. Demo should be styled in gold to draw the eye. It links to /demo and is visible to all users whether logged in or not.
+2. Hero section — extracted invoice card
+Update the Extracted Invoice card to include two additional rows below Amount:
+
+MOCI Compliance row showing a green badge "9/10 Compliant"
+Confidence row showing a green badge "High Confidence"
+Keep everything else in the card the same.
+
+Update the hero subheading to: "Upload B2B invoices in Arabic or English. AI extracts every field in seconds and automatically checks MOCI compliance — built exclusively for Kuwait accounting firms."
+3. Gold banner strip
+Change text to: "The only invoice processing platform built specifically for Kuwait's MOCI compliance requirements"
+4. Stats bar
+
+Change "10X Faster Processing" to "60x Faster Than Manual Entry"
+Keep "95%+ Accuracy Rate"
+Change "90% Time Saved" to "All MOCI Checks Per Invoice"
+
+5. Compliance section
+Change heading to: "MOCI Compliance Is Tightening. Are Your Clients' Invoices Ready?"
+Replace body text with: "Kuwait's Ministry of Commerce and Industry requires all businesses to maintain invoices meeting strict mandatory standards — Arabic as primary language, seller registration number, itemized descriptions, KWD pricing, and more. InvoiceIQ checks every invoice against all MOCI requirements automatically the moment it is uploaded, flags gaps before they become violations, and generates compliance reports ready for client delivery or MOCI inspection."
+Update the three stat cards:
+
+Keep "KWD 10,000" — update label to "Maximum fine per MOCI violation"
+Replace the digital storefront closure card with: large label "Automatic", subtext "Compliance check on every invoice — no manual trigger needed"
+Keep "5 Years" — update label to "Mandatory invoice retention required by MOCI"
+
+Remove the paragraph mentioning Digital Commerce Law 2026 and IFRS 18 entirely.
+6. What InvoiceIQ Can Read section
+Remove the "Handwritten Invoices" card entirely. Leave the grid as 5 items, do not replace it.
+7. Built for Accounting Firms section
+Update subheading to: "InvoiceIQ is built exclusively for B2B invoice processing at Kuwait accounting firms. Every feature is designed around how your team actually works — client files, team oversight, MOCI compliance, and clean structured exports."
+Replace feature list with:
+
+AI extraction of Arabic and English B2B invoices in seconds
+Automatic MOCI compliance check on every invoice uploaded
+Client Files — organise invoices by client, track Credit, Debit, and Net per file
+Firm admin dashboard — monitor team performance and compliance in real time
+Export to CSV, Excel, or PDF with UTF-8 encoding for Arabic text
+5-year invoice archive maintained automatically for MOCI inspection readiness
+
+8. Trusted by Kuwait Accounting Firms section
+Remove the five gold stars and "Join the firms already automating their invoice compliance with InvoiceIQ." Replace with: "Built for Kuwait's accounting firms. Designed around MOCI requirements, Arabic-first invoices, and the way your team actually works."
+9. Pricing section
+Change heading to: "Simple, Transparent Pricing"
+Change subheading to: "Two components. No hidden fees."
+Remove existing pricing layout entirely. Replace with two clean side-by-side components:
+Component 1 — Platform Fee
+Label: "Platform Fee"
+Subtitle: "Per firm per month"
+Price: "150 KWD"
+Description: "Covers your firm admin dashboard, team management, compliance reporting, and full platform access."
+Component 2 — Per Accountant
+Label: "Per Accountant"
+Subtitle: "Per user per month"
+Price: "25 KWD"
+Description: "Each accountant gets full invoice processing access with a generous monthly invoice allowance."
+Remove the trial line entirely. Keep only: "No hidden fees. Annual contracts available with 2 months free."
+Replace "Request a Proposal" button with a single gold "Get Started" button.
+Keep everything else exactly the same.

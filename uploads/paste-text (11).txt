@@ -1,0 +1,91 @@
+Full redesign of the landing page. Keep all existing content and copy but completely rebuild the visual design, layout, and interactions. Do not change the demo page or any other page. The existing design system stays — navy #1B2A4A, gold #C9A84C, Playfair Display headings, Inter body — but apply it with dramatically more visual sophistication.
+
+GLOBAL RULES
+Add scroll-triggered fade-up animation to every section: on page load all sections below the fold start invisible and 30px lower, then fade in and slide up to position when scrolled into view using IntersectionObserver (300ms ease-out, threshold 0.15). Sticky navbar — stays fixed at top on scroll with a white background and 1px bottom border appearing on scroll. All cards get hover: translateY(-3px) and box-shadow deepens. Buttons get subtle scale(1.02) on hover. No section uses the same background as the one before it — alternate between navy #1B2A4A and white/near-white.
+
+SECTION 1 — HERO
+Full-width navy #1B2A4A background. Minimum height 92vh.
+Add a very subtle radial gradient glow in gold (#C9A84C at 4% opacity) centered behind the right-side card — like a soft ambient light source. Do not make it visible as a shape, just a warm glow behind the card.
+Left side (50% width, vertically centered):
+
+Small gold uppercase label above headline: "BUILT FOR KUWAIT ACCOUNTING FIRMS"
+Headline in Playfair Display, white, 64px: "Invoice Compliance. Automated."
+Subheadline in Inter, light grey #CBD5E1, 18px, max-width 440px: "AI extracts every field from Arabic and English B2B invoices and automatically checks all 10 MOCI requirements — in seconds."
+Two buttons side by side: "Request a Demo" (gold filled, dark navy text) and "See It In Action" (white outline)
+Below buttons, one small trust line in grey: "Built exclusively for Kuwait — MOCI compliant by design"
+
+Right side (50% width): A glassmorphism floating card. White background at 95% opacity, border: 1px solid rgba(255,255,255,0.3), box-shadow: 0 24px 64px rgba(0,0,0,0.25), border-radius 16px, padding 28px. The card shows a two-state animation: on page load it shows a miniature invoice (show the Arabic header "شركة الخليج للخدمات المهنية", invoice number INV-2026-0042, a few line items in small text, total KWD 2,750.000). After 2 seconds, the card smoothly crossfades to the extracted result view showing: vendor name, invoice number, date, amount in KWD, then a prominent green "9/10 MOCI Compliant" badge and a green "High Confidence" badge. The transition should feel like the AI is processing it. Add a small subtle "Processing..." text with a pulsing dot during the crossfade (500ms).
+Below the full hero, a thin gold divider line and a small scroll indicator (chevron down icon in gold, gently bouncing).
+
+SECTION 2 — STAT STRIP
+White background. Full width. Three stats in a row, generous padding, centered. Each stat has:
+
+Large number in Playfair Display, 56px, navy: use a JavaScript counter animation that counts from 0 to the final value when scrolled into view (600ms ease-out)
+Stat 1: "KWD 10,000" — label below: "Maximum MOCI fine per violation"
+Stat 2: "10" — label below: "MOCI checks run on every invoice automatically"
+Stat 3: "95%+" — label below: "Extraction accuracy on Kuwait B2B invoices"
+Thin gold vertical dividers between stats
+No background cards, just clean numbers on white
+
+
+SECTION 3 — HOW IT WORKS
+White background. Section heading centered: "How It Works" Playfair Display navy 48px. Subtitle: "Three steps from invoice to structured, compliant data."
+Three large horizontal step cards in a row. Each card: white background, border: 1px solid #E5E7EB, border-radius 12px, padding 32px. On hover: gold left border 3px appears with transition. Connecting dashed gold line between cards (desktop only).
+Card 1 — "01 Upload": Gold "01" in Playfair, upload icon in gold. Heading "Upload" in navy. Body: "Drag and drop PDF, JPG, or PNG invoices — Arabic, English, or bilingual. Up to 10MB each."
+Card 2 — "02 AI Extracts": Gold "02". Scan icon. "AI Extracts": "Our AI reads every field — vendor, buyer, CR number, amounts, line items, invoice date — and structures it instantly."
+Card 3 — "03 Review & Export": Gold "03". Checkmark icon. "Review & Export": "Edit any field, review the MOCI compliance report, and export to CSV, Excel, or PDF with UTF-8 Arabic encoding."
+
+SECTION 4 — FEATURES BENTO GRID
+Background #F8F7F4 (warm off-white). Section heading: "Everything Your Firm Needs" Playfair Display navy 48px centered. Subtitle: "Designed around how Kuwait accounting firms actually work."
+Build a CSS bento grid layout — asymmetric module sizes, not equal columns. The grid has 6 feature cards arranged like a dashboard mosaic. Use CSS Grid with named areas.
+Large card (spans 2 columns, 1 row): "AI Invoice Extraction" — gold brain/scan icon, navy heading, body text "Extracts all fields from Arabic and English B2B invoices in seconds. Vendor, buyer, CR number, line items, totals in KWD." White background, border-radius 16px, padding 32px.
+Tall card (spans 1 column, 2 rows): "MOCI Compliance Check" — gold shield icon, navy heading "Automatic 10-point MOCI compliance check on every invoice uploaded. Flags missing fields before they become violations." Show a mini version of the 10-point checklist with 8 green checkmarks and 2 amber marks as a visual illustration. White background.
+Standard card: "Client Files" — gold folder icon. "Organise invoices by client. Track Credit, Debit, and Net per file. Mark files complete at month end."
+Standard card: "Firm Admin Dashboard" — gold chart icon. "Supervise team performance, MOCI compliance scores, and usage in real time."
+Standard card: "Export Anywhere" — gold download icon. "Export to CSV, Excel, or PDF. UTF-8 BOM encoding ensures Arabic text displays correctly in all software."
+Standard card: "Soft Cap Alerts" — gold bell icon. "Automatic alerts at 700 and 750 invoices per accountant. Flagged by name in the firm admin dashboard."
+All cards: white background, border-radius 16px, padding 28px, box-shadow: 0 2px 8px rgba(0,0,0,0.06).
+
+SECTION 5 — MOCI COMPLIANCE
+Navy #1B2A4A background. Full width.
+Top: centered heading in Playfair white 48px: "MOCI Compliance Is Tightening." Subheading white 20px: "Are Your Clients' Invoices Ready?"
+Body paragraph centered, light grey text, max-width 680px: keep existing copy about MOCI requirements.
+Below the text: three stat cards in a row with glassmorphism styling (white at 8% opacity, border: 1px solid rgba(255,255,255,0.15), border-radius 12px).
+
+"KWD 10,000" / "Maximum fine per MOCI violation"
+"Automatic" / "Compliance check on every invoice — no manual trigger"
+"5 Years" / "Mandatory invoice retention required by MOCI"
+Gold headings inside these cards (#C9A84C), white body text.
+
+Below the cards: the 10-point MOCI checklist displayed as a 2-column grid of items. Each item: small gold checkmark icon + white text label. Items animate in one by one with 80ms stagger when scrolled into view.
+Gold CTA button centered below: "See It In Action" linking to Demo page.
+
+SECTION 6 — BUILT FOR KUWAIT COMPARISON
+White background. Heading centered, Playfair navy 48px: "Built for Kuwait. Not Adapted for It."
+Subtitle: keep existing copy.
+Two-column card layout.
+Left card (Generic Global Tools): Light grey #F3F4F6 background, border-radius 16px, padding 32px. Heading in dark grey — NOT colored red. Grey X icons next to each item. All text in grey #6B7280. Remove any red/orange color from this card entirely.
+Right card (InvoiceIQ): Navy #1B2A4A background, border-radius 16px, padding 32px. Heading in gold #C9A84C. Gold checkmark icons. White body text. Subtle gold border: 1px solid rgba(201,168,76,0.4).
+Keep all existing bullet points in both cards.
+
+SECTION 7 — WHAT INVOICEIQ CAN READ
+Background #F8F7F4. Heading: "What InvoiceIQ Can Read" Playfair navy 48px centered. Subtitle: keep existing.
+Five document type cards in a responsive grid (3+2 layout). Each card: white background, border-radius 12px, padding 24px, gold icon top-left, navy bold title, grey body text, gold checkmark top-right. Hover: gold border appears. Keep all 5 existing types.
+
+SECTION 8 — BUILT FOR ACCOUNTING FIRMS
+Navy background. Keep the heading and all 6 feature bullet points in two columns. Gold checkmarks. White text. Make the heading larger: 48px Playfair.
+Remove the "Trusted by Kuwait Accounting Firms" placeholder section entirely.
+
+SECTION 9 — CONTACT FORM
+White background. Heading centered Playfair navy 40px: "Get in Touch". Subtitle: "Interested in InvoiceIQ for your firm? Send us a message and we'll be in touch."
+Simple centered form, max-width 560px, clean inputs with 1px border #E5E7EB, border-radius 8px, padding 12px 16px. Focus state: gold border #C9A84C.
+Fields: Full Name (text), Firm Name (text), Phone Number (tel), Message (textarea, 4 rows).
+Submit button: gold filled, full width, "Send Message" in dark navy bold. On click: button text changes to "✓ Message Sent" and turns green — no actual submission needed, just visual feedback.
+
+SECTION 10 — FINAL CTA
+Navy background. Centered. Playfair white 52px: "Ready to Automate Your Invoices?" Subtitle in grey. One gold button: "Request a Demo". Keep existing copy.
+
+FOOTER
+Keep existing footer exactly as-is.
+
+Keep everything else exactly the same.

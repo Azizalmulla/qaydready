@@ -1,0 +1,146 @@
+Update the Generate XBRL tab to produce a complete IFRS-compliant XBRL instance document from all 5 financial statements. This replaces the current generate functionality which only used invoice data.
+Updated Generate XBRL File button behavior
+When the accountant clicks "Generate XBRL File", the system compiles data from all 5 statement tabs plus entity information and generates a single complete XBRL instance document containing all statements. The file downloads as a .xml file.
+Complete XBRL instance document structure
+The generated XML must follow this exact structure:
+xml<?xml version="1.0" encoding="UTF-8"?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance"
+      xmlns:xbrli="http://www.xbrl.org/2003/instance"
+      xmlns:ifrs-full="http://xbrl.ifrs.org/taxonomy/2023/ifrs-full"
+      xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+      xmlns:moci="https://qayd.moci.gov.kw/taxonomy"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <!-- Context -->
+  <context id="CurrentPeriod">
+    <entity>
+      <identifier scheme="https://qayd.moci.gov.kw/cr">[CR NUMBER]</identifier>
+    </entity>
+    <period>
+      <startDate>[FISCAL YEAR START]</startDate>
+      <endDate>[FISCAL YEAR END]</endDate>
+    </period>
+  </context>
+
+  <!-- Instant context for balance sheet -->
+  <context id="PeriodEnd">
+    <entity>
+      <identifier scheme="https://qayd.moci.gov.kw/cr">[CR NUMBER]</identifier>
+    </entity>
+    <period>
+      <instant>[FISCAL YEAR END]</instant>
+    </period>
+  </context>
+
+  <!-- Unit -->
+  <unit id="KWD">
+    <measure>iso4217:KWD</measure>
+  </unit>
+
+  <!-- Entity Information -->
+  <moci:ReportingEntityName contextRef="CurrentPeriod">[REPORTING ENTITY NAME]</moci:ReportingEntityName>
+  <moci:CommercialRegistrationNumber contextRef="CurrentPeriod">[CR NUMBER]</moci:CommercialRegistrationNumber>
+  <moci:AuditFirmName contextRef="CurrentPeriod">[AUDIT FIRM NAME]</moci:AuditFirmName>
+  <moci:AuditorName contextRef="CurrentPeriod">[AUDITOR NAME]</moci:AuditorName>
+  <moci:AccountingStandard contextRef="CurrentPeriod">IFRS</moci:AccountingStandard>
+  <moci:ReportingCurrency contextRef="CurrentPeriod">KWD</moci:ReportingCurrency>
+
+  <!-- INCOME STATEMENT — contextRef="CurrentPeriod" unitRef="KWD" decimals="3" -->
+  <ifrs-full:Revenue ...>[VALUE]</ifrs-full:Revenue>
+  <ifrs-full:OtherIncome ...>[VALUE]</ifrs-full:OtherIncome>
+  <ifrs-full:CostOfSales ...>[VALUE]</ifrs-full:CostOfSales>
+  <ifrs-full:DistributionCosts ...>[VALUE]</ifrs-full:DistributionCosts>
+  <ifrs-full:AdministrativeExpense ...>[VALUE]</ifrs-full:AdministrativeExpense>
+  <ifrs-full:OtherExpenseByFunction ...>[VALUE]</ifrs-full:OtherExpenseByFunction>
+  <ifrs-full:FinanceIncome ...>[VALUE]</ifrs-full:FinanceIncome>
+  <ifrs-full:FinanceCosts ...>[VALUE]</ifrs-full:FinanceCosts>
+  <ifrs-full:ShareOfProfitLossOfAssociates ...>[VALUE]</ifrs-full:ShareOfProfitLossOfAssociates>
+  <ifrs-full:IncomeTaxExpense ...>[VALUE]</ifrs-full:IncomeTaxExpense>
+  <ifrs-full:GrossProfit ...>[CALCULATED]</ifrs-full:GrossProfit>
+  <ifrs-full:ProfitLossBeforeTax ...>[CALCULATED]</ifrs-full:ProfitLossBeforeTax>
+  <ifrs-full:ProfitLoss ...>[CALCULATED]</ifrs-full:ProfitLoss>
+  <ifrs-full:RevaluationSurplus ...>[VALUE]</ifrs-full:RevaluationSurplus>
+  <ifrs-full:RemeasurementsOfDefinedBenefitPlan ...>[VALUE]</ifrs-full:RemeasurementsOfDefinedBenefitPlan>
+  <ifrs-full:OtherComprehensiveIncome ...>[CALCULATED]</ifrs-full:OtherComprehensiveIncome>
+  <ifrs-full:ComprehensiveIncome ...>[CALCULATED]</ifrs-full:ComprehensiveIncome>
+
+  <!-- BALANCE SHEET — contextRef="PeriodEnd" unitRef="KWD" decimals="3" -->
+  <ifrs-full:PropertyPlantAndEquipment ...>[VALUE]</ifrs-full:PropertyPlantAndEquipment>
+  <ifrs-full:InvestmentProperty ...>[VALUE]</ifrs-full:InvestmentProperty>
+  <ifrs-full:IntangibleAssetsOtherThanGoodwill ...>[VALUE]</ifrs-full:IntangibleAssetsOtherThanGoodwill>
+  <ifrs-full:Goodwill ...>[VALUE]</ifrs-full:Goodwill>
+  <ifrs-full:InvestmentsInAssociates ...>[VALUE]</ifrs-full:InvestmentsInAssociates>
+  <ifrs-full:NoncurrentFinancialAssets ...>[VALUE]</ifrs-full:NoncurrentFinancialAssets>
+  <ifrs-full:DeferredTaxAssets ...>[VALUE]</ifrs-full:DeferredTaxAssets>
+  <ifrs-full:NoncurrentAssets ...>[CALCULATED]</ifrs-full:NoncurrentAssets>
+  <ifrs-full:Inventories ...>[VALUE]</ifrs-full:Inventories>
+  <ifrs-full:TradeAndOtherCurrentReceivables ...>[VALUE]</ifrs-full:TradeAndOtherCurrentReceivables>
+  <ifrs-full:CashAndCashEquivalents ...>[VALUE]</ifrs-full:CashAndCashEquivalents>
+  <ifrs-full:OtherCurrentAssets ...>[VALUE]</ifrs-full:OtherCurrentAssets>
+  <ifrs-full:CurrentAssets ...>[CALCULATED]</ifrs-full:CurrentAssets>
+  <ifrs-full:Assets ...>[CALCULATED]</ifrs-full:Assets>
+  <ifrs-full:NoncurrentFinancialLiabilities ...>[VALUE]</ifrs-full:NoncurrentFinancialLiabilities>
+  <ifrs-full:DeferredTaxLiabilities ...>[VALUE]</ifrs-full:DeferredTaxLiabilities>
+  <ifrs-full:NoncurrentProvisions ...>[VALUE]</ifrs-full:NoncurrentProvisions>
+  <ifrs-full:NoncurrentLiabilities ...>[CALCULATED]</ifrs-full:NoncurrentLiabilities>
+  <ifrs-full:TradeAndOtherCurrentPayables ...>[VALUE]</ifrs-full:TradeAndOtherCurrentPayables>
+  <ifrs-full:CurrentFinancialLiabilities ...>[VALUE]</ifrs-full:CurrentFinancialLiabilities>
+  <ifrs-full:CurrentTaxLiabilities ...>[VALUE]</ifrs-full:CurrentTaxLiabilities>
+  <ifrs-full:CurrentProvisions ...>[VALUE]</ifrs-full:CurrentProvisions>
+  <ifrs-full:CurrentLiabilities ...>[CALCULATED]</ifrs-full:CurrentLiabilities>
+  <ifrs-full:Liabilities ...>[CALCULATED]</ifrs-full:Liabilities>
+  <ifrs-full:IssuedCapital ...>[VALUE]</ifrs-full:IssuedCapital>
+  <ifrs-full:RetainedEarnings ...>[VALUE]</ifrs-full:RetainedEarnings>
+  <ifrs-full:OtherReserves ...>[VALUE]</ifrs-full:OtherReserves>
+  <ifrs-full:Equity ...>[CALCULATED]</ifrs-full:Equity>
+  <ifrs-full:EquityAndLiabilities ...>[CALCULATED]</ifrs-full:EquityAndLiabilities>
+
+  <!-- CASH FLOWS — contextRef="CurrentPeriod" unitRef="KWD" decimals="3" -->
+  <ifrs-full:CashReceiptsFromCustomers ...>[VALUE]</ifrs-full:CashReceiptsFromCustomers>
+  <ifrs-full:CashPaidToSuppliersAndEmployees ...>[VALUE]</ifrs-full:CashPaidToSuppliersAndEmployees>
+  <ifrs-full:IncomeTaxesPaid ...>[VALUE]</ifrs-full:IncomeTaxesPaid>
+  <ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities ...>[VALUE]</ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities>
+  <ifrs-full:CashFlowsFromUsedInOperatingActivities ...>[CALCULATED]</ifrs-full:CashFlowsFromUsedInOperatingActivities>
+  <ifrs-full:PurchaseOfPropertyPlantAndEquipment ...>[VALUE]</ifrs-full:PurchaseOfPropertyPlantAndEquipment>
+  <ifrs-full:ProceedsFromDisposalOfPropertyPlantAndEquipment ...>[VALUE]</ifrs-full:ProceedsFromDisposalOfPropertyPlantAndEquipment>
+  <ifrs-full:PurchaseOfInvestments ...>[VALUE]</ifrs-full:PurchaseOfInvestments>
+  <ifrs-full:ProceedsFromSalesOfInvestments ...>[VALUE]</ifrs-full:ProceedsFromSalesOfInvestments>
+  <ifrs-full:CashFlowsFromUsedInInvestingActivities ...>[CALCULATED]</ifrs-full:CashFlowsFromUsedInInvestingActivities>
+  <ifrs-full:ProceedsFromBorrowings ...>[VALUE]</ifrs-full:ProceedsFromBorrowings>
+  <ifrs-full:RepaymentsOfBorrowings ...>[VALUE]</ifrs-full:RepaymentsOfBorrowings>
+  <ifrs-full:DividendsPaid ...>[VALUE]</ifrs-full:DividendsPaid>
+  <ifrs-full:CashFlowsFromUsedInFinancingActivities ...>[CALCULATED]</ifrs-full:CashFlowsFromUsedInFinancingActivities>
+  <ifrs-full:IncreaseDecreaseInCashAndCashEquivalents ...>[CALCULATED]</ifrs-full:IncreaseDecreaseInCashAndCashEquivalents>
+  <ifrs-full:CashAndCashEquivalentsAtBeginningOfPeriod ...>[VALUE]</ifrs-full:CashAndCashEquivalentsAtBeginningOfPeriod>
+
+  <!-- EQUITY — contextRef="CurrentPeriod" unitRef="KWD" decimals="3" -->
+  <ifrs-full:IssuedCapitalAtBeginningOfPeriod ...>[VALUE]</ifrs-full:IssuedCapitalAtBeginningOfPeriod>
+  <ifrs-full:RetainedEarningsAtBeginningOfPeriod ...>[VALUE]</ifrs-full:RetainedEarningsAtBeginningOfPeriod>
+  <ifrs-full:OtherReservesAtBeginningOfPeriod ...>[VALUE]</ifrs-full:OtherReservesAtBeginningOfPeriod>
+  <ifrs-full:DividendsPaidClassifiedAsFinancingActivities ...>[VALUE]</ifrs-full:DividendsPaidClassifiedAsFinancingActivities>
+  <ifrs-full:IncreaseThroughNewSharesIssued ...>[VALUE]</ifrs-full:IncreaseThroughNewSharesIssued>
+
+  <!-- NOTES — text elements, no unitRef -->
+  <ifrs-full:DisclosureOfBasisOfPreparationOfFinancialStatementsExplanatory contextRef="CurrentPeriod">[BASIS OF PREPARATION TEXT]</ifrs-full:DisclosureOfBasisOfPreparationOfFinancialStatementsExplanatory>
+  <ifrs-full:DisclosureOfGoingConcernExplanatory contextRef="CurrentPeriod">[GOING CONCERN TEXT]</ifrs-full:DisclosureOfGoingConcernExplanatory>
+  <ifrs-full:DisclosureOfSummaryOfSignificantAccountingPoliciesExplanatory contextRef="CurrentPeriod">[ACCOUNTING POLICIES TEXT]</ifrs-full:DisclosureOfSummaryOfSignificantAccountingPoliciesExplanatory>
+  <ifrs-full:DisclosureOfRelatedPartyExplanatory contextRef="CurrentPeriod">[RELATED PARTY TEXT]</ifrs-full:DisclosureOfRelatedPartyExplanatory>
+  <ifrs-full:DisclosureOfContingentLiabilitiesExplanatory contextRef="CurrentPeriod">[CONTINGENT LIABILITIES TEXT]</ifrs-full:DisclosureOfContingentLiabilitiesExplanatory>
+  <ifrs-full:DisclosureOfEventsAfterReportingPeriodExplanatory contextRef="CurrentPeriod">[EVENTS AFTER REPORTING PERIOD TEXT]</ifrs-full:DisclosureOfEventsAfterReportingPeriodExplanatory>
+
+</xbrl>
+Rules for the generated file:
+
+Only include elements where the value is non-zero or non-empty — skip zero-value numeric elements entirely to keep the file clean
+All numeric elements use unitRef="KWD" and decimals="3"
+Text note elements have no unitRef
+Income statement and cash flow elements use contextRef="CurrentPeriod"
+Balance sheet elements use contextRef="PeriodEnd"
+Filename format: EntityName_XBRL_FiscalYear_vN.xml where N increments per generation
+The file is added to Submission History with version number, fiscal period, readiness score at time of generation, and timestamp in Kuwait time
+
+Readiness gate:
+The Generate XBRL File button remains locked (greyed out) if the overall readiness score is below 80/100. Above 80 the button activates and the QAYD READY badge shows green.
+Download Sample File button:
+Update the sample file to reflect the new complete 5-statement structure using realistic Kuwait demo data matching the existing demo client file figures.
+Keep everything else exactly the same.

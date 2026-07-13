@@ -1,0 +1,38 @@
+Four fixes to the demo page:
+1. Clickable client files — Accountant View
+Make all three client file cards clickable. Clicking a card opens a client file detail view within the Accountant View tab (no page navigation — swap the dashboard content area). The detail view must match the real product layout exactly:
+Top: back arrow link "← Back to Dashboard" in small navy text. Below it: gold folder icon + client name as h1 + invoice count in small grey. Right side: Refresh, Export, Upload Invoice buttons (non-functional, visual only).
+Four stat cards in a row: Invoices (number), Credit (green KWD amount), Debit (red KWD amount), Net (green or grey KWD amount).
+Dashed upload zone below stat cards (non-functional, visual only).
+Search bar below that (non-functional).
+Invoice table with navy header: Vendor | Invoice # | Date | Category | Confidence Check | MOCI Compliance | Status | Actions
+Use this data per card:
+Al Saqr Trading Co. W.L.L — 4 invoices, Credit KWD 2,340.500, Debit KWD 890.250, Net KWD 1,450.250:
+
+Al Saqr General Supplies | INV-2026-0201 | 2026-04-18 | Construction | Green 91% | Green 9/10 | completed
+Gulf Cement Co. W.L.L | INV-2026-0187 | 2026-04-10 | Construction | Green 96% | Green 10/10 | completed
+National Building Materials | INV-2026-0155 | 2026-03-29 | Wholesale Trade | Amber 74% | Amber 7/10 | pending
+Al Essa Contracting W.L.L | INV-2026-0134 | 2026-03-14 | Construction | Green 88% | Green 8/10 | completed
+
+Gulf Star Logistics W.L.L — 6 invoices, Credit KWD 5,120.000, Debit KWD 1,875.000, Net KWD 3,245.000:
+
+Kuwait Freight Co. | INV-2026-0312 | 2026-04-20 | Logistics | Green 93% | Green 9/10 | completed
+Al Bahar Transport W.L.L | INV-2026-0298 | 2026-04-15 | Logistics | Green 89% | Amber 7/10 | completed
+Gulf Shipping Services | INV-2026-0276 | 2026-04-08 | Logistics | Amber 72% | Amber 6/10 | pending
+Shuwaikh Port Authority | INV-2026-0251 | 2026-03-31 | Government | Green 95% | Green 10/10 | completed
+Al Nakheel Cargo W.L.L | INV-2026-0230 | 2026-03-22 | Logistics | Amber 78% | Green 8/10 | completed
+Express Gulf Lines | INV-2026-0198 | 2026-03-10 | Logistics | Green 85% | Green 8/10 | completed
+
+Bayan Commercial Group W.L.L — 2 invoices, Credit KWD 780.500, Debit KWD 780.500, Net KWD 0.000:
+
+Al Mulla Trading Co. | INV-2026-0089 | 2026-04-05 | Retail Trade | Amber 76% | Amber 7/10 | pending
+Bayan Supplies W.L.L | INV-2026-0067 | 2026-03-19 | Wholesale Trade | Green 82% | Green 8/10 | completed
+
+Confidence Check badges: 90%+ green, 70–89% amber, below 70% deep red #8B2E2E. MOCI badges: 8–10 green, 5–7 amber, below 5 deep red #8B2E2E. Back arrow returns to the main dashboard view.
+2. NET zero color
+In the client file cards on the dashboard, NET value of 0.000 must display in navy #1B2A4A, not grey. Apply this everywhere NET appears in the Accountant View.
+3. Fix chart bars not rendering
+Both the Team Performance chart and the MOCI Compliance by Member chart in the Firm Admin View show axes and labels but no visible bars. Fix the bar rendering so bars display correctly with their data values. Team Performance bars: Sara Al Rashidi 94, Mohammed Al Fahad 88, Layla Al Mutairi 76, Ahmad Al Shammari 54 — all navy #1B2A4A. MOCI Compliance bars: Sara Al Rashidi 8.8 green, Mohammed Al Fahad 8.1 green, Layla Al Mutairi 7.4 amber, Ahmad Al Shammari 6.9 amber. Colors must match the legend.
+4. Admin pill gold + admin user at top of Team Management table
+In the Team Management table, the "admin" role pill for Ahmad Al Shammari must be styled with gold #C9A84C background and dark navy text — not outline. Move Ahmad Al Shammari to the first row of the table (above Sara Al Rashidi). All other data stays the same.
+Keep everything else exactly the same.

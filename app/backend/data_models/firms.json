@@ -1,0 +1,36 @@
+{
+    "title": "firms",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "firm_name": {
+            "type": "string",
+            "description": "Name of the firm or workspace"
+        },
+        "seats": {
+            "type": "integer",
+            "description": "Number of allowed users based on subscription tier, default 5"
+        },
+        "subscription_tier": {
+            "type": "string",
+            "description": "Subscription tier: free, starter, professional, enterprise"
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the firm was created"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the firm was last updated"
+        }
+    },
+    "required": [
+        "id",
+        "firm_name"
+    ]
+}

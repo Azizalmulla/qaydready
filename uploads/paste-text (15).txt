@@ -1,0 +1,45 @@
+Five changes across the landing page and demo page:
+1. Landing page — fix all scroll-triggered animations
+Fix all scroll-triggered animations across the entire landing page. Currently sections and text fade in too quickly and the motion feels invisible rather than intentional. Apply these changes globally to every animated element on the page:
+Fade-up animations on all sections and text blocks: increase duration to 700ms. Use cubic-bezier(0.16, 1, 0.30, 1) easing. Elements start 40px below their final position at 0 opacity, then rise to position at full opacity. Movement must be clearly visible and feel elegant, not instant.
+Stagger on grouped elements: any elements that animate as a group — stat cards, feature cards, checklist items, step cards, bullet points — stagger with 120ms delay between each item sequentially.
+Section headings: heading animates first, subtitle 150ms later, body content 150ms after that.
+Trigger animations when 10% of the element is visible in the viewport.
+2. Landing page — slow down stat counters
+The three stats (KWD 10,000 / 10 / 95%+) count up too fast. Each stat takes 2000ms to count from 0 to final value using ease-out curve that starts fast and decelerates smoothly. KWD 10,000 counts in whole number increments. "10" counts 0 to 10 slowly. "95%+" counts 0 to 95 then adds the + symbol only when it reaches the final value.
+3. Landing page — update export compatibility copy
+In the Features bento grid, update the "Export Anywhere" card body text to: "Export to CSV, Excel, or PDF with UTF-8 Arabic encoding. Compatible with QuickBooks, Zoho Books, Tally Prime, Odoo, and any accounting software your firm already uses."
+In the "Built for Accounting Firms" section, update the export bullet point to: "Export to CSV, Excel, or PDF — feeds directly into QuickBooks, Zoho Books, Tally Prime, Odoo, and your existing workflow."
+In the How It Works section, Step 3 "Review & Export" body text, add at the end: "Compatible with all major accounting platforms used in Kuwait."
+4. Demo page — update soft cap to 500
+In the Accountant View tab, change the monthly usage bar to show "47 / 500" instead of "47 / 750". Update the percentage label to "9% used". Keep everything else on the usage bar exactly the same.
+5. Hero card — fix extracted state
+Keep the invoice state and Processing animation exactly as is. Only change the extracted state card:
+Remove the plain "Extracted Invoice" header. Replace with a small gold uppercase label "AI EXTRACTION COMPLETE" in Inter tracking-widest 11px, with "✓ Completed" badge in green aligned right on the same row.
+Expand fields shown in two columns (icon + label + value format):
+Left column: Vendor, Invoice #, Date, Amount (KWD), Category.
+Right column: CR Number, Buyer, Payment Terms, Line Items (show "3 items extracted"), Status.
+Below the fields, a thin divider line, then two badges side by side, larger and more prominent than current:
+MOCI badge: navy #1B2A4A background, gold shield icon, gold text "9/10 MOCI Compliant" — pill shape, padding 10px 18px, 14px bold.
+Confidence badge: green background #16A34A, white checkmark, white text "High Confidence — 94%" — same size pill.
+Below badges, one small grey disclaimer: "CR number validity is not verified against official registry."
+Remove all empty white space below the disclaimer — card ends just below it with appropriate padding.
+6. Demo page — clickable invoice rows with full detail view
+In the Accountant View tab, make every invoice row in the Unassigned Invoices table clickable. Clicking a row opens a full invoice detail view within the demo (same tab, swap content area, no page navigation). Add "← Back to Invoices" link top left returning to the dashboard view.
+Layout for each invoice detail:
+Top: gold folder icon + vendor name as h1 + invoice number in small grey. Right side: Refresh, Export buttons — visual only.
+Four stat cards in a row: Confidence Score (percentage in green/amber), MOCI Score (X/10), Status pill, Invoice Date.
+Left column — Extracted Fields (editable-looking inputs, light grey background): Vendor Name, Buyer Name, Invoice Number, Invoice Date, Payment Terms, Total Amount (KWD), Category, CR Number.
+Line Items table below: Description | Qty | Unit Price (KWD) | Total (KWD).
+Right column — Confidence Check breakdown, five fields with score bars:
+Invoice Number: High 100% green. Total Amount: High 100% green. Vendor Name: green or amber matching overall badge. Invoice Date: High 100% green. Line Items: Medium 70% amber.
+Below that — MOCI Compliance: 10-point checklist with green checks and amber/red marks matching each invoice's MOCI score.
+Data for Row 1 — Al Noor Contracting Co., INV-2026-0118, 2026-04-12, Construction, 94% confidence, 9/10 MOCI:
+Buyer: Kuwait Infrastructure W.L.L | Payment Terms: Net 30 | Amount: KWD 4,750.000 | CR Number: 78432/2021.
+Line items: Site Survey & Assessment — 1 — KWD 1,200.000 — KWD 1,200.000 | Civil Works Supervision — 3 — KWD 850.000 — KWD 2,550.000 | Material Supply Management — 1 — KWD 1,000.000 — KWD 1,000.000.
+MOCI: 9/10 — all green except Delivery date present (amber).
+Data for Row 2 — National Supply Services W.L.L, INV-2026-0094, 2026-03-28, Wholesale Trade, 71% confidence, 6/10 MOCI:
+Buyer: Al Rashidi Trading Co. | Payment Terms: Net 15 | Amount: KWD 2,180.500 | CR Number: —.
+Line items: Office Supplies Bulk Order — 50 — KWD 12.500 — KWD 625.000 | Stationery & Print Materials — 30 — KWD 8.500 — KWD 255.000 | Storage & Packaging Materials — 20 — KWD 65.025 — KWD 1,300.500.
+MOCI: 6/10 — green on Arabic present, invoice date, quantities, KWD pricing, invoice number, line items — amber on seller MOCI number, buyer address, delivery date, itemized descriptions.
+Keep everything else exactly the same.

@@ -1,0 +1,38 @@
+Redesign the real invoice detail page to match the demo layout, and add dropdowns, Edit mode, View Original, and visual field indicators.
+1. Layout — match demo structure
+Replace the current stacked vertical layout with the demo layout: four stat cards at top (Confidence Score, MOCI Score, Status, Invoice Date), then two columns below — left column Extracted Fields, right column Confidence Check and MOCI Compliance stacked. Line Items table full width below both columns. Back to Invoices link top left. Keep all existing data.
+2. Convert to dropdowns
+Replace pill/button selectors with styled dropdown menus:
+
+Category — dropdown with all existing options
+Payment Method — dropdown: Bank Transfer, Cash, Credit Card, Cheque, Other
+Payment Status — dropdown: Pending, Paid, Overdue, Partial
+Keep Debit/Credit as a two-option toggle — not a dropdown
+
+3. Edit mode
+All fields default to read-only — clean locked appearance, no input borders visible, just the values displayed. Top right shows two buttons: "✏️ Edit" (outline navy) and "View Original" (outline navy).
+When Edit is clicked: all fields become active editable inputs with visible borders, gold focus ring on active field. "Edit" and "View Original" buttons replaced by "Save" (gold filled) and "Cancel" (outline). On Save: fields lock, show small toast notification "Changes saved" bottom right, green background, auto-dismisses after 3 seconds. On Cancel: all fields revert to original values, buttons return to Edit/View Original.
+4. View Original
+"View Original" button always visible (in both read and edit mode — sits alongside Edit, and alongside Save/Cancel). On click: opens original invoice file in new tab using target="_blank" rel="noopener noreferrer".
+5. Field-level visual indicators
+Confidence indicators — shown as a small colored dot on the right edge of each field label:
+
+High confidence (90%+): green dot 🟢
+Medium confidence (70-89%): amber dot 🟡
+Low confidence (below 70%): red dot 🔴
+
+MOCI failure indicators — shown as a small amber triangle warning icon ⚠️ directly to the right of the field label when that field corresponds to a failing MOCI check. Hovering the triangle shows a tooltip: the specific MOCI requirement that failed. Apply to these field-MOCI mappings:
+
+CR Number field ↔ Seller MOCI registration number present
+Buyer Name field ↔ Buyer full name present
+Buyer Address field ↔ Buyer address present
+Invoice Date field ↔ Invoice date present
+Due Date field ↔ Delivery date present
+Invoice Number field ↔ Unique invoice number present
+Line Items section header ↔ Itemized product descriptions present + Quantity present
+Total Amount field ↔ Price per item and total in KWD present
+
+If both a confidence dot and MOCI warning apply to the same field, show both — warning triangle first, then confidence dot, both sitting to the right of the field label.
+Fields that are both MOCI compliant and high confidence: show a small green checkmark ✓ to the right of the label instead.
+In read-only mode the indicators are always visible. In edit mode they remain visible so the accountant knows which fields need attention while editing.
+Keep everything else exactly the same.

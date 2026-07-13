@@ -1,0 +1,39 @@
+Add AI-assisted document upload to each of the 5 financial statement tabs (Income Statement, Balance Sheet, Cash Flows, Equity, Notes) in the client file detail view.
+Upload component design
+At the top of each statement tab, above the existing form fields, add an upload zone with:
+
+A dashed border upload area with icon and text: "Upload a document to auto-fill this statement — trial balance, financial statement PDF, or Excel schedule"
+Supported formats label: "PDF, Excel (.xlsx), or image (JPG, PNG) — up to 10MB"
+A gold "Extract with AI" button that triggers extraction after upload
+A small grey note: "AI will map figures to IFRS fields. Review all extracted values before saving."
+
+Extraction behavior
+When the accountant uploads a document and clicks Extract with AI, the AI reads the document and:
+
+Identifies financial line items relevant to that specific statement tab
+Maps each identified figure to the correct IFRS taxonomy field in the form
+Pre-fills the matching form fields with extracted values
+Shows a confidence indicator next to each auto-filled field — green dot for high confidence (>85%), amber dot for medium confidence (60-85%), red dot for low confidence (<60%)
+Any field the AI could not map remains at its previous value unchanged
+Fields that were pre-populated from invoice data (Revenue, Cost of Sales on Income Statement) are not overwritten by extraction unless the extracted value is materially different, in which case show an amber warning: "Extracted value differs from invoice data — which should be used?" with two buttons: "Keep Invoice Data" and "Use Extracted Value"
+
+Extraction result summary
+After extraction completes, show a small dismissible banner below the upload zone:
+"AI extracted X fields successfully. Y fields need review. Z fields could not be mapped."
+Banner is green if Y+Z = 0, amber if Y or Z > 0.
+Per-tab extraction focus
+Each tab's AI extraction focuses only on fields relevant to that statement:
+
+Income Statement tab: revenue, expenses, tax, OCI items
+Balance Sheet tab: assets, liabilities, equity line items
+Cash Flows tab: operating, investing, financing cash movements
+Equity tab: opening balances, movements, dividends, share issuances
+Notes tab: accounting policy text, going concern language, related party disclosures — extracted text populates the free text fields directly
+
+Document handling
+
+The uploaded document is processed and discarded after extraction — it is not stored
+The accountant can upload a new document at any time to re-extract, which will overwrite previously extracted values with the same conflict warning logic
+Upload zone remains visible after extraction so the accountant can upload additional documents
+
+Keep everything else exactly the same.

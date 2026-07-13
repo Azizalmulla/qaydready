@@ -1,0 +1,45 @@
+Update the demo page Accountant View with the following changes:
+1. Remove the monthly usage bar
+Remove the "Monthly Usage — Premium — 47/500 invoices this month — 9% used" bar from the demo accountant dashboard entirely.
+2. Replace the XBRL Export tab in all three demo client files
+Replace the existing single XBRL Export tab in Al Saqr Trading Co. W.L.L, Gulf Star Logistics W.L.L, and Bayan Commercial Group W.L.L with the new 6-tab financial statements module matching the real user dashboard exactly: Invoices | Income Statement | Balance Sheet | Cash Flows | Equity | Notes | Generate XBRL.
+Each client file should have realistic hardcoded Kuwait demo data across all 6 tabs as follows:
+Al Saqr Trading Co. W.L.L — most complete, should show QAYD READY at 85/100:
+
+Income Statement: Revenue 2,340.500, Cost of Sales 890.250, Administrative expenses 180.000, Finance costs 45.000, Income tax expense 0.000
+Balance Sheet: Cash 450.000, Trade receivables 1,200.000, Inventories 380.000, PPE 2,100.000, Trade payables 620.000, Issued capital 1,500.000, Retained earnings 2,010.250
+Cash Flows: Cash receipts from customers 2,100.000, Cash paid to suppliers -750.000, Purchase of PPE -320.000
+Equity: Opening share capital 1,500.000, Opening retained earnings 560.000
+Notes: All pre-filled text present, significant accounting policies: "The financial statements are prepared on the historical cost basis. Revenue is recognised when control of goods or services is transferred to the customer in accordance with IFRS 15.", related party transactions: "The company transacts with related parties in the ordinary course of business on arm's length terms."
+Entity Information: CR 54672/2019, Audit Firm Al-Kuwait Audit Partners, Auditor Fahad Al-Mutairi, FY 01/01/2026 to 12/31/2026
+Generate XBRL: readiness score 85/100, QAYD READY badge green, Generate XBRL File button active — clicking it downloads a complete realistic XBRL .xml file covering all 5 statements with the Al Saqr data populated correctly using ifrs-full taxonomy tags and moci namespace
+
+Gulf Star Logistics W.L.L — partially complete, should show In Progress at 55/100:
+
+Income Statement: Revenue 5,120.000, Cost of Sales 1,875.000, Administrative expenses 420.000
+Balance Sheet: Cash 890.000, Trade receivables 2,100.000, PPE 4,500.000, Trade payables 1,200.000, Issued capital 3,000.000
+Cash Flows: empty
+Equity: Opening share capital 3,000.000
+Notes: Only pre-filled text, free text fields empty
+Entity Information: CR 38291/2017, FY 01/01/2026 to 12/31/2026, Audit Firm and Auditor empty
+Generate XBRL: readiness score 55/100, QAYD PENDING badge amber, Generate XBRL File button greyed out
+
+Bayan Commercial Group W.L.L — minimal, should show Not Started at 15/100:
+
+Income Statement: Revenue 780.500, Cost of Sales 780.500, all other fields empty
+All other tabs empty
+Entity Information: only entity name pre-filled, all other fields empty
+Generate XBRL: readiness score 15/100, QAYD PENDING badge amber, Generate XBRL File button greyed out
+
+3. AI extraction simulation
+Each statement tab in each demo client file should show the upload zone with "Choose file" and "Extract with AI" buttons. When "Extract with AI" is clicked, show a loading spinner for 2 seconds, then visibly populate 3-4 form fields with realistic values animating in one by one with amber confidence dots, then show the success banner: "AI extracted 8 fields successfully. 2 fields need review. 1 field could not be mapped." Use Gulf Star Logistics income statement fields for this simulation — populate Distribution costs 280.000, Finance income 45.000, Finance costs 120.000 as the animated extracted values.
+4. Clickable invoice detail
+In Al Saqr Trading Co. W.L.L invoices tab, make the first invoice (Al Saqr General Supplies, INV-2026-0201) clickable and open a full invoice detail page showing: all extracted fields (vendor, buyer, CR numbers, date, amount, line items, payment terms), confidence check scoring, 10-point MOCI compliance breakdown with field-level indicators, and the sticky action bar with Edit, View Original, Re-Extract, and Export buttons. Use realistic Kuwait data matching the existing demo invoice.
+5. Update Firm Admin View
+In the demo Firm Admin View:
+
+Update the XBRL Readiness stat card to show "2/3" with subtitle "Client files Qayd ready" reflecting Al Saqr at 85/100 (ready) and Gulf Star at 55/100 and Bayan at 15/100 (both not ready)
+Update the XBRL Readiness by Client File horizontal bar chart to show: Al Saqr Trading Co. W.L.L at 85/100 green, Gulf Star Logistics W.L.L at 55/100 amber, Bayan Commercial Group W.L.L at 15/100 grey
+Update the XBRL Readiness modal to show the three client files with their per-statement completion breakdown and correct status pills
+
+Keep everything else in the demo exactly the same.

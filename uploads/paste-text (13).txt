@@ -1,0 +1,19 @@
+Eight fixes across the Platform Admin panel and global navigation buttons:
+1. Global navigation button colors
+Change the navigation button colors across the entire product to establish a clear hierarchy. Apply these colors everywhere these buttons appear in the nav bar:
+"My Dashboard" button: navy #1B2A4A background, white text and icon. "Firm Admin" button: gold #C9A84C background, dark navy #1B2A4A text and icon. "Platform Admin" button: dark charcoal #2D2D2D background, white text and icon. "Sign Out" button: stays as outline, no change.
+2. Replace Total Invoices stat card with Invoices This Month
+Replace the "TOTAL INVOICES" stat card with "INVOICES THIS MONTH" — showing the count of invoices processed across all firms in the current calendar month. This is a volume signal, not a historical total. Same icon, same styling.
+3. Replace KWD Processed stat card with MRR
+Remove "TOTAL KWD PROCESSED" entirely. Replace with "MRR" stat card. Calculate as: (number of active firms × 150) + (total active users across all firms × 25). Display as "KWD X,XXX". Subtitle: "Monthly recurring revenue".
+4. Fix tier labels everywhere
+Replace every instance of "free", "professional", "starter", or any other tier label in the Platform Admin panel — in the Firm Invites table Tier column and the Firms Overview table Tier column — with "Standard". No other tier labels should appear anywhere in the panel.
+5. Add MRR per firm column to Firms Overview table
+Add a "MRR (KWD)" column to the Firms Overview table, positioned after the Tier column and before Created. Calculate per firm as: 150 + (number of users in that firm × 25). Display as a plain KWD number e.g. "175" or "200". No currency symbol needed, the column header makes it clear.
+6. Remove Invoices action button from Firms Overview
+Remove the "Invoices" button from every firm row in the Firms Overview table. Actions column shows only "Edit" and "Manage". Remove the monthly invoices modal entirely.
+7. Fix duplicate user in User Management
+Remove the row showing fslalmulla@gmail.com with Firm "—". Keep only the row showing fslalmulla@gmail.com with Firm: InvoiceIQ, Role: admin, Super Admin: Yes.
+8. Disable self-action buttons in User Management
+For the row belonging to fslalmulla@gmail.com, disable and grey out the "Make member" and "Revoke SA" action buttons so they cannot be clicked. Add a subtle tooltip on hover: "Cannot modify your own account."
+Keep everything else exactly the same.

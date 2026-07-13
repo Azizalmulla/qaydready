@@ -1,0 +1,164 @@
+Replace the existing XBRL Export tab in the client file detail view with a new Financial Statements module. This is a complete rebuild of that tab only — everything else stays exactly the same.
+Structure: 6 tabs across the top
+Invoices | Income Statement | Balance Sheet | Cash Flows | Equity | Notes | Generate XBRL
+Each tab has the same visual style as the rest of the dashboard — navy headers, gold accents, Playfair Display headings, Inter body.
+
+TAB 1 — Income Statement
+Section heading: "Statement of Profit or Loss and Other Comprehensive Income"
+Subtitle: "For the year ended [fiscal year end date from entity info]"
+Input fields (label left, KWD number input right, each mapped to IFRS tag shown in small grey text below the field):
+REVENUE
+
+Revenue ifrs-full:Revenue
+Other income ifrs-full:OtherIncome
+
+EXPENSES
+
+Cost of sales ifrs-full:CostOfSales
+Distribution costs ifrs-full:DistributionCosts
+Administrative expenses ifrs-full:AdministrativeExpense
+Other expenses ifrs-full:OtherExpenseByFunction
+Finance income ifrs-full:FinanceIncome
+Finance costs ifrs-full:FinanceCosts
+Share of profit of associates ifrs-full:ShareOfProfitLossOfAssociates
+Income tax expense ifrs-full:IncomeTaxExpense
+
+AUTO-CALCULATED (read-only, gold):
+
+Gross profit = Revenue minus Cost of Sales
+Profit before tax = Gross profit minus all expenses plus finance income
+Profit for the period = Profit before tax minus income tax
+
+OTHER COMPREHENSIVE INCOME
+
+Revaluation surplus ifrs-full:RevaluationSurplus
+Remeasurement of defined benefit plans ifrs-full:RemeasurementsOfDefinedBenefitPlan
+Total other comprehensive income (auto-calculated)
+Total comprehensive income (auto-calculated)
+
+
+TAB 2 — Balance Sheet
+Section heading: "Statement of Financial Position"
+Subtitle: "As at [fiscal year end date]"
+NON-CURRENT ASSETS
+
+Property, plant and equipment ifrs-full:PropertyPlantAndEquipment
+Investment property ifrs-full:InvestmentProperty
+Intangible assets ifrs-full:IntangibleAssetsOtherThanGoodwill
+Goodwill ifrs-full:Goodwill
+Investments in associates ifrs-full:InvestmentsInAssociates
+Other financial assets — non-current ifrs-full:NoncurrentFinancialAssets
+Deferred tax assets ifrs-full:DeferredTaxAssets
+Total non-current assets (auto-calculated)
+
+CURRENT ASSETS
+
+Inventories ifrs-full:Inventories
+Trade and other receivables ifrs-full:TradeAndOtherCurrentReceivables
+Cash and cash equivalents ifrs-full:CashAndCashEquivalents
+Other current assets ifrs-full:OtherCurrentAssets
+Total current assets (auto-calculated)
+TOTAL ASSETS (auto-calculated, bold gold)
+
+NON-CURRENT LIABILITIES
+
+Financial liabilities — non-current ifrs-full:NoncurrentFinancialLiabilities
+Deferred tax liabilities ifrs-full:DeferredTaxLiabilities
+Provisions — non-current ifrs-full:NoncurrentProvisions
+Total non-current liabilities (auto-calculated)
+
+CURRENT LIABILITIES
+
+Trade and other payables ifrs-full:TradeAndOtherCurrentPayables
+Financial liabilities — current ifrs-full:CurrentFinancialLiabilities
+Current tax liabilities ifrs-full:CurrentTaxLiabilities
+Provisions — current ifrs-full:CurrentProvisions
+Total current liabilities (auto-calculated)
+TOTAL LIABILITIES (auto-calculated, bold gold)
+
+EQUITY
+
+Issued capital ifrs-full:IssuedCapital
+Retained earnings ifrs-full:RetainedEarnings
+Other reserves ifrs-full:OtherReserves
+TOTAL EQUITY (auto-calculated, bold gold)
+TOTAL EQUITY AND LIABILITIES (auto-calculated, bold gold)
+
+Balance check: show a small indicator confirming Total Assets = Total Equity and Liabilities. If they don't match show an amber warning "Balance sheet does not balance."
+
+TAB 3 — Cash Flows
+Section heading: "Statement of Cash Flows"
+Subtitle: "For the year ended [fiscal year end date]"
+OPERATING ACTIVITIES
+
+Cash receipts from customers ifrs-full:CashReceiptsFromCustomers
+Cash paid to suppliers and employees ifrs-full:CashPaidToSuppliersAndEmployees
+Income taxes paid ifrs-full:IncomeTaxesPaid
+Other operating cash flows ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities
+Net cash from operating activities (auto-calculated)
+
+INVESTING ACTIVITIES
+
+Purchase of property plant and equipment ifrs-full:PurchaseOfPropertyPlantAndEquipment
+Proceeds from disposal of assets ifrs-full:ProceedsFromDisposalOfPropertyPlantAndEquipment
+Purchase of investments ifrs-full:PurchaseOfInvestments
+Proceeds from investments ifrs-full:ProceedsFromSalesOfInvestments
+Net cash from investing activities (auto-calculated)
+
+FINANCING ACTIVITIES
+
+Proceeds from borrowings ifrs-full:ProceedsFromBorrowings
+Repayment of borrowings ifrs-full:RepaymentsOfBorrowings
+Dividends paid ifrs-full:DividendsPaid
+Net cash from financing activities (auto-calculated)
+
+AUTO-CALCULATED:
+
+Net increase/decrease in cash
+Cash at beginning of period ifrs-full:CashAndCashEquivalentsAtBeginningOfPeriod
+Cash at end of period ifrs-full:CashAndCashEquivalents
+
+
+TAB 4 — Equity
+Section heading: "Statement of Changes in Equity"
+Subtitle: "For the year ended [fiscal year end date]"
+Table with columns: Share Capital | Retained Earnings | Other Reserves | Total Equity
+Rows:
+
+Opening balance (manual entry)
+Total comprehensive income (auto-pulled from Income Statement tab)
+Dividends paid (manual entry)
+Share issuances (manual entry)
+Closing balance (auto-calculated)
+
+
+TAB 5 — Notes
+Section heading: "Notes to the Financial Statements"
+Text fields for:
+
+Basis of preparation (pre-filled: "These financial statements have been prepared in accordance with International Financial Reporting Standards (IFRS) as adopted in Kuwait under Ministerial Decree No. 18 of 1990.")
+Going concern statement (pre-filled: "The financial statements have been prepared on a going concern basis.")
+IFRS compliance statement (pre-filled: "The financial statements comply with all applicable IFRS Standards as issued by the IASB.")
+Significant accounting policies (free text, large input)
+Related party transactions (free text)
+Contingent liabilities (free text)
+Events after reporting period (free text)
+
+Each field is expandable. Pre-filled text is editable.
+
+TAB 6 — Generate XBRL
+Section heading: "Generate XBRL Filing"
+Show a readiness summary with 5 progress bars — one per statement:
+
+Income Statement: X/10 fields complete
+Balance Sheet: X/20 fields complete
+Cash Flows: X/12 fields complete
+Equity: X/8 fields complete
+Notes: X/6 fields complete
+
+Overall readiness score out of 100. Show "QAYD PENDING" badge if below 80, "QAYD READY" badge if 80 or above.
+Below the readiness summary show the existing entity information fields (Reporting Entity Name, CR Number, Audit Firm Name, Auditor Name, Fiscal Year Start/End Date, Accounting Standard, Reporting Currency) with the same save/edit behavior as before.
+Keep the Generate XBRL File button, Download Sample File button, View Qayd Portal button, Submission History table, and How to Submit to Qayd Portal accordion exactly as they were.
+The Income Statement tab should auto-populate Revenue from the client file's total credit invoices and Cost of Sales from total debit invoices on load.
+All tabs have a Save button that persists data to Atoms Cloud against the client file. On return, all saved data is pre-populated.
+Keep everything else exactly the same.

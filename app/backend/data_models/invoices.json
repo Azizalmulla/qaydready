@@ -1,0 +1,119 @@
+{
+    "title": "invoices",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "user_id": {
+            "type": "string",
+            "description": "User ID"
+        },
+        "firm_id": {
+            "type": "integer",
+            "description": "Firm ID"
+        },
+        "invoice_number": {
+            "type": "string",
+            "description": "Invoice number"
+        },
+        "vendor_name": {
+            "type": "string",
+            "description": "Vendor name"
+        },
+        "vendor_address": {
+            "type": "string",
+            "description": "Vendor address"
+        },
+        "vendor_cr_number": {
+            "type": "string",
+            "description": "Vendor CR number"
+        },
+        "vendor_contact": {
+            "type": "string",
+            "description": "Vendor contact"
+        },
+        "buyer_name": {
+            "type": "string",
+            "description": "Buyer name"
+        },
+        "buyer_address": {
+            "type": "string",
+            "description": "Buyer address"
+        },
+        "invoice_date": {
+            "type": "string",
+            "description": "Invoice date"
+        },
+        "due_date": {
+            "type": "string",
+            "description": "Due date"
+        },
+        "payment_terms": {
+            "type": "string",
+            "description": "Payment terms"
+        },
+        "subtotal_kwd": {
+            "type": "number",
+            "description": "Subtotal in KWD"
+        },
+        "total_amount": {
+            "type": "number",
+            "description": "Total amount"
+        },
+        "currency": {
+            "type": "string",
+            "description": "Currency"
+        },
+        "debit_credit": {
+            "type": "string",
+            "description": "Debit or Credit"
+        },
+        "category": {
+            "type": "string",
+            "description": "Category"
+        },
+        "payment_method": {
+            "type": "string",
+            "description": "Payment method"
+        },
+        "purchase_order_number": {
+            "type": "string",
+            "description": "PO number"
+        },
+        "payment_status": {
+            "type": "string",
+            "description": "Payment status"
+        },
+        "notes": {
+            "type": "string",
+            "description": "Notes"
+        },
+        "line_items": {
+            "type": "string",
+            "description": "Line items JSON"
+        },
+        "status": {
+            "type": "string",
+            "description": "Status"
+        },
+        "file_key": {
+            "type": "string",
+            "description": "File key in storage"
+        },
+        "original_filename": {
+            "type": "string",
+            "description": "Original filename"
+        },
+        "has_bilingual": {
+            "type": "boolean",
+            "description": "Whether invoice has both Arabic and English text"
+        }
+    },
+    "required": [
+        "id",
+        "user_id",
+        "status"
+    ]
+}

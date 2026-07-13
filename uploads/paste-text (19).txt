@@ -1,0 +1,190 @@
+Add a bilingual EN/AR toggle to the entire product. A small toggle button showing "EN | AR" sits in the top navigation bar on every page, to the left of the Sign Out button. Clicking it switches the entire interface between English and Arabic instantly without page reload. Default language is English.
+Arabic mode rules:
+Set dir="rtl" on the root element. Load Cairo font from Google Fonts for all Arabic text. Reverse all flex layouts to RTL. Mirror navigation — logo moves to right, nav links to left. Text alignment becomes right-aligned throughout. Icons that indicate direction (arrows, chevrons) mirror horizontally.
+Landing page Arabic translations:
+Navbar: كيف يعمل | المميزات | عرض توضيحي | لوحة التحكم | الإدارة | تسجيل الخروج
+Hero label: مبني لشركات المحاسبة في الكويت
+Hero headline: امتثال الفواتير. بشكل آلي.
+Hero subtext: يستخرج الذكاء الاصطناعي كل حقل من فواتير B2B العربية والإنجليزية ويتحقق تلقائياً من جميع متطلبات وزارة التجارة العشرة — في ثوانٍ.
+Request a Demo: طلب عرض توضيحي
+See It In Action: شاهده بنفسك
+Trust line: مبني حصرياً للكويت — متوافق مع وزارة التجارة بالتصميم
+Hero card extracted state:
+AI EXTRACTION COMPLETE: اكتمل الاستخراج بالذكاء الاصطناعي
+Completed: مكتمل
+Vendor: المورد | Invoice #: رقم الفاتورة | Date: التاريخ | Amount: المبلغ | Category: الفئة | CR Number: رقم السجل التجاري | Buyer: المشتري | Payment Terms: شروط الدفع | Line Items: بنود الفاتورة | Status: الحالة
+9/10 MOCI Compliant: 9/10 متوافق مع وزارة التجارة
+High Confidence — 94%: ثقة عالية — 94%
+Disclaimer: لم يتم التحقق من صحة رقم السجل التجاري في السجل الرسمي
+Stat strip:
+KWD 10,000 label: الحد الأقصى لغرامة وزارة التجارة لكل مخالفة
+10 label: فحص وزارة التجارة يتم تلقائياً على كل فاتورة
+95%+ label: دقة الاستخراج على فواتير B2B الكويتية
+How It Works section:
+Heading: كيف يعمل
+Subtitle: ثلاث خطوات من الفاتورة إلى بيانات منظمة ومتوافقة
+01 Upload: الرفع — اسحب وأفلت ملفات PDF أو JPG أو PNG — عربي أو إنجليزي أو ثنائي اللغة
+02 AI Extracts: الاستخراج الآلي — يقرأ الذكاء الاصطناعي كل حقل ويهيكله فوراً
+03 Review & Export: المراجعة والتصدير — راجع البيانات وصدّر إلى CSV أو Excel أو PDF
+Features section:
+Heading: كل ما تحتاجه شركتك
+AI Invoice Extraction: استخراج الفواتير بالذكاء الاصطناعي
+MOCI Compliance Check: فحص الامتثال لوزارة التجارة
+Client Files: ملفات العملاء
+Firm Admin Dashboard: لوحة تحكم مدير الشركة
+Export Anywhere: التصدير لأي مكان
+Soft Cap Alerts: تنبيهات حد الاستخدام
+MOCI section:
+Heading: متطلبات وزارة التجارة تشتد. هل فواتير عملائك جاهزة؟
+KWD 10,000: الحد الأقصى للغرامة لكل مخالفة
+Automatic: تلقائي — فحص الامتثال على كل فاتورة
+5 Years: 5 سنوات — الاحتفاظ الإلزامي بالفواتير
+CTA: شاهده بنفسك
+MOCI checklist Arabic:
+Arabic present as primary language: اللغة العربية كلغة أساسية
+Seller MOCI registration number present: رقم تسجيل المورد في وزارة التجارة
+Buyer full name present: الاسم الكامل للمشتري
+Buyer address present: عنوان المشتري
+Invoice date present: تاريخ الفاتورة
+Itemized product descriptions present: وصف تفصيلي للمنتجات
+Quantity present: الكمية
+Price per item and total in KWD present: السعر لكل بند والمجموع بالدينار الكويتي
+Unique invoice number present: رقم فاتورة فريد
+Delivery date present: تاريخ التسليم
+Built for Kuwait comparison:
+Heading: مبني للكويت. لم يُكيَّف لها.
+Generic Global Tools: أدوات عالمية عامة
+InvoiceIQ column stays as InvoiceIQ
+Contact section:
+Heading: تواصل معنا
+Subtitle: هل أنت مهتم بـ InvoiceIQ لشركتك؟ أرسل لنا رسالة وسنتواصل معك.
+Full Name: الاسم الكامل
+Email Address: البريد الإلكتروني
+Firm Name: اسم الشركة
+Phone Number: رقم الهاتف
+Message: الرسالة
+Send Message: إرسال الرسالة
+Success message: سنتواصل معك خلال 24 ساعة
+Final CTA:
+Heading: هل أنت مستعد لأتمتة فواتيرك؟
+Button: طلب عرض توضيحي
+Dashboard Arabic translations:
+Page title: لوحة التحكم
+Subtitle: رفع وتنظيم ومراجعة فواتيرك
+Upload Invoice button: رفع فاتورة
+Refresh: تحديث
+Export: تصدير
+Monthly usage bar:
+MONTHLY USAGE: الاستخدام الشهري
+Premium: مميز
+invoices this month: فاتورة هذا الشهر
+used: مستخدم
+Net legend: positive: موجب | negative: سالب | zero: صفر
+Client Files heading: ملفات العملاء
+Drag cards subtitle: اسحب البطاقات لإعادة الترتيب. انقر على البطاقة لفتح مساحة العمل الخاصة بها.
+New Client File: ملف عميل جديد
+CREDIT: دائن | DEBIT: مدين | NET: صافي
+Mark Complete: تعليم كمكتمل
+Mark Incomplete: تعليم كغير مكتمل
+COMPLETE badge: مكتمل
+Drag and drop zone:
+Drag & drop invoices here: اسحب وأفلت الفواتير هنا
+PDF, JPG, or PNG line: PDF أو JPG أو PNG — حتى 10 ميجابايت لكل ملف
+Unassigned Invoices: فواتير غير مخصصة
+Subtitle: فواتير لم يتم نقلها إلى ملف عميل بعد
+Search placeholder: البحث بالمورد أو المشتري أو رقم الفاتورة أو الفئة أو رقم السجل التجاري
+Table headers:
+Vendor: المورد | Invoice #: رقم الفاتورة | Date: التاريخ | Category: الفئة | Confidence Check: فحص الثقة | MOCI Compliance: امتثال وزارة التجارة | Status: الحالة | Actions: الإجراءات
+Status values: completed: مكتمل | pending: قيد الانتظار | processing: جارٍ المعالجة
+Invoice detail page Arabic:
+Invoice Details: تفاصيل الفاتورة
+Back to Invoices: العودة إلى الفواتير
+Edit: تعديل | Save: حفظ | Cancel: إلغاء
+View Original: عرض الأصل
+Re-Extract: إعادة الاستخراج
+Export Invoice: تصدير الفاتورة
+Stat cards: CONFIDENCE SCORE: درجة الثقة | MOCI SCORE: درجة وزارة التجارة | STATUS: الحالة | INVOICE DATE: تاريخ الفاتورة
+Extracted Fields: الحقول المستخرجة
+Section headers: VENDOR: المورد | BUYER: المشتري | INVOICE: الفاتورة | FINANCIAL: المالية | CATEGORY: الفئة
+Field labels:
+Vendor Name: اسم المورد | Vendor Address: عنوان المورد | CR Number: رقم السجل التجاري | Vendor Contact: معلومات التواصل
+Buyer Name: اسم المشتري | Buyer Address: عنوان المشتري
+Invoice Number: رقم الفاتورة | PO Number: رقم أمر الشراء | Invoice Date: تاريخ الفاتورة | Due Date: تاريخ الاستحقاق | Payment Terms: شروط الدفع | Currency: العملة
+Subtotal: المجموع الجزئي | Total Amount: المبلغ الإجمالي | Debit/Credit: مدين/دائن | Payment Method: طريقة الدفع | Payment Status: حالة الدفع
+Payment methods: Bank Transfer: تحويل بنكي | Cash: نقداً | Credit Card: بطاقة ائتمان | Cheque: شيك | Other: أخرى
+Payment status: Pending: قيد الانتظار | Paid: مدفوع | Overdue: متأخر | Partial: جزئي
+Line Items: بنود الفاتورة
+Add Line Item: إضافة بند
+Description: الوصف | Qty: الكمية | Unit Price: سعر الوحدة | Total: الإجمالي
+Line items subtotal: مجموع البنود
+Sync to Total Amount field: مزامنة مع حقل المبلغ الإجمالي
+Confidence Check: فحص الثقة
+Per-field AI extraction confidence: درجة ثقة الاستخراج لكل حقل
+High: عالية | Medium: متوسطة | Low: منخفضة
+High Confidence: ثقة عالية | Medium Confidence: ثقة متوسطة | Low Confidence: ثقة منخفضة
+MOCI Compliance: امتثال وزارة التجارة
+Kuwait MOCI requirements: متطلبات وزارة التجارة والصناعة الكويتية
+Compliant: متوافق | Partially Compliant: متوافق جزئياً | Non-Compliant: غير متوافق
+Disclaimer: لم يتم التحقق من صحة رقم السجل التجاري في السجل الرسمي
+MOCI warning tooltips:
+Seller MOCI registration number present: رقم تسجيل المورد في وزارة التجارة مفقود
+Buyer full name present: الاسم الكامل للمشتري مفقود
+Buyer address present: عنوان المشتري مفقود
+Invoice date present: تاريخ الفاتورة مفقود
+Delivery date present: تاريخ التسليم مفقود
+Invoice number present: رقم الفاتورة مفقود
+Itemized descriptions present: الأوصاف التفصيلية مفقودة
+KWD pricing present: التسعير بالدينار الكويتي مفقود
+Toast notifications:
+Changes saved: تم حفظ التغييرات
+Firm Admin Dashboard Arabic:
+Firm Admin Dashboard: لوحة تحكم مدير الشركة
+Subtitle: تحليلات الفواتير وإدارة الفريق على مستوى الشركة
+Reports: التقارير | Firm Settings: إعدادات الشركة | Refresh: تحديث
+Stat cards:
+Invoices This Month: فواتير هذا الشهر
+Active Users This Month: المستخدمون النشطون هذا الشهر
+Avg Invoices Per User: متوسط الفواتير لكل مستخدم
+Avg MOCI Compliance This Month: متوسط امتثال وزارة التجارة هذا الشهر
+Team Performance: أداء الفريق
+Subtitle: الفواتير المعالجة لكل عضو في الفريق هذا الشهر
+Daily: يومي | Weekly: أسبوعي | Monthly: شهري
+MOCI Compliance by Member: امتثال وزارة التجارة لكل عضو
+Subtitle: متوسط درجة وزارة التجارة لكل عضو في الفريق (0-10)
+Strong: قوي | Moderate: متوسط | Weak: ضعيف
+Team Management: إدارة الفريق
+Invite Member: دعوة عضو
+Table headers: Name: الاسم | Email: البريد الإلكتروني | Role: الدور | Usage This Month: الاستخدام هذا الشهر | Avg Compliance: متوسط الامتثال | Last Login: آخر تسجيل دخول | Actions: الإجراءات
+Role values: admin: مدير | member: عضو
+Actions: Edit: تعديل | Remove: إزالة
+Alerts:
+approaching limit: يقترب من الحد المسموح
+at limit: وصل إلى الحد المسموح
+Firm Settings Arabic:
+Firm Settings: إعدادات الشركة
+Firm Name: اسم الشركة
+Plan: الخطة | Standard: معياري
+Per-User Invoice Limit: حد الفواتير لكل مستخدم
+Save: حفظ | Cancel: إلغاء
+Platform Admin Arabic:
+Platform Admin: إدارة المنصة
+Subtitle: الإدارة العليا للمنصة
+Total Firms: إجمالي الشركات | Total Users: إجمالي المستخدمين | Invoices This Month: فواتير هذا الشهر | MRR: الإيراد الشهري المتكرر
+Firm Invites: دعوات الشركات
+Add Firm: إضافة شركة
+Table: Firm Name: اسم الشركة | Invitee Email: البريد الإلكتروني | Tier: الفئة | Status: الحالة | Expires: ينتهي في | Actions: الإجراءات
+Status values: pending: قيد الانتظار | accepted: مقبول | expired: منتهي
+Copy Link: نسخ الرابط | Revoke: إلغاء
+Firms Overview: نظرة عامة على الشركات
+Table: Users: المستخدمون | Invoices (Month): الفواتير (الشهر) | Tier: الفئة | MRR (KWD): الإيراد الشهري | Created: تاريخ الإنشاء
+Edit: تعديل | Manage: إدارة
+User Management: إدارة المستخدمين
+Search placeholder: البحث عن المستخدمين بالبريد الإلكتروني
+Table: Email: البريد الإلكتروني | Name: الاسم | Firm: الشركة | Role: الدور | Super Admin: مدير عام
+Make member: تعيين كعضو | Revoke SA: إلغاء صلاحية المدير العام
+Demo page Arabic:
+Tab labels: Accountant View: عرض المحاسب | Firm Admin View: عرض مدير الشركة
+Page heading: شاهد InvoiceIQ في العمل
+Subtitle: استكشف الواجهة التي سيستخدمها فريقك بالضبط
+All dashboard labels within demo follow the same translations as the real dashboard above.
+Keep everything else exactly the same.

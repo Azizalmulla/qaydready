@@ -1,0 +1,36 @@
+Make the following updates to the InvoiceIQ landing page:
+1. Navigation
+Add "Pricing" as a fourth navigation item between "Features" and "Demo".
+2. Hero section
+In the hero subtitle text, add "and generates Qayd-ready XBRL files for January 2027 mandatory filing" after the existing MOCI requirements line.
+3. Stats row
+Add a fourth stat: value "Jan 2027" with label "Qayd XBRL filing becomes mandatory for all Kuwait entities."
+4. Features bento grid
+Add a new bento card titled "Qayd XBRL Export" with body text: "Generate compliant XBRL instance documents for every client file. Ready for direct submission to the MOCI Qayd portal." Use a document/export icon in gold.
+5. Built for Accounting Firms section
+Add a new bullet point: "Qayd XBRL export — generate compliant XBRL instance documents for every client file, ready for direct submission to MOCI by January 2027."
+6. MOCI compliance section
+Add XBRL readiness as an additional compliance item in the checklist.
+7. New Pricing section
+Add a full pricing section above the Get in Touch section, linked from the nav "Pricing" item. Design: navy background, Playfair Display heading "Simple, Transparent Pricing." One pricing tier only. Add a Monthly / Annual toggle — Annual is the default and highlighted. Show a "2 months free" badge on the annual toggle.
+Monthly pricing:
+
+Platform fee: KWD 150/month
+Per user: KWD 35/month per accountant
+
+Annual pricing (default):
+
+Platform fee: KWD 1,500/year
+Per user: KWD 350/user/year
+"2 months free" badge visible
+
+Below the pricing cards add a single example line in grey: "A firm with 5 accountants pays KWD 3,250/year — less than one client engagement."
+Below that add three feature bullets included in all plans:
+
+Unlimited client files
+Qayd XBRL export included
+Annual contract, local wire transfer payment
+
+Below that a gold "Request a Demo" CTA button.
+Add a small grey disclaimer line: "Annual contracts only. No free trial — schedule a demo to see InvoiceIQ in action."
+Keep everything else exactly the same.
