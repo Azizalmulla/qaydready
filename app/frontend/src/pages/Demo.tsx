@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import LanguageToggle from '@/components/LanguageToggle';
+import QaydReadyLogo from '@/components/QaydReadyLogo';
 import { useI18n } from '@/contexts/I18nContext';
 import { buildSampleXbrl, downloadXbrlFile } from '@/lib/xbrlExport';
 import {
@@ -634,18 +635,10 @@ export default function DemoPage() {
               onClick={() => navigate('/')}
               className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
             >
-              <span
-                className="text-xl font-bold text-gold"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                {/* QaydReady rebrand: swap plain wordmark for the shared
-                    two-tone logo. Demo mock nav renders on the pale demo
-                    canvas so tone="dark" (navy + gold) is correct. */}
-                <span className="align-middle">
-                  <span className="text-navy">Qayd</span>
-                  <span className="text-gold">Ready</span>
-                </span>
-              </span>
+              {/* QaydReady rebrand: shared single-color wordmark. The Demo
+                  page nav sits on `bg-navy`, so tone="light" renders the
+                  entire wordmark in gold for full legibility. */}
+              <QaydReadyLogo tone="light" size={22} weight={900} />
             </button>
             <div className="flex items-center gap-4">
               <LanguageToggle tone="light" />

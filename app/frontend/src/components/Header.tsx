@@ -101,7 +101,7 @@ export default function Header() {
               className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
             >
               {/* Dashboard header sits on a WHITE nav bar => tone="dark"
-                  (Qayd navy, Ready gold). */}
+                  renders the entire wordmark in navy. */}
               <QaydReadyLogo tone="dark" />
             </button>
 
@@ -220,8 +220,9 @@ export default function Header() {
             onClick={() => navigate('/')}
             className="flex items-center gap-2.5 hover:opacity-80 transition-opacity flex-shrink-0"
           >
-            {/* Two-tone wordmark. tone switches when the sticky nav swaps
-                between transparent navy (top of page) and white (scrolled). */}
+            {/* Single-color wordmark. tone switches when the sticky nav
+                swaps between transparent navy (top of page => gold) and
+                white (scrolled => navy). */}
             <QaydReadyLogo tone={logoTone} />
           </button>
 

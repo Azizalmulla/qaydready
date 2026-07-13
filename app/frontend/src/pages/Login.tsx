@@ -86,8 +86,8 @@ export default function LoginPage() {
           to="/"
           className="hover:opacity-80 transition-opacity inline-block"
         >
-          {/* Auth screens sit on a NAVY page => tone="light"
-              (Qayd white, Ready gold). */}
+          {/* Auth screens sit on a NAVY page => tone="light" renders
+              the entire wordmark in gold for full legibility. */}
           <QaydReadyLogo tone="light" size={24} />
         </Link>
       </div>
