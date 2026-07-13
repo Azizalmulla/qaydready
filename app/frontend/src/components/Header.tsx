@@ -99,8 +99,11 @@ export default function Header() {
               onClick={() => navigate('/')}
               className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
             >
-              <span className="text-xl font-heading font-bold text-navy">
-                InvoiceIQ
+              <span
+                className="text-xl font-bold text-gold"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                QaydReady
               </span>
             </button>
 
@@ -217,9 +220,10 @@ export default function Header() {
             className="flex items-center gap-2.5 hover:opacity-80 transition-opacity flex-shrink-0"
           >
             <span
-              className={`text-xl font-heading font-bold transition-colors duration-300 ${logoClass}`}
+              className={`text-xl font-bold transition-colors duration-300 ${logoClass}`}
+              style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              InvoiceIQ
+              QaydReady
             </span>
           </button>
 
@@ -231,7 +235,7 @@ export default function Header() {
               {t('nav.features')}
             </a>
             <a href="#pricing" className={linkClass}>
-              {t('nav.pricing')}
+              {t('nav.forFirms')}
             </a>
             <button onClick={() => navigate('/demo')} className={demoLinkClass}>
               {t('nav.demo')}
@@ -260,17 +264,9 @@ export default function Header() {
                   <LayoutDashboard className="w-4 h-4 mr-2" style={{ color: '#FFFFFF' }} />
                   {t('nav.dashboard')}
                 </Button>
-                {showSuperAdmin && (
-                  <Button
-                    size="sm"
-                    onClick={() => navigate('/super-admin')}
-                    style={{ backgroundColor: '#2D2D2D', color: '#FFFFFF' }}
-                    className="font-body font-semibold hover:opacity-90 transition-all hover:scale-[1.02]"
-                  >
-                    <Crown className="w-4 h-4 mr-2" style={{ color: '#FFFFFF' }} />
-                    {t('nav.platformAdmin')}
-                  </Button>
-                )}
+                {/* Platform Admin button intentionally hidden on the public
+                    landing page per spec — visible only inside the app for
+                    logged-in super admins. */}
                 {/* Language toggle sits to the left of the Sign Out icon. */}
                 <LanguageToggle tone={scrolled ? 'dark' : 'light'} />
                 <Button

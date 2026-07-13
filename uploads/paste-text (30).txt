@@ -1,0 +1,239 @@
+# QAYDREADY — LANDING PAGE REBUILD PROMPT (for Atoms / MGX)
+
+## CONTEXT
+Rebuild the landing page completely. The product has changed. It is no longer InvoiceIQ and it is no longer an invoicing product. Every reference to invoices, invoice extraction, MOCI invoice compliance checks, duplicate detection, invoice archives, and invoice exports must be deleted from the landing page entirely — not hidden, deleted.
+
+The product is now **QaydReady**: a Qayd/XBRL filing preparation workspace for Kuwait.
+
+Keep the existing visual design system exactly as it is. Only the content, structure, and section count change.
+
+---
+
+## DESIGN SYSTEM (UNCHANGED)
+- Navy `#1B2A4A` — primary background for dark sections
+- Gold `#C9A84C` — accents, primary CTA buttons, emphasis words
+- Deep red `#8B2E2E` — warnings only, use sparingly
+- Off-white `#F8F7F4` — light section backgrounds
+- Headings: Playfair Display
+- Body: Inter
+- Arabic: Cairo
+- Full EN/AR toggle with RTL support on every new section
+- Card style: white cards, subtle border, generous padding, rounded corners — same as current
+
+## GLOBAL RULE
+The page must be SHORT. Nine sections maximum. No section should require more than one scroll. Cut every sentence that does not directly help a Kuwait accounting firm understand what this is and why they need it before January 2027.
+
+---
+
+## SECTION 1 — NAVIGATION
+
+Logo: **QaydReady** (Playfair Display, gold)
+
+Nav links: How It Works · Features · For Firms · Demo
+
+Right side: My Dashboard button · EN | AR toggle · Login/Logout
+
+Remove the Platform Admin button from the public landing page navigation. It should only be visible to logged-in platform admins.
+
+---
+
+## SECTION 2 — HERO (navy background)
+
+Eyebrow (gold, uppercase, letter-spaced):
+`QAYD / XBRL FILING PREPARATION`
+
+Headline (Playfair Display, white, with the last line in gold):
+```
+Every Kuwait Company
+Files XBRL by 2027.
+Be Ready.
+```
+
+Subheadline (Inter, light grey-white, max 3 lines):
+`QaydReady is a filing preparation workspace for Kuwait's Qayd system. Enter your financial data, track every required field, and generate a Qayd-ready XBRL file — for accountant review before submission.`
+
+CTA buttons:
+- Primary (gold, filled): `See the Demo`
+- Secondary (outline, white border): `Talk to Us About Your Firm`
+
+Right side of hero — product visual card (white card on navy, exactly like the current one but with corrected content):
+
+```
+[icon]  Generate XBRL Filing            [✓ QAYD READY — green pill]
+
+READINESS SUMMARY
+18 / 18                      [full gold progress bar]
+
+Entity Information                            6/6   [full bar]
+Income Statement                              4/4   [full bar]
+Balance Sheet                                 4/4   [full bar]
+Cash Flows                                    2/2   [full bar]
+Notes                                         2/2   [full bar]
+
+[Generate XBRL File — gold button, active state]
+```
+
+IMPORTANT: The old card showed "85/100" and listed Equity. The scoring system is now **18 required fields**, not 100 points. Do not show a /100 score anywhere on the site.
+
+---
+
+## SECTION 3 — THE DEADLINE (light off-white background, thin section)
+
+Three stats in a row, divided by thin gold vertical rules. Playfair Display numbers in navy, Inter captions in grey.
+
+```
+1 JAN 2027                  ALL ENTITIES                18 FIELDS
+XBRL filing becomes         No exceptions — every       Required per filing.
+mandatory for every         registered legal entity     QaydReady tracks
+Kuwait entity               in Kuwait must file          every one.
+```
+
+DELETE the old "KWD 10,000 maximum MOCI fine" stat. That was an invoice-violation figure and is not relevant to Qayd. DELETE the "95% AI extraction accuracy" stat. DELETE the "5 financial statements" stat.
+
+---
+
+## SECTION 4 — HOW IT WORKS (white background)
+
+Heading: `How It Works`
+Subheading: `Four steps from financial data to a Qayd-ready XBRL file.`
+
+Four cards in a row, numbered 01–04, same card style as current page:
+
+**01 — Create a Client File**
+Set up a workspace for each entity you file for. Entity name, CR number, auditor details, fiscal year.
+
+**02 — Enter the Financials**
+Upload a trial balance or enter figures directly across Income Statement, Balance Sheet, Cash Flows, Equity, and Notes.
+
+**03 — Review Readiness**
+Every client file is scored against the 18 required fields. Missing data is flagged before you file, not after.
+
+**04 — Generate the XBRL File**
+At 18/18, export a complete IFRS-tagged XBRL instance document, ready to upload to the Qayd portal.
+
+---
+
+## SECTION 5 — FEATURES (off-white background)
+
+Heading: `Built for the Filing Season`
+Subheading: `Designed around how Kuwait accounting firms actually work.`
+
+Five cards. Delete every other feature card from the current page.
+
+**Client File Workspaces**
+One workspace per client entity. Manage every filing in your firm from a single dashboard.
+
+**18-Point Readiness Check**
+Every required Qayd field, tracked in real time. QAYD READY badge only at 18/18.
+
+**IFRS-Tagged XBRL Export**
+Generates a complete XBRL instance document with correct IFRS taxonomy tags, KWD units, and period contexts.
+
+**Firm Admin Dashboard**
+See XBRL readiness across every client file and every team member. Know exactly where your filing season stands.
+
+**Arabic and English**
+Full bilingual interface with complete right-to-left support. Built in Kuwait, for Kuwait.
+
+DELETE these cards entirely: AI Invoice Extraction, MOCI Compliance Check, Duplicate Detection, Export Anywhere, Financial Statements Module (fold into the features above), and the entire "What InvoiceIQ Can Read" section.
+
+---
+
+## SECTION 6 — WHO IT'S FOR (white background)
+
+Heading: `Two Ways to Use QaydReady`
+
+Two cards side by side. The left card is visually dominant — larger, navy background, gold border. The right card is smaller, white with a grey border.
+
+**LEFT CARD — For Accounting Firms (primary)**
+`You file for dozens or hundreds of clients. QaydReady gives your firm one workspace for every client file, tracks readiness across your whole book, and generates every XBRL file your team needs before the deadline.`
+- Unlimited team members
+- One workspace per client entity
+- Firm-wide readiness dashboard
+- Annual contract, billed per client file
+CTA (gold, filled): `Book a Conversation`
+
+**RIGHT CARD — For Companies Filing Directly**
+`One company, one filing. Enter your audited figures, check your readiness, and download your XBRL file.`
+- Single entity workspace
+- Same 18-point readiness check
+- Same XBRL export
+CTA (outline): `Prepare a Single Filing`
+
+---
+
+## SECTION 7 — PRICING (navy background)
+
+Heading: `Pricing`
+Subheading: `Priced per client file. No platform fee. Unlimited users.`
+
+DELETE the entire current pricing card. The KWD 200/month platform fee and KWD 33 per user model no longer exists.
+
+Two blocks:
+
+**Block A — Accounting Firms (larger, gold border)**
+```
+FOR ACCOUNTING FIRMS
+
+Annual pricing, per client file.
+Unlimited users. No platform fee.
+
+Founding partner pricing is available for a limited
+number of firms for the first filing season.
+
+[Request Firm Pricing — gold button]
+```
+Do not display a number for the firm tier. Pricing is discussed directly.
+
+**Block B — Single Filing (smaller)**
+```
+SINGLE FILING
+KWD 199 / filing        (Playfair, gold)
+
+One entity. One fiscal year.
+Full 18-point readiness check.
+XBRL file download.
+
+[Coming Soon — disabled state]
+```
+Mark this as Coming Soon until the payment gateway is live.
+
+---
+
+## SECTION 8 — DISCLAIMER (thin strip, off-white, small text, grey)
+
+This must appear on the page. Exact wording:
+
+`QaydReady is an independent software tool. It is not affiliated with, endorsed by, or approved by the Ministry of Commerce and Industry or any government authority. QaydReady prepares files for review and submission. Final responsibility for the accuracy and filing of financial statements remains with the accountant and the reporting entity.`
+
+---
+
+## SECTION 9 — CONTACT (white background)
+
+Heading: `Get in Touch`
+Subheading: `Interested in QaydReady for your firm? Send us a message and we'll reach out.`
+
+Form fields:
+- Full Name (required)
+- Firm / Company Name (required)
+- **Email Address (required)** ← THIS FIELD IS CURRENTLY MISSING. ADD IT.
+- Phone Number (required)
+- Number of client files you file for (optional, number input) ← new field
+- Message (textarea)
+
+Submit button: gold, filled, `Send Message`
+Form submissions route to support@qaydready.com
+
+Footer: QaydReady logo, support@qaydready.com, EN/AR toggle, copyright line.
+
+---
+
+## FINAL CHECKLIST FOR THIS BUILD
+- [ ] Zero instances of the word "invoice" anywhere on the landing page
+- [ ] Zero instances of "InvoiceIQ" anywhere on the platform
+- [ ] Zero instances of a "/100" score
+- [ ] No claims of government approval, endorsement, or guaranteed compliance
+- [ ] Contact form has an email field
+- [ ] Disclaimer strip present
+- [ ] Every new section works in Arabic RTL
+- [ ] Page is nine sections, not fifteen
