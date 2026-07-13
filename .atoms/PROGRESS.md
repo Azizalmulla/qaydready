@@ -9,6 +9,11 @@ last_updated: 2026-05-15T13:55:56Z
 ## User Stories
 
 ## Task Breakdown
+- [x] Investigate reported frontend break after `/api/v1/auth/me` 404 fix
+- [x] Verify AuthContext no longer calls the missing Atoms auth endpoint
+- [x] Verify AuthCallback redirects to `/login` instead of calling nonexistent OIDC login
+- [x] Run `pnpm run build` and `pnpm run lint` — both pass with zero errors
+- [x] Confirm all 9 landing sections still present in `Index.tsx`
 - [ ] Read shared ClientFilesSection / ClientFileCard components (identify shared vs demo copies)
 - [ ] Read ClientDetail.tsx to understand current tab layout and stat cards
 - [ ] Read Demo.tsx ClientFileDetailView / dashboard sections
