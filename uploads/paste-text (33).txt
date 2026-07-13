@@ -1,0 +1,134 @@
+# QAYDREADY — REMOVE INVOICES FROM DASHBOARD & CLIENT FILE (DEMO **AND** LIVE APP)
+
+## SCOPE — READ FIRST
+
+**These changes apply to BOTH the demo page and the real, logged-in application.**
+
+The Dashboard and the Client File view exist in two places:
+1. The public demo page (with DEMO MODE sample data)
+2. The live application that real users see after logging in
+
+Every change below must be applied to **both**. Do not fix the demo and leave the live app unchanged. If they share components, update the shared component. If they are separate, update both copies.
+
+## CONSTRAINT
+UI only where possible. Do not delete database tables or relations, and do not remove the invoice extraction pipeline from the codebase. If a change requires altering the data model, report it rather than doing it.
+
+---
+
+## PART 1 — DASHBOARD (demo and live)
+
+### Delete entirely
+- The `Drag & drop invoices here` upload zone
+- The entire `Unassigned Invoices` section, including its search bar and table
+- The `Net legend: positive / negative / zero` line
+- The `Export` dropdown (it exports invoice data)
+
+### Client File cards — replace the invoice metrics with readiness
+
+Each client file card currently shows an invoice count and CREDIT / DEBIT / NET figures. Replace this entirely. The card must now show XBRL readiness.
+
+New card structure:
+
+```
+Al Saqr Trading Co. W.L.L                    [✓ QAYD READY — green badge]
+
+18 / 18 required fields
+[full gold progress bar]
+
+Entity 6/6   ·   Income 4/4   ·   Balance 4/4   ·   Cash 2/2   ·   Notes 2/2
+
+[Open Client File]
+```
+
+For a file below 18/18: badge reads `QAYD PENDING` in amber, the progress bar is partially filled, and the sub-counts show what is missing.
+
+Remove the `Mark Complete` / `Mark Incomplete` buttons. Readiness is calculated from field completion, not manually marked.
+
+Keep the `New Client File` button and the `Refresh` button.
+
+---
+
+## PART 2 — CLIENT FILE VIEW (demo and live)
+
+### Delete entirely
+- The invoice table, including its search bar and the CONFIDENCE CHECK, MOCI COMPLIANCE, and ACTIONS columns
+- The `4 invoices` subtitle beneath the client name
+- The `Export` dropdown
+
+### Tabs — replace the Invoices tab with Entity Information
+
+The `Invoices` tab is removed. In its place, in the same first position, add a new **Entity Information** tab.
+
+This is important: six of the eighteen required fields are Entity Information fields, and they currently have no home in the tab structure. If an Entity Information screen already exists elsewhere in the app, move it into this tab. If it does not exist, build it.
+
+Final tab structure (7 tabs):
+1. **Entity Information** ← new, replaces Invoices, and is the DEFAULT tab when a client file opens
+2. Income Statement
+3. Balance Sheet
+4. Cash Flows
+5. Equity
+6. Notes
+7. Generate XBRL
+
+### Entity Information tab — contents
+
+A simple form containing the six required entity fields:
+- Reporting entity name
+- CR number
+- Audit firm name
+- Auditor name
+- Fiscal year start date
+- Fiscal year end date
+
+Each field shows a completion indicator. The tab header shows `6/6` when complete, in green; amber when incomplete.
+
+### Repurpose the drag-and-drop zone — do not delete it
+
+The `Drag & drop invoices for this client` zone is not removed. It is repurposed into a trial balance import zone, and it moves to the **Income Statement** tab.
+
+New zone content:
+```
+[upload icon]
+Drag & drop a trial balance
+Excel, CSV, or PDF — QaydReady maps the figures to the correct IFRS fields.
+```
+
+Once a trial balance has been imported, the zone collapses into a thin bar at the top of the tab showing the imported file name and a `Replace` link, so it does not dominate the screen.
+
+### Stat cards — replace the invoice metrics with readiness
+
+The four stat cards currently show INVOICES / CREDIT / DEBIT / NET. Replace all four with:
+
+- `READINESS` → `18 / 18` (large, Playfair Display) with `required fields` beneath
+- `ENTITY INFO` → `6 / 6`
+- `STATEMENTS` → `10 / 10` (Income 4 + Balance 4 + Cash 2)
+- `NOTES` → `2 / 2`
+
+Complete sections render in green. Incomplete sections render in amber.
+
+### Client file header
+
+Replace the `4 invoices` subtitle with the readiness status:
+
+```
+Al Saqr Trading Co. W.L.L
+18/18 required fields  ·  QAYD READY        [green badge]
+```
+
+Header buttons: `Refresh` and `Upload Trial Balance` (gold, primary). Nothing else.
+
+---
+
+## VERIFY AFTER BUILDING — CHECK BOTH THE DEMO AND THE LIVE APP
+- [ ] The word "invoice" appears nowhere on the dashboard or client file view, in the demo OR the live app
+- [ ] No CREDIT / DEBIT / NET figures remain anywhere in either
+- [ ] Dashboard client file cards show XBRL readiness, not invoice counts — in both
+- [ ] Client file stat cards show readiness, not invoice metrics — in both
+- [ ] The client file has 7 tabs and opens on Entity Information — in both
+- [ ] The Entity Information tab holds all six required entity fields
+- [ ] The trial balance import zone appears on the Income Statement tab and accepts Excel, CSV, and PDF
+- [ ] All three demo client files still open without errors
+- [ ] Real client files in the live app still open without errors
+- [ ] Arabic RTL still renders correctly on both screens, in both
+
+If anything breaks, report what broke rather than attempting a workaround.

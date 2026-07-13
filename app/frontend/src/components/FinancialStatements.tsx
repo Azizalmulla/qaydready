@@ -33,6 +33,7 @@ import XbrlExport from '@/components/XbrlExport';
 import StatementExtractUpload, {
   ConfidenceDot,
 } from '@/components/StatementExtractUpload';
+import EntityInformationForm from '@/components/EntityInformationForm';
 import type { InvoiceRow } from '@/components/InvoiceTable';
 import {
   getFinancialStatements,
@@ -45,6 +46,7 @@ import { getXbrlEntityInfo } from '@/lib/xbrlEntityInfoApi';
 import { useI18n } from '@/contexts/I18nContext';
 
 export type FinancialStatementsSubTab =
+  | 'entity'
   | 'income'
   | 'balance'
   | 'cashflows'
@@ -941,8 +943,46 @@ export default function FinancialStatements({
       )}
 
       <div className="p-4 sm:p-6">
+        {/* ---------------- Entity Information ---------------- */}
+        {subTab === 'entity' && (
+          <EntityInformationForm
+            clientId={clientId}
+            clientName={clientName}
+          />
+        )}
+
         {/* ---------------- Income Statement ---------------- */}
         {subTab === 'income' && (
+_INCOME_JSX_MARKER_
+</old_string>
+</Editor.edit_file_by_replace>
+
+Update the internal subTab list to include entity as first item:
+
+<Editor.edit_file_by_replace>
+<path>
+/workspace/app/frontend/src/components/FinancialStatements.tsx
+</path>
+<old_string>
+  const subTabs: { id: SubTab; label: string }[] = [
+    { id: 'income', label: t('fs.tab.income', 'Income Statement') },
+    { id: 'balance', label: t('fs.tab.balance', 'Balance Sheet') },
+    { id: 'cashflows', label: t('fs.tab.cashflows', 'Cash Flows') },
+    { id: 'equity', label: t('fs.tab.equity', 'Equity') },
+    { id: 'notes', label: t('fs.tab.notes', 'Notes') },
+    { id: 'generate', label: t('fs.tab.generate', 'Generate XBRL') },
+  ];
+</old_string>
+<new_string>
+  const subTabs: { id: SubTab; label: string }[] = [
+    { id: 'entity', label: t('fs.tab.entity', 'Entity Information') },
+    { id: 'income', label: t('fs.tab.income', 'Income Statement') },
+    { id: 'balance', label: t('fs.tab.balance', 'Balance Sheet') },
+    { id: 'cashflows', label: t('fs.tab.cashflows', 'Cash Flows') },
+    { id: 'equity', label: t('fs.tab.equity', 'Equity') },
+    { id: 'notes', label: t('fs.tab.notes', 'Notes') },
+    { id: 'generate', label: t('fs.tab.generate', 'Generate XBRL') },
+  ];
           <div>
             <StatementHeader
               title={t(

@@ -9,8 +9,18 @@ last_updated: 2026-05-15T13:55:56Z
 ## User Stories
 
 ## Task Breakdown
-| ID | Task | Assignee | Status | Deps |
-|----|------|----------|--------|------|
+- [ ] Read shared ClientFilesSection / ClientFileCard components (identify shared vs demo copies)
+- [ ] Read ClientDetail.tsx to understand current tab layout and stat cards
+- [ ] Read Demo.tsx ClientFileDetailView / dashboard sections
+- [ ] Read backend model to see if entity info fields exist (Reporting entity, CR, audit firm, auditor, FY start, FY end)
+- [ ] Dashboard (live): remove drop zone / Unassigned / Net legend / Export; wire ClientFileCard readiness
+- [ ] Dashboard (demo): remove drop zone / Unassigned / Net legend / Export; readiness card
+- [ ] ClientDetail (live): remove invoice table + Export + subtitle; new Entity Information tab (default); readiness stat cards; move dropzone to Income Statement as Trial Balance
+- [ ] ClientDetail (demo): mirror same changes on ClientFileDetailView
+- [ ] Header buttons: Refresh + Upload Trial Balance (gold)
+- [ ] EN + AR translations for all new strings; RTL verified
+- [ ] Report any data model changes needed instead of applying
+- [ ] Lint + build green; CheckUI grade >= 3
 
 ## Progress Log
 - 2026-07-13 Alex: Reverted QaydReady wordmark to single solid color (gold on dark bg, navy on light bg). Fixed demo page nav bug where Qayd was rendering navy-on-navy. Lint + build pass; CheckUI grade 5.
