@@ -13,6 +13,12 @@ last_updated: 2026-05-15T13:55:56Z
 - [x] Hide invoice-related UI in ClientDetail.tsx (guarded with `{false && ...}`)
 - [x] Hide Google sign-in button on Login page (OAuth not yet provisioned)
 - [x] Fix broken i18n import path in Demo.tsx
+- [x] Replace Entity Information fields with the 6 correct ones (entity name, CR, audit firm, auditor, FY start, FY end)
+- [x] Update Al Saqr Trading demo data to match spec (Bench Advisory + Ahmed Al Rashid)
+- [x] Remove Tax ID / Address / Currency from Entity Information and readiness math
+- [x] Wire date pickers for the two fiscal year date fields
+- [x] Add all missing demo.* translation keys to EN block in I18nContext.tsx
+- [x] Add all missing demo.* translation keys to AR block in I18nContext.tsx
 - [x] Verify lint + production build pass
 - [x] Investigate reported frontend break after `/api/v1/auth/me` 404 fix
 - [x] Verify AuthContext no longer calls the missing Atoms auth endpoint

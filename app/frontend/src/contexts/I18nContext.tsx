@@ -514,6 +514,107 @@ const EN: Dict = {
   'demo.card.debit': 'Debit',
   'demo.card.net': 'Net',
 
+  // ── QaydReady demo (readiness view) ─────────────────────────────────────
+  // Dashboard
+  'demo.dashboard.title': 'Dashboard',
+  'demo.dashboard.subtitle': 'Organize your client files and prepare Qayd filings',
+  'demo.dashboard.clientFiles': 'Client Files',
+  'demo.summary.totalClients': 'Total Client Files',
+  'demo.summary.qaydReady': 'Qayd Ready',
+  'demo.summary.pending': 'Qayd Pending',
+  'demo.badge.ready': 'QAYD READY',
+  'demo.badge.pending': 'QAYD PENDING',
+  'demo.badge': 'DEMO MODE — Sample Data',
+  'demo.backToSite': 'Back to Site',
+  'demo.tabs.accountant': 'Accountant View',
+  'demo.tabs.firmAdmin': 'Firm Admin View',
+  'demo.actions.refresh': 'Refresh',
+  'demo.actions.uploadTb': 'Upload Trial Balance',
+  'demo.card.fye': 'Fiscal year end',
+  'demo.card.fields': 'required fields',
+  'demo.card.entity': 'Entity',
+  'demo.card.income': 'Income',
+  'demo.card.balance': 'Balance',
+  'demo.card.cash': 'Cash',
+  'demo.card.notes': 'Notes',
+
+  // Client file view — header + stat tiles
+  'demo.detail.back': 'Back to Dashboard',
+  'demo.stat.readiness': 'Readiness',
+  'demo.stat.entityInfo': 'Entity Info',
+  'demo.stat.statements': 'Statements',
+  'demo.stat.notes': 'Notes',
+
+  // Client file view — tabs
+  'demo.detail.tab.entity': 'Entity Information',
+  'demo.detail.tab.income': 'Income Statement',
+  'demo.detail.tab.balance': 'Balance Sheet',
+  'demo.detail.tab.cash': 'Cash Flows',
+  'demo.detail.tab.equity': 'Equity',
+  'demo.detail.tab.notes': 'Notes',
+  'demo.detail.tab.xbrl': 'Generate XBRL',
+
+  // Entity Information tab — the 6 required XBRL entity fields
+  'demo.entity.title': 'Entity Information',
+  'demo.entity.fields': 'required fields',
+  'demo.entity.entityName': 'Reporting Entity Name',
+  'demo.entity.crNumber': 'CR Number',
+  'demo.entity.auditFirm': 'Audit Firm Name',
+  'demo.entity.auditorName': 'Auditor Name',
+  'demo.entity.fyStart': 'Fiscal Year Start',
+  'demo.entity.fyEnd': 'Fiscal Year End',
+
+  // Trial balance importer (Income Statement tab)
+  'demo.tb.title': 'Upload Trial Balance',
+  'demo.tb.subtitle': 'Drop an .xlsx or .csv trial balance to auto-populate the income statement fields.',
+  'demo.tb.button': 'Choose File',
+
+  // Income Statement rows
+  'demo.income.revenue': 'Revenue',
+  'demo.income.cogs': 'Cost of Goods Sold',
+  'demo.income.opex': 'Operating Expenses',
+  'demo.income.netIncome': 'Net Income',
+
+  // Balance Sheet rows
+  'demo.balance.assets': 'Total Assets',
+  'demo.balance.liabilities': 'Total Liabilities',
+  'demo.balance.equity': 'Total Equity',
+  'demo.balance.cash': 'Cash & Equivalents',
+
+  // Cash Flows rows
+  'demo.cash.operating': 'Cash from Operations',
+  'demo.cash.netChange': 'Net Change in Cash',
+
+  // Equity tab placeholder
+  'demo.equity.placeholder': 'Statement of Changes in Equity is derived automatically from the income statement and balance sheet.',
+
+  // Notes tab
+  'demo.notes.policies': 'Accounting Policies',
+  'demo.notes.related': 'Related Party Transactions',
+  'demo.notes.empty': 'Not yet provided.',
+
+  // Generic value placeholder
+  'demo.value.missing': 'Missing',
+
+  // XBRL generation tab
+  'demo.xbrl.readyTitle': 'Ready to Generate XBRL',
+  'demo.xbrl.pendingTitle': 'Missing Required Fields',
+  'demo.xbrl.readyBody': 'All 18 required fields are present. Generate the XBRL package for Qayd submission.',
+  'demo.xbrl.pendingBody': 'fields are ready. Complete the remaining fields before generating XBRL.',
+  'demo.xbrl.button': 'Generate XBRL Package',
+
+  // Firm admin view
+  'demo.firm.title': 'Firm Overview',
+  'demo.firm.subtitle': 'Team readiness across all client files.',
+  'demo.firm.teamSize': 'Team Members',
+  'demo.firm.filesReady': 'Client Files Ready',
+  'demo.firm.readyRate': 'Firm Readiness',
+  'demo.firm.team': 'Team Members',
+  'demo.firm.col.name': 'Name',
+  'demo.firm.col.role': 'Role',
+  'demo.firm.col.progress': 'Files Ready',
+  'demo.firm.col.rate': 'Rate',
+
   // XBRL Export module
   'xbrl.tabs.invoices': 'Invoices',
   'xbrl.tabs.xbrl': 'XBRL Export',
@@ -1281,6 +1382,107 @@ const AR: Dict = {
   'demo.card.credit': 'دائن',
   'demo.card.debit': 'مدين',
   'demo.card.net': 'الصافي',
+
+  // ── QaydReady demo (readiness view) — Arabic ─────────────────────────────
+  // Dashboard
+  'demo.dashboard.title': 'لوحة التحكم',
+  'demo.dashboard.subtitle': 'نظّم ملفات عملائك وجهّز إقرارات قيد',
+  'demo.dashboard.clientFiles': 'ملفات العملاء',
+  'demo.summary.totalClients': 'إجمالي ملفات العملاء',
+  'demo.summary.qaydReady': 'جاهز لقيد',
+  'demo.summary.pending': 'قيد الانتظار',
+  'demo.badge.ready': 'جاهز لقيد',
+  'demo.badge.pending': 'قيد الانتظار',
+  'demo.badge': 'وضع العرض — بيانات تجريبية',
+  'demo.backToSite': 'العودة إلى الموقع',
+  'demo.tabs.accountant': 'عرض المحاسب',
+  'demo.tabs.firmAdmin': 'عرض مدير المكتب',
+  'demo.actions.refresh': 'تحديث',
+  'demo.actions.uploadTb': 'رفع ميزان المراجعة',
+  'demo.card.fye': 'نهاية السنة المالية',
+  'demo.card.fields': 'حقول مطلوبة',
+  'demo.card.entity': 'الكيان',
+  'demo.card.income': 'الدخل',
+  'demo.card.balance': 'المركز المالي',
+  'demo.card.cash': 'التدفقات النقدية',
+  'demo.card.notes': 'الإيضاحات',
+
+  // Client file view — header + stat tiles
+  'demo.detail.back': 'العودة إلى لوحة التحكم',
+  'demo.stat.readiness': 'الجاهزية',
+  'demo.stat.entityInfo': 'معلومات الكيان',
+  'demo.stat.statements': 'القوائم المالية',
+  'demo.stat.notes': 'الإيضاحات',
+
+  // Client file view — tabs
+  'demo.detail.tab.entity': 'معلومات الكيان',
+  'demo.detail.tab.income': 'قائمة الدخل',
+  'demo.detail.tab.balance': 'قائمة المركز المالي',
+  'demo.detail.tab.cash': 'قائمة التدفقات النقدية',
+  'demo.detail.tab.equity': 'قائمة التغيرات في حقوق الملكية',
+  'demo.detail.tab.notes': 'الإيضاحات',
+  'demo.detail.tab.xbrl': 'إنشاء ملف XBRL',
+
+  // Entity Information tab — the 6 required XBRL entity fields
+  'demo.entity.title': 'معلومات الكيان',
+  'demo.entity.fields': 'حقول مطلوبة',
+  'demo.entity.entityName': 'اسم الكيان المُبلِّغ',
+  'demo.entity.crNumber': 'رقم السجل التجاري',
+  'demo.entity.auditFirm': 'اسم مكتب التدقيق',
+  'demo.entity.auditorName': 'اسم المدقق',
+  'demo.entity.fyStart': 'بداية السنة المالية',
+  'demo.entity.fyEnd': 'نهاية السنة المالية',
+
+  // Trial balance importer (Income Statement tab)
+  'demo.tb.title': 'رفع ميزان المراجعة',
+  'demo.tb.subtitle': 'أفلت ملف ميزان مراجعة بصيغة .xlsx أو .csv لتعبئة حقول قائمة الدخل تلقائياً.',
+  'demo.tb.button': 'اختر ملفاً',
+
+  // Income Statement rows
+  'demo.income.revenue': 'الإيرادات',
+  'demo.income.cogs': 'تكلفة البضاعة المباعة',
+  'demo.income.opex': 'المصاريف التشغيلية',
+  'demo.income.netIncome': 'صافي الدخل',
+
+  // Balance Sheet rows
+  'demo.balance.assets': 'إجمالي الأصول',
+  'demo.balance.liabilities': 'إجمالي الالتزامات',
+  'demo.balance.equity': 'إجمالي حقوق الملكية',
+  'demo.balance.cash': 'النقد وما في حكمه',
+
+  // Cash Flows rows
+  'demo.cash.operating': 'النقد من العمليات التشغيلية',
+  'demo.cash.netChange': 'صافي التغير في النقد',
+
+  // Equity tab placeholder
+  'demo.equity.placeholder': 'يتم اشتقاق قائمة التغيرات في حقوق الملكية تلقائياً من قائمة الدخل والمركز المالي.',
+
+  // Notes tab
+  'demo.notes.policies': 'السياسات المحاسبية',
+  'demo.notes.related': 'معاملات الأطراف ذات العلاقة',
+  'demo.notes.empty': 'لم يتم توفيرها بعد.',
+
+  // Generic value placeholder
+  'demo.value.missing': 'غير متوفر',
+
+  // XBRL generation tab
+  'demo.xbrl.readyTitle': 'جاهز لإنشاء ملف XBRL',
+  'demo.xbrl.pendingTitle': 'حقول مطلوبة ناقصة',
+  'demo.xbrl.readyBody': 'جميع الحقول الثمانية عشر المطلوبة متوفرة. أنشئ حزمة XBRL لتقديمها عبر قيد.',
+  'demo.xbrl.pendingBody': 'حقلاً جاهزة. أكمل الحقول المتبقية قبل إنشاء ملف XBRL.',
+  'demo.xbrl.button': 'إنشاء حزمة XBRL',
+
+  // Firm admin view
+  'demo.firm.title': 'نظرة عامة على المكتب',
+  'demo.firm.subtitle': 'جاهزية الفريق عبر جميع ملفات العملاء.',
+  'demo.firm.teamSize': 'أعضاء الفريق',
+  'demo.firm.filesReady': 'ملفات العملاء الجاهزة',
+  'demo.firm.readyRate': 'جاهزية المكتب',
+  'demo.firm.team': 'أعضاء الفريق',
+  'demo.firm.col.name': 'الاسم',
+  'demo.firm.col.role': 'الدور',
+  'demo.firm.col.progress': 'الملفات الجاهزة',
+  'demo.firm.col.rate': 'النسبة',
 };
 
 const DICTS: Record<Lang, Dict> = { en: EN, ar: AR };

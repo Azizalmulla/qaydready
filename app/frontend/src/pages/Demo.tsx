@@ -52,6 +52,10 @@ function sumFields(c: FieldGroupCounts): number {
   return c.entity + c.income + c.balance + c.cash + c.notes;
 }
 
+// NOTE: `counts.entity` is a summary hint shown on the dashboard readiness
+// card. The Entity Information tab recomputes the exact count from the six
+// canonical fields (see ENTITY_INFO below and EntityInfoTab), so the two
+// always agree. Keep these values in sync with ENTITY_INFO.
 const DEMO_CLIENT_FILES: DemoClientCard[] = [
   {
     id: 'c1',
@@ -72,46 +76,50 @@ const DEMO_CLIENT_FILES: DemoClientCard[] = [
     name: 'Gulf Retail Holdings',
     fye: '31 Dec 2025',
     status: 'pending',
+    // Audit firm + auditor still to be provided → 4/6.
     counts: { entity: 4, income: 2, balance: 2, cash: 0, notes: 0 },
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Entity info (6 fields per client)
+// Entity info — exactly the 6 required XBRL entity fields.
+// Currency is intentionally NOT part of this list because Qayd filings are
+// always denominated in KWD (fixed) and therefore not part of the readiness
+// count.
 // ---------------------------------------------------------------------------
 interface EntityInfo {
-  legalName: string;
-  crn: string;              // Commercial Registration Number
-  taxId: string;
-  address: string;
-  reportingPeriod: string;
-  currency: string;
+  entityName: string;     // Reporting entity name
+  crNumber: string;       // CR number
+  auditFirm: string;      // Audit firm name
+  auditorName: string;    // Auditor name
+  fyStart: string;        // Fiscal year start date
+  fyEnd: string;          // Fiscal year end date
 }
 
 const ENTITY_INFO: Record<string, EntityInfo> = {
   c1: {
-    legalName: 'Al Saqr Trading Co. W.L.L.',
-    crn: 'CRN-2019-33112',
-    taxId: 'KWT-TAX-9821',
-    address: 'Block 7, Salmiya, Kuwait',
-    reportingPeriod: '01 Jan 2025 – 31 Dec 2025',
-    currency: 'KWD',
+    entityName: 'Al Saqr Trading Co. W.L.L.',
+    crNumber: '2019-33112',
+    auditFirm: 'Bench Advisory',
+    auditorName: 'Ahmed Al Rashid',
+    fyStart: '01 Jan 2025',
+    fyEnd: '31 Dec 2025',
   },
   c2: {
-    legalName: 'Kuwait Marine Services',
-    crn: 'CRN-2016-11004',
-    taxId: 'KWT-TAX-4457',
-    address: 'Shuwaikh Port, Kuwait City',
-    reportingPeriod: '01 Jan 2025 – 31 Dec 2025',
-    currency: 'KWD',
+    entityName: 'Kuwait Marine Services',
+    crNumber: '2016-11004',
+    auditFirm: 'Al Aiban, Al Osaimi & Partners',
+    auditorName: 'Fahad Al Otaibi',
+    fyStart: '01 Jan 2025',
+    fyEnd: '31 Dec 2025',
   },
   c3: {
-    legalName: 'Gulf Retail Holdings',
-    crn: 'CRN-2021-77820',
-    taxId: 'KWT-TAX-6621',
-    address: 'The Avenues, Al Rai, Kuwait',
-    reportingPeriod: '01 Jan 2025 – 31 Dec 2025',
-    currency: 'KWD',
+    entityName: 'Gulf Retail Holdings',
+    crNumber: '2021-77820',
+    auditFirm: '',
+    auditorName: '',
+    fyStart: '01 Jan 2025',
+    fyEnd: '31 Dec 2025',
   },
 };
 
@@ -642,7 +650,6 @@ function StatTile({ label, value }: { label: string; value: string }) {
 // ---------------------------------------------------------------------------
 function EntityInfoTab({
   clientId,
-  counts,
 }: {
   clientId: string;
   counts: FieldGroupCounts;
@@ -651,14 +658,54 @@ function EntityInfoTab({
   const info = ENTITY_INFO[clientId];
   if (!info) return null;
 
-  const fields: Array<{ label: string; value: string; ok: boolean }> = [
-    { label: t('demo.entity.legalName') || 'Legal Name', value: info.legalName, ok: counts.entity >= 1 },
-    { label: t('demo.entity.crn') || 'Commercial Registration Number', value: info.crn, ok: counts.entity >= 2 },
-    { label: t('demo.entity.taxId') || 'Tax Identifier', value: info.taxId, ok: counts.entity >= 3 },
-    { label: t('demo.entity.address') || 'Registered Address', value: info.address, ok: counts.entity >= 4 },
-    { label: t('demo.entity.period') || 'Reporting Period', value: info.reportingPeriod, ok: counts.entity >= 5 },
-    { label: t('demo.entity.currency') || 'Reporting Currency', value: info.currency, ok: counts.entity >= 6 },
+  // Readiness is derived from the actual entity data: a field is "ready" iff
+  // the underlying value is non-empty. This keeps the 6/6 count faithful to
+  // the real filing requirements instead of relying on a hard-coded index.
+  const fields: Array<{
+    label: string;
+    value: string;
+    ok: boolean;
+    kind: 'text' | 'date';
+  }> = [
+    {
+      label: t('demo.entity.entityName') || 'Reporting Entity Name',
+      value: info.entityName,
+      ok: info.entityName.trim().length > 0,
+      kind: 'text',
+    },
+    {
+      label: t('demo.entity.crNumber') || 'CR Number',
+      value: info.crNumber,
+      ok: info.crNumber.trim().length > 0,
+      kind: 'text',
+    },
+    {
+      label: t('demo.entity.auditFirm') || 'Audit Firm Name',
+      value: info.auditFirm,
+      ok: info.auditFirm.trim().length > 0,
+      kind: 'text',
+    },
+    {
+      label: t('demo.entity.auditorName') || 'Auditor Name',
+      value: info.auditorName,
+      ok: info.auditorName.trim().length > 0,
+      kind: 'text',
+    },
+    {
+      label: t('demo.entity.fyStart') || 'Fiscal Year Start',
+      value: info.fyStart,
+      ok: info.fyStart.trim().length > 0,
+      kind: 'date',
+    },
+    {
+      label: t('demo.entity.fyEnd') || 'Fiscal Year End',
+      value: info.fyEnd,
+      ok: info.fyEnd.trim().length > 0,
+      kind: 'date',
+    },
   ];
+
+  const readyCount = fields.filter((f) => f.ok).length;
 
   return (
     <div className="bg-white rounded-lg border border-navy/10 p-6">
@@ -668,12 +715,18 @@ function EntityInfoTab({
           {t('demo.entity.title') || 'Entity Information'}
         </h3>
         <span className="text-sm font-body text-navy/60">
-          {counts.entity}/6 {t('demo.entity.fields') || 'fields'}
+          {readyCount}/6 {t('demo.entity.fields') || 'required fields'}
         </span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {fields.map((f, i) => (
-          <FieldRow key={i} label={f.label} value={f.value} ok={f.ok} />
+          <FieldRow
+            key={i}
+            label={f.label}
+            value={f.value}
+            ok={f.ok}
+            kind={f.kind}
+          />
         ))}
       </div>
     </div>
@@ -684,10 +737,12 @@ function FieldRow({
   label,
   value,
   ok,
+  kind,
 }: {
   label: string;
   value: string;
   ok: boolean;
+  kind: 'text' | 'date';
 }) {
   return (
     <div className="flex items-start gap-3 p-3 rounded-md bg-[#F8F7F4] border border-navy/5">
@@ -696,14 +751,39 @@ function FieldRow({
       ) : (
         <Circle className="w-5 h-5 text-navy/30 shrink-0 mt-0.5" />
       )}
-      <div className="min-w-0">
-        <p className="text-xs font-body uppercase tracking-wider text-navy/50 mb-0.5">
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-body uppercase tracking-wider text-navy/50 mb-1">
           {label}
         </p>
-        <p className="font-body text-navy truncate">{ok ? value : '—'}</p>
+        {kind === 'date' ? (
+          // Read-only date picker: preserves the semantic "date field" affordance
+          // (browser-native calendar UI on focus) while keeping the demo static.
+          <input
+            type="date"
+            value={ok ? toIsoDate(value) : ''}
+            readOnly
+            className="w-full bg-white border border-navy/10 rounded px-2 py-1 font-body text-navy text-sm focus:outline-none focus:ring-2 focus:ring-gold/40"
+          />
+        ) : (
+          <p className="font-body text-navy truncate">{ok ? value : '—'}</p>
+        )}
       </div>
     </div>
   );
+}
+
+// Convert display date "01 Jan 2025" to ISO "2025-01-01" for the date input.
+function toIsoDate(display: string): string {
+  const months: Record<string, string> = {
+    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
+  };
+  const parts = display.trim().split(/\s+/);
+  if (parts.length !== 3) return '';
+  const [day, monRaw, year] = parts;
+  const mon = months[monRaw.toLowerCase().slice(0, 3)];
+  if (!mon) return '';
+  return `${year}-${mon}-${day.padStart(2, '0')}`;
 }
 
 // ---------------------------------------------------------------------------

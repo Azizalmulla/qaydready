@@ -1,0 +1,167 @@
+# QAYDREADY — FIX ENTITY FIELDS + BROKEN TRANSLATION KEYS
+
+Two problems from the last build. Both must be fixed.
+
+---
+
+# PROBLEM 1 — THE ENTITY INFORMATION FIELDS ARE WRONG
+
+The Entity Information tab was built with the wrong six fields. It currently shows:
+- Legal Name
+- CRN
+- Tax ID
+- Address
+- Period
+- Currency
+
+This is incorrect. Two of the required fields are missing entirely (audit firm name and auditor name), and three fields were invented that are not part of the required set (tax ID, address, currency).
+
+## The correct six Entity Information fields
+
+The Entity Information section must contain **exactly these six fields**, and the 6/6 readiness count must be calculated from these six only:
+
+1. **Reporting entity name** — the legal name of the entity being filed for
+2. **CR number** — commercial registration number
+3. **Audit firm name** — the name of the accounting/audit firm preparing the filing
+4. **Auditor name** — the individual licensed auditor responsible
+5. **Fiscal year start date** — date picker
+6. **Fiscal year end date** — date picker
+
+Remove Tax ID, Address, and Currency from the Entity Information tab and from the readiness calculation. Currency is fixed at KWD for all filings and does not need to be a user-entered required field.
+
+Update the sample demo data accordingly. For Al Saqr Trading Co. W.L.L, example values:
+- Reporting entity name: Al Saqr Trading Co. W.L.L
+- CR number: 2019-33112
+- Audit firm name: Bench Advisory
+- Auditor name: Ahmed Al Rashid
+- Fiscal year start: 01 Jan 2025
+- Fiscal year end: 31 Dec 2025
+
+---
+
+# PROBLEM 2 — RAW TRANSLATION KEYS ARE RENDERING INSTEAD OF TEXT
+
+Across the demo dashboard AND the client file view, components are displaying literal i18n keys instead of translated text (`demo.dashboard.title`, `DEMO.STAT.READINESS`, `demo.detail.tab.entity`, etc). The components were built but the strings were never added to the locale files.
+
+## The fix
+
+Add every missing translation key to **both** the English and Arabic locale files. Do not hardcode strings into components — add them to the locale files so the EN/AR toggle keeps working.
+
+### Dashboard — English
+
+| Key | English |
+|---|---|
+| demo.dashboard.title | Dashboard |
+| demo.dashboard.subtitle | Organize your client files and prepare Qayd filings |
+| demo.dashboard.clientFiles | Client Files |
+| demo.summary.totalClients | Total Client Files |
+| demo.summary.qaydReady | Qayd Ready |
+| demo.summary.pending | Qayd Pending |
+| demo.badge.ready | QAYD READY |
+| demo.badge.pending | QAYD PENDING |
+| demo.badge | DEMO MODE — Sample Data |
+| demo.backToSite | Back to Site |
+| demo.tabs.accountant | Accountant View |
+| demo.tabs.firmAdmin | Firm Admin View |
+| demo.actions.refresh | Refresh |
+| demo.actions.uploadTb | Upload Trial Balance |
+| demo.card.fye | Fiscal year end |
+| demo.card.fields | required fields |
+| demo.card.entity | Entity |
+| demo.card.income | Income |
+| demo.card.balance | Balance |
+| demo.card.cash | Cash |
+| demo.card.notes | Notes |
+
+### Client file view — English
+
+| Key | English |
+|---|---|
+| demo.detail.back | Back to Dashboard |
+| demo.stat.readiness | Readiness |
+| demo.stat.entityInfo | Entity Info |
+| demo.stat.statements | Statements |
+| demo.stat.notes | Notes |
+| demo.detail.tab.entity | Entity Information |
+| demo.detail.tab.income | Income Statement |
+| demo.detail.tab.balance | Balance Sheet |
+| demo.detail.tab.cash | Cash Flows |
+| demo.detail.tab.equity | Equity |
+| demo.detail.tab.notes | Notes |
+| demo.detail.tab.xbrl | Generate XBRL |
+| demo.entity.title | Entity Information |
+| demo.entity.fields | required fields |
+| demo.entity.entityName | Reporting Entity Name |
+| demo.entity.crNumber | CR Number |
+| demo.entity.auditFirm | Audit Firm Name |
+| demo.entity.auditorName | Auditor Name |
+| demo.entity.fyStart | Fiscal Year Start |
+| demo.entity.fyEnd | Fiscal Year End |
+
+### Dashboard — Arabic
+
+| Key | Arabic |
+|---|---|
+| demo.dashboard.title | لوحة التحكم |
+| demo.dashboard.subtitle | نظّم ملفات عملائك وجهّز إقرارات قيد |
+| demo.dashboard.clientFiles | ملفات العملاء |
+| demo.summary.totalClients | إجمالي ملفات العملاء |
+| demo.summary.qaydReady | جاهز لقيد |
+| demo.summary.pending | قيد الانتظار |
+| demo.badge.ready | جاهز لقيد |
+| demo.badge.pending | قيد الانتظار |
+| demo.badge | وضع العرض — بيانات تجريبية |
+| demo.backToSite | العودة إلى الموقع |
+| demo.tabs.accountant | عرض المحاسب |
+| demo.tabs.firmAdmin | عرض مدير المكتب |
+| demo.actions.refresh | تحديث |
+| demo.actions.uploadTb | رفع ميزان المراجعة |
+| demo.card.fye | نهاية السنة المالية |
+| demo.card.fields | حقول مطلوبة |
+| demo.card.entity | الكيان |
+| demo.card.income | الدخل |
+| demo.card.balance | المركز المالي |
+| demo.card.cash | التدفقات النقدية |
+| demo.card.notes | الإيضاحات |
+
+### Client file view — Arabic
+
+| Key | Arabic |
+|---|---|
+| demo.detail.back | العودة إلى لوحة التحكم |
+| demo.stat.readiness | الجاهزية |
+| demo.stat.entityInfo | معلومات الكيان |
+| demo.stat.statements | القوائم المالية |
+| demo.stat.notes | الإيضاحات |
+| demo.detail.tab.entity | معلومات الكيان |
+| demo.detail.tab.income | قائمة الدخل |
+| demo.detail.tab.balance | قائمة المركز المالي |
+| demo.detail.tab.cash | قائمة التدفقات النقدية |
+| demo.detail.tab.equity | قائمة التغيرات في حقوق الملكية |
+| demo.detail.tab.notes | الإيضاحات |
+| demo.detail.tab.xbrl | إنشاء ملف XBRL |
+| demo.entity.title | معلومات الكيان |
+| demo.entity.fields | حقول مطلوبة |
+| demo.entity.entityName | اسم الكيان المُبلِّغ |
+| demo.entity.crNumber | رقم السجل التجاري |
+| demo.entity.auditFirm | اسم مكتب التدقيق |
+| demo.entity.auditorName | اسم المدقق |
+| demo.entity.fyStart | بداية السنة المالية |
+| demo.entity.fyEnd | نهاية السنة المالية |
+
+## Casing
+Some keys render uppercase (`DEMO.STAT.READINESS`) and some lowercase (`demo.dashboard.title`). Standardise all i18n keys to lowercase camelCase and make the components reference them consistently.
+
+## Scan for others
+This problem may exist on other screens changed in the last build. Check the Firm Admin view and every tab of the client file. Any component showing a raw key needs its strings added to both locale files.
+
+---
+
+# VERIFY AFTER BUILDING
+- [ ] The Entity Information tab shows exactly the six correct fields, including Audit Firm Name and Auditor Name
+- [ ] Tax ID, Address, and Currency are gone from Entity Information
+- [ ] The 6/6 entity readiness count is calculated from the six correct fields
+- [ ] No raw translation keys visible anywhere — dashboard, client file, or Firm Admin
+- [ ] All text renders correctly in English
+- [ ] All text renders correctly in Arabic with proper RTL layout
+- [ ] The EN/AR toggle switches every string on every screen
