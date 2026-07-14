@@ -9,6 +9,11 @@ last_updated: 2026-05-15T13:55:56Z
 ## User Stories
 
 ## Task Breakdown
+- [x] Rewrite Demo.tsx to remove all invoice references (readiness view only)
+- [x] Hide invoice-related UI in ClientDetail.tsx (guarded with `{false && ...}`)
+- [x] Hide Google sign-in button on Login page (OAuth not yet provisioned)
+- [x] Fix broken i18n import path in Demo.tsx
+- [x] Verify lint + production build pass
 - [x] Investigate reported frontend break after `/api/v1/auth/me` 404 fix
 - [x] Verify AuthContext no longer calls the missing Atoms auth endpoint
 - [x] Verify AuthCallback redirects to `/login` instead of calling nonexistent OIDC login
