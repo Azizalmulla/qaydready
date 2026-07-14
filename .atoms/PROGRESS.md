@@ -9,6 +9,19 @@ last_updated: 2026-05-15T13:55:56Z
 ## User Stories
 
 ## Task Breakdown
+- [x] Rebrand landing page to QaydReady (9 sections)
+- [x] Remove invoice/InvoiceIQ/score/MOCI references from landing
+- [x] Update pricing: firm block + single-filing KWD 199 Coming Soon
+- [x] Contact form: add Email (required) and Number of client files
+- [x] Demo page: three client readiness cards (Al Saqr / Kuwait Marine / Gulf Retail) with 18/18 sub-counts
+- [x] Demo detail view: Entity Information tab default + 6 tabs + Generate XBRL
+- [x] Trial balance importer on Income Statement tab
+- [x] Header buttons: Refresh + Upload Trial Balance (gold)
+- [x] Firm Admin tab with team readiness overview
+- [x] Full EN/AR translations with RTL support
+- [x] Dashboard page: summary tiles + needs attention section
+- [x] Client readiness lib (clientReadiness.ts + allClientsReadiness.ts)
+- [x] Lint + production build passing
 - [x] Restore Dashboard header buttons (New Client File / Upload Trial Balance / Refresh)
 - [x] Add summary tiles (Total / Qayd Ready / Qayd Pending) with coloured borders and Playfair numbers
 - [x] Enhance Client File readiness cards (large X/18 count, gold progress, per-group breakdown, Open link)
