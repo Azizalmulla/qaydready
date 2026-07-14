@@ -1,99 +1,54 @@
-import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/contexts/I18nContext';
-import { FolderOpen, Plus, Loader2, RefreshCw } from 'lucide-react';
-import { toast } from 'sonner';
+import { FolderOpen, Plus, Loader2 } from 'lucide-react';
 import NewClientFileDialog from '@/components/NewClientFileDialog';
 import ClientFileReadinessCard from '@/components/ClientFileReadinessCard';
-import {
-  listClientFiles,
-  type ClientFileStats,
-} from '@/lib/clientFilesApi';
+import type { ClientReadinessRow } from '@/lib/allClientsReadiness';
 
 interface Props {
-  /**
-   * Bumped by the parent whenever anything that could affect readiness may
-   * have changed (invoice moves, entity info edits, statement saves).
-   * Cascades into each card so it refetches its readiness snapshot.
-   */
-  refreshKey?: number;
+  /** Fully-computed readiness rows from the parent dashboard. */
+  rows: ClientReadinessRow[];
+  loading: boolean;
+  dialogOpen: boolean;
+  onDialogOpenChange: (open: boolean) => void;
+  onCreated: (id: number) => void;
 }
 
 /**
  * Dashboard section listing the accountant's client files as readiness
- * cards. Post-rebrand this component no longer surfaces invoice
- * counts, credit/debit/net figures, drag-and-drop reordering, or the
- * Mark Complete toggle. It simply lists client files and delegates the
- * readiness math to `ClientFileReadinessCard`, which computes each
- * client's XBRL filing readiness from the entity-info + financial-
- * statements APIs.
+ * cards. The parent Dashboard owns the fetch (so the summary tiles and
+ * Needs Attention table stay consistent with what's shown here) — this
+ * component is now purely presentational plus the New Client File
+ * dialog trigger it originally owned.
  */
-export default function ClientFilesSection({ refreshKey = 0 }: Props) {
+export default function ClientFilesSection({
+  rows,
+  loading,
+  dialogOpen,
+  onDialogOpenChange,
+  onCreated,
+}: Props) {
   const navigate = useNavigate();
   const { t } = useI18n();
-  const [clients, setClients] = useState<ClientFileStats[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [dialogOpen, setDialogOpen] = useState(false);
-
-  const fetchClients = useCallback(async () => {
-    try {
-      setLoading(true);
-      const items = await listClientFiles();
-      setClients(items);
-    } catch (err) {
-      console.error('Failed to fetch client files:', err);
-      toast.error(t('clientFiles.loadError'));
-    } finally {
-      setLoading(false);
-    }
-  }, [t]);
-
-  useEffect(() => {
-    fetchClients();
-  }, [fetchClients, refreshKey]);
 
   return (
-    <section className="mb-8">
-      <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <div>
-          <h2 className="text-xl font-heading font-bold text-navy">
-            {t('clientFiles.heading')}
-          </h2>
-          <p className="font-body text-sm text-gray-500 mt-0.5">
-            {t('clientFiles.subtitle')}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={fetchClients}
-            disabled={loading}
-            className="border-navy/20 text-navy font-body font-semibold hover:bg-navy/5"
-          >
-            <RefreshCw
-              className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`}
-            />
-            {t('dashboard.refresh')}
-          </Button>
-          <Button
-            size="sm"
-            onClick={() => setDialogOpen(true)}
-            className="bg-navy text-white font-body font-semibold hover:bg-navy/90"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            {t('clientFiles.newClientFile')}
-          </Button>
-        </div>
+    <section className="mb-6">
+      <div className="mb-4">
+        <h2 className="text-xl font-heading font-bold text-navy">
+          {t('clientFiles.heading')}
+        </h2>
+        <p className="font-body text-sm text-gray-500 mt-0.5">
+          {t('clientFiles.subtitle')}
+        </p>
       </div>
 
       {loading ? (
-        <div className="bg-white premium-shadow p-10 flex items-center justify-center">
+        <div className="bg-white rounded-md shadow-[0_2px_8px_rgba(27,42,74,0.06)] p-10 flex items-center justify-center">
           <Loader2 className="w-6 h-6 animate-spin text-gold" />
         </div>
-      ) : clients.length === 0 ? (
-        <div className="bg-white premium-shadow p-10 text-center">
+      ) : rows.length === 0 ? (
+        <div className="bg-white rounded-md shadow-[0_2px_8px_rgba(27,42,74,0.06)] p-10 text-center">
           <FolderOpen className="w-10 h-10 text-gold mx-auto mb-3" />
           <p className="font-body font-semibold text-navy mb-1">
             {t('clientFiles.emptyTitle')}
@@ -102,7 +57,7 @@ export default function ClientFilesSection({ refreshKey = 0 }: Props) {
             {t('clientFiles.emptyBody')}
           </p>
           <Button
-            onClick={() => setDialogOpen(true)}
+            onClick={() => onDialogOpenChange(true)}
             className="bg-gold text-navy font-body font-semibold hover:bg-gold/90"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -111,12 +66,12 @@ export default function ClientFilesSection({ refreshKey = 0 }: Props) {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {clients.map((c) => (
+          {rows.map((r) => (
             <ClientFileReadinessCard
-              key={c.id}
-              id={c.id}
-              name={c.name}
-              refreshKey={refreshKey}
+              key={r.client.id}
+              id={r.client.id}
+              name={r.client.name}
+              readiness={r.readiness}
             />
           ))}
         </div>
@@ -124,9 +79,9 @@ export default function ClientFilesSection({ refreshKey = 0 }: Props) {
 
       <NewClientFileDialog
         open={dialogOpen}
-        onOpenChange={setDialogOpen}
+        onOpenChange={onDialogOpenChange}
         onCreated={(id) => {
-          fetchClients();
+          onCreated(id);
           navigate(`/clients/${id}`);
         }}
       />

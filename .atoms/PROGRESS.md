@@ -9,6 +9,12 @@ last_updated: 2026-05-15T13:55:56Z
 ## User Stories
 
 ## Task Breakdown
+- [x] Restore Dashboard header buttons (New Client File / Upload Trial Balance / Refresh)
+- [x] Add summary tiles (Total / Qayd Ready / Qayd Pending) with coloured borders and Playfair numbers
+- [x] Enhance Client File readiness cards (large X/18 count, gold progress, per-group breakdown, Open link)
+- [x] Add Needs Attention section with per-field table and deep-link Open action
+- [x] Add EN/AR translations for all new dashboard keys
+- [x] Verify lint and production build pass
 - [x] Rewrite Demo.tsx to remove all invoice references (readiness view only)
 - [x] Hide invoice-related UI in ClientDetail.tsx (guarded with `{false && ...}`)
 - [x] Hide Google sign-in button on Login page (OAuth not yet provisioned)

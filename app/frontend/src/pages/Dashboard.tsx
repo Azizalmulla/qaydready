@@ -1,46 +1,104 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import UsageCard from '@/components/UsageCard';
 import ClientFilesSection from '@/components/ClientFilesSection';
+import DashboardSummaryTiles from '@/components/DashboardSummaryTiles';
+import NeedsAttentionSection from '@/components/NeedsAttentionSection';
 import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/contexts/I18nContext';
-import { Loader2, RefreshCw } from 'lucide-react';
+import { Loader2, Plus, RefreshCw, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
+import { listClientFiles } from '@/lib/clientFilesApi';
+import {
+  loadAllClientsReadiness,
+  type ClientReadinessRow,
+} from '@/lib/allClientsReadiness';
 
 /**
- * Accountant dashboard — QaydReady rebrand focused entirely on filing
- * readiness. The invoice-centric UI (drag-and-drop upload zone, the
- * "Unassigned Invoices" section, the Net colour legend, the Export
- * dropdown, and the Upload Invoice button) has been retired. What
- * remains is:
+ * Accountant dashboard — QaydReady rebuild.
  *
- *   1. Header + page title.
- *   2. Monthly usage card (unchanged).
- *   3. Client Files section — each card shows XBRL readiness
- *      (delegated to `ClientFileReadinessCard`), not invoice metrics.
+ * Layout, top to bottom:
+ *   1. Header (nav bar).
+ *   2. Page title + action buttons: New Client File (navy),
+ *      Upload Trial Balance (gold, primary), Refresh (outline).
+ *   3. Monthly usage card.
+ *   4. Summary tiles: Total Client Files / Qayd Ready / Qayd Pending —
+ *      each with a coloured left border and a large Playfair number.
+ *   5. Client Files section — one weighty readiness card per file.
+ *   6. Needs Attention section — table of every missing field across
+ *      all client files, with a gold "Open →" deep-link into the
+ *      relevant ClientDetail tab.
  *
- * The backend invoice API, extraction pipeline, and database tables
- * are all left untouched. This is a UI-only retirement.
+ * The dashboard owns the readiness fetch so the summary tiles, the
+ * per-card counts, and the Needs Attention table all render from the
+ * same snapshot.
  */
 export default function Dashboard() {
   const { user, loading: authLoading } = useAuth();
   const { t } = useI18n();
-  // Bumped after any action that could invalidate readiness for a client.
-  // Currently just the manual Refresh button; kept as a hook so future
-  // triggers (entity-info save from a modal, etc.) can piggyback on it.
+  const navigate = useNavigate();
+
+  const [rows, setRows] = useState<ClientReadinessRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  const fetchAll = useCallback(async () => {
+    try {
+      setLoading(true);
+      const clients = await listClientFiles();
+      const enriched = await loadAllClientsReadiness(clients);
+      setRows(enriched);
+    } catch (err) {
+      console.error('Failed to load dashboard readiness:', err);
+      toast.error(t('clientFiles.loadError'));
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
 
   useEffect(() => {
-    // Placeholder for future dashboard-level side effects.
-  }, [user]);
+    if (!user) return;
+    fetchAll();
+  }, [user, fetchAll]);
 
-  const handleRefresh = () => {
-    setLoading(true);
+  const handleRefresh = async () => {
+    setRefreshing(true);
     setRefreshKey((k) => k + 1);
-    // Cards manage their own loading states; the top-level spinner just
-    // pulses briefly so the user sees feedback on the button.
-    window.setTimeout(() => setLoading(false), 400);
+    await fetchAll();
+    // Small delay so the spinner is visible even on cache hits.
+    window.setTimeout(() => setRefreshing(false), 300);
+  };
+
+  const summary = useMemo(() => {
+    const total = rows.length;
+    const ready = rows.filter((r) => r.readiness.isReady).length;
+    const pending = total - ready;
+    return { total, ready, pending };
+  }, [rows]);
+
+  const handleUploadTrialBalance = () => {
+    // The trial-balance importer lives on the Income Statement tab
+    // inside each client file. From the firm-wide dashboard we can't
+    // know which client the accountant means, so we nudge them to
+    // open a client file first.
+    if (rows.length === 0) {
+      // No client files yet — nudge accountant to create one first.
+      setDialogOpen(true);
+      return;
+    }
+    if (rows.length === 1) {
+      navigate(`/clients/${rows[0].client.id}?tab=income`);
+      return;
+    }
+    // With multiple clients we can't know which one — send them to
+    // the first pending file's income tab (that's where the trial-
+    // balance importer lives).
+    const pendingFirst = rows.find((r) => !r.readiness.isReady) ?? rows[0];
+    navigate(`/clients/${pendingFirst.client.id}?tab=income`);
   };
 
   if (authLoading) {
@@ -56,8 +114,8 @@ export default function Dashboard() {
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Page title */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        {/* Title row + action buttons */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div>
             <h1 className="text-3xl font-heading font-bold text-navy">
               {t('dashboard.title')}
@@ -66,27 +124,63 @@ export default function Dashboard() {
               {t('dashboard.subtitle')}
             </p>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRefresh}
-            disabled={loading}
-            className="border-navy/20 text-navy font-body font-semibold hover:bg-navy/5"
-          >
-            <RefreshCw
-              className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`}
-            />
-            {t('dashboard.refresh')}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="sm"
+              onClick={() => setDialogOpen(true)}
+              className="bg-navy text-white font-body font-semibold hover:bg-navy/90"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              {t('dashboard.newClientFile')}
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleUploadTrialBalance}
+              className="bg-gold text-navy font-body font-semibold hover:bg-gold/90"
+            >
+              <Upload className="w-4 h-4 mr-2" />
+              {t('dashboard.uploadTrialBalance')}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleRefresh}
+              disabled={refreshing || loading}
+              className="border-navy/20 text-navy font-body font-semibold hover:bg-navy/5"
+            >
+              <RefreshCw
+                className={`w-4 h-4 mr-2 ${
+                  refreshing || loading ? 'animate-spin' : ''
+                }`}
+              />
+              {t('dashboard.refresh')}
+            </Button>
+          </div>
         </div>
 
-        {/* Monthly usage card */}
+        {/* Monthly usage */}
         <div className="mb-6">
           <UsageCard refreshKey={refreshKey} />
         </div>
 
-        {/* Client Files — readiness cards */}
-        <ClientFilesSection refreshKey={refreshKey} />
+        {/* Summary tiles */}
+        <DashboardSummaryTiles
+          total={summary.total}
+          ready={summary.ready}
+          pending={summary.pending}
+        />
+
+        {/* Client Files */}
+        <ClientFilesSection
+          rows={rows}
+          loading={loading}
+          dialogOpen={dialogOpen}
+          onDialogOpenChange={setDialogOpen}
+          onCreated={() => fetchAll()}
+        />
+
+        {/* Needs Attention — only render once we have data. */}
+        {!loading && rows.length > 0 && <NeedsAttentionSection rows={rows} />}
       </main>
     </div>
   );

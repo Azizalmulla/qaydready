@@ -1,0 +1,88 @@
+# QAYDREADY — DASHBOARD VISUAL REBUILD
+
+The dashboard is now structurally correct but visually weak. Removing the invoice content stripped the page of all colour, weight, and hierarchy. It reads as empty and unfinished. Fix the visual design and add the missing content.
+
+Do not remove anything that is currently working. This is additive.
+
+---
+
+## 1. RESTORE THE MISSING ACTION BUTTONS
+
+The dashboard currently has only a `Refresh` button. Two essential buttons were lost in the last build and must be restored to the header row:
+
+- `New Client File` — navy filled button
+- `Upload Trial Balance` — gold filled button, navy text (primary action)
+- `Refresh` — outline button (keep)
+
+Right-aligned in the header row, in that order with Refresh last.
+
+Without `New Client File` there is currently no way for a user to create a client file at all.
+
+## 2. MAKE THE SUMMARY STAT CARDS CARRY WEIGHT
+
+The three summary cards (Total Client Files, Qayd Ready, Qayd Pending) are currently thin white boxes and read as an afterthought. Rebuild them:
+
+- Increase card height and internal padding significantly
+- Numbers: Playfair Display, large (48px+), navy
+- Labels: Inter, small, uppercase, letter-spaced, grey
+- **Total Client Files** — white card, navy left border (4px)
+- **Qayd Ready** — white card, green left border (4px), number in green
+- **Qayd Pending** — white card, amber left border (4px), number in amber
+- Each card keeps its existing icon, but larger and in the card's accent colour
+- Add a subtle drop shadow to all three
+
+## 3. STRENGTHEN THE CLIENT FILE CARDS
+
+Keep the current structure (name, fiscal year end, badge, X/18, progress bar, section counts) but give it more presence:
+
+- Increase card padding
+- Client name: Playfair Display, larger, navy
+- The X/18 number: Playfair Display, large, navy — this is the most important figure on the card
+- Progress bar: thicker (8px), gold when partial, green when 18/18
+- Section counts row: make incomplete sections render in amber and complete sections in grey, so the eye goes straight to what is missing
+- Add a subtle drop shadow and a hover state (lift + border highlight)
+- Add an `Open Client File` text link in gold at the bottom of each card
+- The QAYD READY badge stays green; QAYD PENDING stays amber
+
+## 4. FILL THE EMPTY LOWER HALF — ADD "NEEDS ATTENTION"
+
+The bottom half of the dashboard is empty. Add a new section below the client file cards. This is the most useful content on the screen and it is currently missing.
+
+Heading: `Needs Attention`
+Subheading: `Fields still missing across your client files.`
+
+A table, styled like the old invoice table (navy header row, white rows, clear column separation):
+
+| CLIENT FILE | SECTION | MISSING FIELD | ACTION |
+|---|---|---|---|
+| Kuwait Marine Services | Income Statement | Income tax expense | Open → |
+| Kuwait Marine Services | Balance Sheet | Issued capital | Open → |
+| Kuwait Marine Services | Cash Flows | Cash paid to suppliers and employees | Open → |
+| Gulf Retail Holdings | Entity Information | Auditor name | Open → |
+| Gulf Retail Holdings | Entity Information | Fiscal year start date | Open → |
+| Gulf Retail Holdings | Income Statement | Administrative expenses | Open → |
+| Gulf Retail Holdings | Balance Sheet | Trade and other payables | Open → |
+
+The table is generated from whatever fields are actually missing in each client file. Client files at 18/18 do not appear.
+
+`Open →` is a gold text link that opens that client file directly to the relevant tab.
+
+If every client file is at 18/18, the section shows a single centred line instead:
+`All client files are Qayd ready.` with a green check icon.
+
+## 5. GENERAL
+
+- The page currently has too much dead vertical space. Tighten the gaps between sections.
+- Bring gold back into the page. Right now the only gold is a single progress bar. Gold belongs on: the primary button, the Open Client File links, the Open → links, and section accents.
+- Keep the off-white page background and white cards.
+
+---
+
+## VERIFY
+- [ ] New Client File and Upload Trial Balance buttons are present and work
+- [ ] The three summary cards have visible weight and coloured accents
+- [ ] Client file cards show missing sections in amber
+- [ ] The Needs Attention table renders and lists actual missing fields
+- [ ] The page no longer has a large empty region below the fold
+- [ ] Everything renders correctly in Arabic RTL
+- [ ] No raw translation keys anywhere — add any new strings to both locale files

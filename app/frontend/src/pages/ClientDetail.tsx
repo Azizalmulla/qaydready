@@ -98,7 +98,30 @@ export default function ClientDetail() {
   // QaydReady rebrand: land on the Financial Statements module by
   // default. The 'invoices' tab remains reachable in code but is
   // hidden from the tab bar below.
-  const [activeTab, setActiveTab] = useState<ClientTab>('income');
+  //
+  // Deep-link support: the dashboard "Needs Attention" table links
+  // straight into a specific tab via `?tab=<id>`, so we honour that
+  // param on first render.
+  const initialTab: ClientTab = (() => {
+    try {
+      const raw = new URLSearchParams(window.location.search).get('tab');
+      const allowed: ClientTab[] = [
+        'income',
+        'balance',
+        'cashflows',
+        'equity',
+        'notes',
+        'generate',
+      ];
+      if (raw && (allowed as string[]).includes(raw)) {
+        return raw as ClientTab;
+      }
+    } catch {
+      // ignore
+    }
+    return 'income';
+  })();
+  const [activeTab, setActiveTab] = useState<ClientTab>(initialTab);
 
   const [clientInfo, setClientInfo] = useState<ClientFileStats | null>(null);
   const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
