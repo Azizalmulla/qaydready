@@ -335,12 +335,12 @@ function AccountantDashboard({
         <SummaryTile
           label={t('demo.summary.qaydReady') || 'QAYD READY'}
           value={String(totalReady)}
-          icon={<ShieldCheck className="w-5 h-5 text-green-600" />}
+          icon={<ShieldCheck className="w-5 h-5" style={{ color: '#2E6B4F' }} />}
         />
         <SummaryTile
           label={t('demo.summary.pending') || 'Pending Fields'}
           value={String(totalPending)}
-          icon={<ClipboardList className="w-5 h-5 text-amber-500" />}
+          icon={<ClipboardList className="w-5 h-5" style={{ color: '#B08D3F' }} />}
         />
       </div>
 
@@ -450,14 +450,20 @@ function StatusBadge({ status }: { status: ReadinessStatus }) {
   const { t } = useTranslation();
   if (status === 'ready') {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-green-50 text-green-700 text-xs font-body font-semibold uppercase tracking-wider">
+      <span
+        className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-body font-semibold uppercase tracking-wider"
+        style={{ backgroundColor: '#E6F1EA', color: '#2E6B4F' }}
+      >
         <ShieldCheck className="w-3 h-3" />
         {t('demo.badge.ready') || 'Qayd Ready'}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-body font-semibold uppercase tracking-wider">
+    <span
+      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-body font-semibold uppercase tracking-wider"
+      style={{ backgroundColor: '#F5EEDC', color: '#B08D3F' }}
+    >
       <Circle className="w-3 h-3" />
       {t('demo.badge.pending') || 'Pending'}
     </span>
@@ -517,7 +523,7 @@ function ClientFileDetailView({
             style={{ backgroundColor: GOLD }}
           >
             <Upload className="w-4 h-4" />
-            {t('demo.actions.uploadTb') || 'Upload Trial Balance'}
+            {t('demo.actions.uploadTb') || 'Import Financial Data'}
           </button>
         </div>
       </div>
@@ -599,13 +605,13 @@ function StatusBadgeInline({ status }: { status: ReadinessStatus }) {
   const { t } = useTranslation();
   if (status === 'ready') {
     return (
-      <span className="text-green-700 font-semibold">
+      <span className="font-semibold" style={{ color: '#2E6B4F' }}>
         {t('demo.badge.ready') || 'Qayd Ready'}
       </span>
     );
   }
   return (
-    <span className="text-amber-700 font-semibold">
+    <span className="font-semibold" style={{ color: '#B08D3F' }}>
       {t('demo.badge.pending') || 'Pending'}
     </span>
   );
@@ -801,7 +807,7 @@ function IncomeStatementTab({ clientId }: { clientId: string }) {
           <Upload className="w-6 h-6 text-gold shrink-0" />
           <div>
             <h4 className="font-heading font-bold text-navy">
-              {t('demo.tb.title') || 'Upload Trial Balance'}
+              {t('demo.tb.title') || 'Import Financial Data'}
             </h4>
             <p className="text-sm font-body text-navy/60 mt-0.5">
               {t('demo.tb.subtitle') ||
@@ -956,13 +962,13 @@ function XbrlTab({ client }: { client: DemoClientCard }) {
       <div className="max-w-xl mx-auto text-center">
         <div
           className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 ${
-            ready ? 'bg-green-100' : 'bg-amber-100'
+            ready ? 'bg-green-100' : 'bg-[#F5EEDC]'
           }`}
         >
           {ready ? (
             <ShieldCheck className="w-8 h-8 text-green-600" />
           ) : (
-            <Info className="w-8 h-8 text-amber-600" />
+            <Info className="w-8 h-8" style={{ color: '#B08D3F' }} />
           )}
         </div>
         <h3 className="text-xl font-heading font-bold text-navy mb-2">

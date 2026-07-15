@@ -129,12 +129,26 @@ export default function ClientFileReadinessCard({
             {t('common.loading')}
           </span>
         ) : isReady ? (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-body font-bold uppercase tracking-wider border rounded-sm bg-emerald-50 text-emerald-700 border-emerald-200 whitespace-nowrap">
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-body font-bold uppercase tracking-wider border rounded-sm whitespace-nowrap"
+            style={{
+              backgroundColor: '#E6F1EA',
+              color: '#2E6B4F',
+              borderColor: '#B7D6C3',
+            }}
+          >
             <CheckCircle2 className="w-3 h-3" />
             {t('readiness.qaydReady')}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-body font-bold uppercase tracking-wider border rounded-sm bg-amber-50 text-amber-700 border-amber-200 whitespace-nowrap">
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-body font-bold uppercase tracking-wider border rounded-sm whitespace-nowrap"
+            style={{
+              backgroundColor: '#F5EEDC',
+              color: '#B08D3F',
+              borderColor: '#E1CDA0',
+            }}
+          >
             <Clock3 className="w-3 h-3" />
             {t('readiness.qaydPending')}
           </span>
@@ -156,13 +170,14 @@ export default function ClientFileReadinessCard({
         </div>
       </div>
 
-      {/* Progress bar — 8px thick, gold partial / green when 18/18 */}
+      {/* Progress bar — 8px thick, gold partial / deep green when 18/18 */}
       <div className="h-2 w-full bg-navy/10 rounded-full overflow-hidden mb-4">
         <div
-          className={`h-full transition-all duration-500 rounded-full ${
-            isReady ? 'bg-emerald-500' : 'bg-gold'
-          }`}
-          style={{ width: `${pct}%` }}
+          className="h-full transition-all duration-500 rounded-full"
+          style={{
+            width: `${pct}%`,
+            backgroundColor: isReady ? '#2E6B4F' : '#C9A84C',
+          }}
         />
       </div>
 
@@ -220,7 +235,8 @@ export default function ClientFileReadinessCard({
   );
 }
 
-/** Coloured group count — amber when incomplete, grey when complete. */
+/** Coloured group count — grey when incomplete, deep green when complete.
+ *  Semantics: grey = neutral/incomplete, green = done. NEVER orange/amber. */
 function GroupCount({
   label,
   filled,
@@ -233,11 +249,8 @@ function GroupCount({
   const complete = filled === total;
   return (
     <span
-      className={
-        complete
-          ? 'text-gray-400 font-medium'
-          : 'text-amber-600 font-semibold'
-      }
+      className="font-semibold"
+      style={{ color: complete ? '#2E6B4F' : '#6B7280' }}
     >
       {label} {filled}/{total}
     </span>

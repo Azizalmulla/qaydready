@@ -1,0 +1,116 @@
+# QAYDREADY — FIX SCORING, UPLOAD LABEL, AND USAGE COUNTER
+
+Three bugs in the live app. Fix all three.
+
+---
+
+# BUG 1 — THREE DIFFERENT READINESS SCORES ARE RUNNING AT ONCE (CRITICAL)
+
+The same client file currently shows three contradictory readiness scores:
+
+- **Client file header:** `18/18 · QAYD READY` — but the file is completely empty
+- **Dashboard card for the same file:** `0/18`
+- **Generate XBRL tab:** `5/100 · QAYD PENDING`, broken down as Income Statement 0/10, Balance Sheet 0/20, Cash Flows 0/12, Equity 0/8, Notes 3/6
+
+The old 100-point readiness system was never removed. It is still running on the Generate XBRL tab. The client file header is showing a hardcoded 18/18 that is not calculated from anything.
+
+## The fix
+
+**Delete the 100-point readiness system entirely.** It must not appear anywhere in the product. Remove the `X/100` score, the "Completion across the 5 IFRS statements" summary, and the per-statement field counts based on it (0/10, 0/20, 0/12, 0/8, 3/6).
+
+**There is exactly ONE readiness system: the 18 required fields.** It is calculated from actual field completion, never hardcoded.
+
+The 18 required fields are:
+
+**Entity Information (6)**
+1. Reporting entity name
+2. CR number
+3. Audit firm name
+4. Auditor name
+5. Fiscal year start date
+6. Fiscal year end date
+
+**Income Statement (4)**
+7. Revenue
+8. Cost of sales
+9. Administrative expenses
+10. Income tax expense
+
+**Balance Sheet (4)**
+11. Cash and cash equivalents
+12. Trade and other receivables
+13. Trade and other payables
+14. Issued capital
+
+**Cash Flows (2)**
+15. Cash receipts from customers
+16. Cash paid to suppliers and employees
+
+**Notes (2)**
+17. Basis of preparation
+18. Significant accounting policies
+
+## Every score in the app must come from the same calculation
+
+The same X/18 value, computed from the same source, must appear identically in all three places:
+- The dashboard client file card
+- The client file header
+- The Generate XBRL tab readiness summary
+
+`QAYD READY` (green) only at 18/18. `QAYD PENDING` (amber) at anything below. An empty client file must show `0/18 · QAYD PENDING` in every location.
+
+The Generate XBRL File button stays locked below 18/18.
+
+## Note on the other fields
+
+The Income Statement, Balance Sheet, Cash Flows, and Equity tabs currently contain many more fields than the 18 required ones (other income, distribution costs, finance income, finance costs, share of profit of associates, etc). **Keep those fields.** They are part of a complete IFRS statement and users may need them.
+
+They are simply **not counted** in the readiness score. Only the 18 required fields count toward X/18.
+
+Mark the 18 required fields visually — a small gold dot or `Required` tag next to each — so users can see at a glance which fields drive the readiness score.
+
+---
+
+# BUG 2 — RENAME THE UPLOAD BUTTON
+
+The button currently reads `Upload Trial Balance`. This is too narrow. The upload zone already accepts trial balances, financial statement PDFs, and Excel schedules.
+
+Rename it everywhere it appears to: **`Import Financial Data`**
+
+Keep the existing helper text on the upload zone, which correctly describes what it accepts.
+
+---
+
+# BUG 3 — THE USAGE COUNTER STILL COUNTS INVOICES
+
+The dashboard shows a `MONTHLY USAGE — Premium — / 0 invoices this month` bar. This is left over from the invoice product and does not match the pricing model.
+
+QaydReady is priced **per client file, annually**. Not per invoice, not monthly.
+
+Replace the usage bar with:
+
+```
+CLIENT FILE ALLOWANCE                                    4 / 50 client files
+Annual plan                                              [progress bar]
+46 client files remaining
+```
+
+- Shows client files used against the firm's contracted annual allowance
+- The allowance is set per firm in Platform Admin
+- Progress bar fills in gold; turns amber at 80% used; turns deep red at 100%
+- At 100%, show: `You have used all client files in your plan. Contact support to add more.`
+- Remove the word "Premium" and any tier language — there are no tiers
+- Remove any monthly framing — the plan is annual
+
+---
+
+# VERIFY AFTER BUILDING
+- [ ] No `/100` score exists anywhere in the product
+- [ ] An empty client file shows `0/18 · QAYD PENDING` in the header, on the dashboard card, and on the Generate XBRL tab
+- [ ] A fully completed client file shows `18/18 · QAYD READY` in all three places
+- [ ] The header score is calculated, never hardcoded
+- [ ] The 18 required fields are visually marked as required
+- [ ] Non-required IFRS fields are still present and editable, just not counted
+- [ ] The upload button reads `Import Financial Data` everywhere
+- [ ] The usage bar shows client files against an annual allowance, with no invoice or monthly language
+- [ ] All new strings added to both EN and AR locale files — no raw translation keys

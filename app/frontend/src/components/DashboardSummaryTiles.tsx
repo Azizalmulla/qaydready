@@ -18,6 +18,17 @@
 import { FolderOpen, ShieldCheck, Clock3 } from 'lucide-react';
 import { useI18n } from '@/contexts/I18nContext';
 
+/**
+ * Dashboard summary tiles with the calm palette (Fix 4):
+ *   Total     → navy   #1B2A4A
+ *   Ready     → green  #2E6B4F   (calmer than the old emerald-600)
+ *   Pending   → bronze #B08D3F   (NOT amber/orange)
+ * Colour marks STATUS, not everything.
+ */
+const NAVY = '#1B2A4A';
+const GREEN = '#2E6B4F';
+const BRONZE = '#B08D3F';
+
 interface Props {
   total: number;
   ready: number;
@@ -36,20 +47,20 @@ export default function DashboardSummaryTiles({
       <SummaryTile
         label={t('dashboard.summary.totalClients')}
         value={total}
-        accent="navy"
-        icon={<FolderOpen className="w-7 h-7 text-navy" />}
+        color={NAVY}
+        icon={<FolderOpen className="w-7 h-7" style={{ color: NAVY }} />}
       />
       <SummaryTile
         label={t('dashboard.summary.qaydReady')}
         value={ready}
-        accent="green"
-        icon={<ShieldCheck className="w-7 h-7 text-emerald-600" />}
+        color={GREEN}
+        icon={<ShieldCheck className="w-7 h-7" style={{ color: GREEN }} />}
       />
       <SummaryTile
         label={t('dashboard.summary.qaydPending')}
         value={pending}
-        accent="amber"
-        icon={<Clock3 className="w-7 h-7 text-amber-600" />}
+        color={BRONZE}
+        icon={<Clock3 className="w-7 h-7" style={{ color: BRONZE }} />}
       />
     </div>
   );
@@ -58,30 +69,18 @@ export default function DashboardSummaryTiles({
 function SummaryTile({
   label,
   value,
-  accent,
+  color,
   icon,
 }: {
   label: string;
   value: number;
-  accent: 'navy' | 'green' | 'amber';
+  color: string;
   icon: React.ReactNode;
 }) {
-  const borderClass =
-    accent === 'navy'
-      ? 'border-l-[#1B2A4A]'
-      : accent === 'green'
-      ? 'border-l-emerald-600'
-      : 'border-l-amber-500';
-  const numberClass =
-    accent === 'navy'
-      ? 'text-navy'
-      : accent === 'green'
-      ? 'text-emerald-600'
-      : 'text-amber-600';
-
   return (
     <div
-      className={`bg-white rounded-md border-l-4 ${borderClass} shadow-[0_2px_8px_rgba(27,42,74,0.06)] hover:shadow-[0_4px_14px_rgba(27,42,74,0.1)] transition-shadow px-6 py-6`}
+      className="bg-white rounded-md shadow-[0_2px_8px_rgba(27,42,74,0.06)] hover:shadow-[0_4px_14px_rgba(27,42,74,0.1)] transition-shadow px-6 py-6"
+      style={{ borderLeft: `4px solid ${color}` }}
     >
       <div className="flex items-start justify-between mb-3">
         <span className="text-[11px] font-body font-semibold uppercase tracking-[0.14em] text-gray-500">
@@ -90,8 +89,8 @@ function SummaryTile({
         <div className="shrink-0">{icon}</div>
       </div>
       <p
-        className={`font-heading font-bold leading-none ${numberClass}`}
-        style={{ fontSize: '3rem' }}
+        className="font-heading font-bold leading-none"
+        style={{ fontSize: '3rem', color }}
       >
         {value}
       </p>

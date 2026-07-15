@@ -1,0 +1,92 @@
+# QAYDREADY — SCORING FIX + USAGE COUNTER + UPLOAD LABEL + CALMER COLOURS
+
+Four fixes for the live user dashboard and client file. Apply all four.
+
+---
+
+# FIX 1 — ONE READINESS SYSTEM ONLY (CRITICAL)
+
+There are currently multiple readiness systems in the product. The old 100-point system is still running on the Generate XBRL tab, and some client file headers show a hardcoded score that does not match the dashboard.
+
+**Delete the 100-point system entirely.** Remove any `X/100` score, the "Completion across the 5 IFRS statements" summary, and per-statement counts based on it (e.g. 0/10, 0/20, 0/12, 0/8, 3/6).
+
+**There is exactly ONE readiness system: the 18 required fields, calculated from actual field completion, never hardcoded.**
+
+The 18 required fields:
+
+Entity Information (6): Reporting entity name, CR number, Audit firm name, Auditor name, Fiscal year start date, Fiscal year end date
+Income Statement (4): Revenue, Cost of sales, Administrative expenses, Income tax expense
+Balance Sheet (4): Cash and cash equivalents, Trade and other receivables, Trade and other payables, Issued capital
+Cash Flows (2): Cash receipts from customers, Cash paid to suppliers and employees
+Notes (2): Basis of preparation, Significant accounting policies
+
+The same X/18 value, from the same calculation, must appear identically on: the dashboard client file card, the client file header, and the Generate XBRL tab. An empty file reads `0/18 · QAYD PENDING` everywhere. The Generate XBRL File button stays locked below 18/18.
+
+Keep the extra (non-required) IFRS fields that already exist on the statement tabs — they are just not counted toward X/18. Mark the 18 required fields with a small `Required` tag so users can see which fields drive the score.
+
+---
+
+# FIX 2 — REPLACE THE INVOICE USAGE COUNTER
+
+The dashboard still shows `MONTHLY USAGE — Premium — / 0 invoices this month`. This is left over from the invoice product. QaydReady is priced per client file, annually — not per invoice, not monthly.
+
+Replace it with a client file allowance bar:
+
+```
+CLIENT FILE ALLOWANCE                          4 / 50 client files
+Annual plan                                    [progress bar]
+46 client files remaining
+```
+
+- Counts client files used against the firm's contracted annual allowance (set per firm in Platform Admin)
+- Progress bar fills in gold; turns bronze at 80% used; deep red `#8B2E2E` at 100%
+- At 100%: `You have used all client files in your plan. Contact support to add more.`
+- Remove the word "Premium" and all tier language — there are no tiers
+- Remove all monthly framing — the plan is annual
+
+---
+
+# FIX 3 — RENAME THE UPLOAD BUTTON
+
+Rename `Upload Trial Balance` to **`Import Financial Data`** everywhere it appears. Keep the existing helper text on the upload zone.
+
+---
+
+# FIX 4 — CALMER COLOUR PALETTE
+
+The current orange and green are too loud, and orange is overused. Fix the semantics so colour marks status, not everything.
+
+### Section counts (Entity 0/6, Income 0/4, Balance 0/4, Cash 0/2, Notes 0/2)
+Change from orange to **grey** when incomplete. A completed section (e.g. Entity 6/6) renders in **green**. These are just counts and should not draw the eye — this removes most of the orange from the page.
+
+### Status badges
+- `QAYD PENDING` badge → **muted bronze `#B08D3F`** (background a pale bronze tint, text bronze). Not bright orange.
+- `QAYD READY` badge → a **deeper, calmer green** (e.g. `#2E6B4F`), not the current bright green.
+
+### Summary cards (top row)
+- Total Client Files → number and left border in **navy `#1B2A4A`**
+- Qayd Ready → number and left border in **deep green `#2E6B4F`**
+- Qayd Pending → number and left border in **bronze `#B08D3F`** (not orange)
+
+### Progress bars
+- Partial → **gold `#C9A84C`**
+- Complete (18/18) → **deep green `#2E6B4F`**
+
+### Reserve deep red `#8B2E2E` for genuine errors only
+- Over allowance, generation failed, validation error. Never for merely-incomplete states.
+
+The result: grey = neutral/incomplete, bronze = pending/in progress, green = done, red = error. Navy and gold remain the brand colours for structure and actions.
+
+---
+
+# VERIFY AFTER BUILDING
+- [ ] No `/100` score anywhere in the product
+- [ ] Empty client file reads `0/18 · QAYD PENDING` in header, dashboard card, and Generate XBRL tab
+- [ ] Completed file reads `18/18 · QAYD READY` in all three
+- [ ] Header score is calculated, never hardcoded
+- [ ] Usage bar shows client files against an annual allowance — no invoice or monthly language
+- [ ] Upload button reads `Import Financial Data`
+- [ ] Section counts are grey when incomplete, green when complete — no orange
+- [ ] Pending badge is bronze, ready badge is calm green
+- [ ] Deep red appears only on real errors
+- [ ] All new strings added to both EN and AR locale files — no raw translation keys

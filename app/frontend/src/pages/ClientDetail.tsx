@@ -70,6 +70,12 @@ import {
   buildInvoiceUpdateData,
   extractAndSaveInvoice,
 } from '@/lib/invoiceUpload';
+import { getXbrlEntityInfo } from '@/lib/xbrlEntityInfoApi';
+import { getFinancialStatements } from '@/lib/financialStatementsApi';
+import {
+  computeReadiness,
+  type ReadinessBreakdown,
+} from '@/lib/clientReadiness';
 
 interface BulkFileStatus {
   name: string;
@@ -143,6 +149,12 @@ export default function ClientDetail() {
 
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
+  // Live 18-field readiness for the header badge. Recomputed on every
+  // refresh so the header, dashboard card, and Generate XBRL tab all
+  // stay in agreement.
+  const [readiness, setReadiness] = useState<ReadinessBreakdown | null>(null);
+  const [readinessKey, setReadinessKey] = useState(0);
+
   // Inline rename state
   const [isRenaming, setIsRenaming] = useState(false);
   const [renameValue, setRenameValue] = useState('');
@@ -163,6 +175,9 @@ export default function ClientDetail() {
       setClientInfo(info);
       const items = (resp.data?.items || []) as InvoiceRow[];
       setInvoices(items.filter((i) => i.client_id === clientId));
+      // Bump readinessKey so the header 18-field indicator refreshes
+      // in step with the client-file data.
+      setReadinessKey((k) => k + 1);
     } catch (err) {
       console.error('Failed to load client detail', err);
       toast.error('Failed to load client file');
@@ -174,6 +189,35 @@ export default function ClientDetail() {
   useEffect(() => {
     fetchAll();
   }, [fetchAll]);
+
+  // Load 18-field readiness whenever the client file changes or an
+  // explicit refresh is requested (via `readinessKey`).
+  useEffect(() => {
+    if (clientId == null || Number.isNaN(clientId)) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [entity, statements] = await Promise.all([
+          getXbrlEntityInfo(clientId).catch(() => null),
+          getFinancialStatements(clientId).catch(() => null),
+        ]);
+        if (cancelled) return;
+        setReadiness(
+          computeReadiness(entity, {
+            income: statements?.income_statement,
+            balance: statements?.balance_sheet,
+            cashflows: statements?.cash_flows,
+            notes: statements?.notes,
+          })
+        );
+      } catch (err) {
+        console.error('Failed to load readiness', err);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [clientId, readinessKey]);
 
   const handleFileUpload = async (files: FileList | null) => {
     if (!files || files.length === 0 || clientId == null) return;
@@ -616,20 +660,43 @@ export default function ClientDetail() {
                   )}
                 </div>
               )}
-              {/* QaydReady rebrand: replace invoice count with the
-                  static readiness indicator "18/18 · QAYD READY" per the
-                  UI spec. The internal invoice_count is retained on the
-                  clientInfo object but no longer surfaced here. */}
+              {/* QaydReady header readiness indicator — CALCULATED from
+                  the 18-field breakdown, never hardcoded. Same numbers as
+                  the dashboard card and the Generate XBRL tab. */}
               <p className="font-body text-sm mt-0.5 flex items-center gap-2">
-                {clientInfo ? (
+                {clientInfo && readiness ? (
                   <>
-                    <span className="font-semibold text-navy">18/18</span>
-                    <span className="text-navy/40">·</span>
                     <span
-                      className="inline-flex items-center px-2 py-0.5 text-[11px] font-body font-semibold border rounded-sm bg-emerald-50 text-emerald-700 border-emerald-200"
+                      className="font-semibold text-navy"
+                      dir="ltr"
+                      style={{ unicodeBidi: 'isolate' }}
                     >
-                      QAYD READY
+                      {readiness.filled}/{readiness.total}
                     </span>
+                    <span className="text-navy/40">·</span>
+                    {readiness.isReady ? (
+                      <span
+                        className="inline-flex items-center px-2 py-0.5 text-[11px] font-body font-semibold border rounded-sm"
+                        style={{
+                          backgroundColor: '#E6F1EA',
+                          color: '#2E6B4F',
+                          borderColor: '#B7D6C3',
+                        }}
+                      >
+                        {t('readiness.qaydReady', 'Qayd Ready')}
+                      </span>
+                    ) : (
+                      <span
+                        className="inline-flex items-center px-2 py-0.5 text-[11px] font-body font-semibold border rounded-sm"
+                        style={{
+                          backgroundColor: '#F5EEDC',
+                          color: '#B08D3F',
+                          borderColor: '#E1CDA0',
+                        }}
+                      >
+                        {t('readiness.qaydPending', 'Qayd Pending')}
+                      </span>
+                    )}
                   </>
                 ) : loading ? (
                   <span className="text-gray-500">{t('common.loading')}</span>
@@ -701,7 +768,7 @@ export default function ClientDetail() {
                     <Plus className="w-4 h-4 mr-2" />
                   )}
                   {/* QaydReady rebrand: rename button label. */}
-                  Upload Trial Balance
+                  {t('dashboard.uploadTrialBalance')}
                 </span>
               </Button>
               <input

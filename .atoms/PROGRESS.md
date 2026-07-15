@@ -58,6 +58,7 @@ last_updated: 2026-05-15T13:55:56Z
 - [ ] Lint + build green; CheckUI grade >= 3
 
 ## Progress Log
+- 2026-07-14 Alex: Removed corrupted XML block (lines 1058-1170) from FinancialStatements.tsx that had leaked from earlier edit tool output. Income statement conflict prompts and revenue/expenses/OCI sections now render exactly once. Lint clean, production build passes (16.55s, 2 prerendered pages).
 - 2026-07-13 Alex: Reverted QaydReady wordmark to single solid color (gold on dark bg, navy on light bg). Fixed demo page nav bug where Qayd was rendering navy-on-navy. Lint + build pass; CheckUI grade 5.
 - 2026-05-15: Replaced single XBRL Export tab with 7-tab Financial Statements module. Added FinancialStatements component (5 IFRS statements + Generate XBRL sub-tab embedding existing XbrlExport), financialStatementsApi.ts client, backend financial_statements model/router/service/migration. ClientDetail now exposes Invoices + Income Statement + Balance Sheet + Cash Flows + Equity + Notes + Generate XBRL as 7 top-level tabs. Lint + build green.
 - 2026-05-15: Cleaned up Generate XBRL tab — removed legacy XBRL Readiness Check (X/10 checklist) section and replaced IFRS Taxonomy Mapping table with a new read-only Financial Statements Summary card that rolls up totals from the 5 IFRS statement tabs (Income, Balance Sheet, Cash Flows, Equity, Notes basis-of-preparation). XbrlExport now accepts an optional `financialSummary` prop fed by FinancialStatements. Added EN + AR translations under `xbrl.fsSummary.*`. Lint + build green.

@@ -14,7 +14,6 @@ import {
   Pencil,
   Save,
   X,
-  RotateCcw,
 } from 'lucide-react';
 import { useI18n } from '@/contexts/I18nContext';
 import {
@@ -44,15 +43,13 @@ import {
   getXbrlEntityInfo,
   upsertXbrlEntityInfo,
 } from '@/lib/xbrlEntityInfoApi';
+import type { ReadinessBreakdown } from '@/lib/clientReadiness';
+import { REQUIRED_TOTALS } from '@/lib/clientReadiness';
 
 /**
  * Read-only summary of the key totals pulled from the 5 IFRS statement
  * tabs. Rendered inside the Generate XBRL tab as a "Financial Statements
  * Summary" card.
- *
- * All values are computed by the parent (FinancialStatements) and passed
- * down so this component does not need to reach back into the per-tab
- * state.
  */
 export interface FinancialStatementsSummary {
   income: {
@@ -81,66 +78,32 @@ export interface FinancialStatementsSummary {
   };
 }
 
-/**
- * Qayd XBRL Export module — embedded inside the Financial Statements module
- * as the "Generate XBRL" tab. Compiles the entity information and the
- * full 5-statement payload into a single complete IFRS XBRL instance
- * document and logs each generation in the submission history.
- *
- * All user-facing copy goes through the `useI18n` translator so Arabic
- * rendering is fully supported.
- */
-
 interface XbrlExportProps {
-  /** Numeric client-file id — needed for submission-history logging. */
   clientId: number;
-  /** Name of the active client file — seeds the reporting entity name. */
   clientName: string;
-  /**
-   * Read-only summary derived from the 5 IFRS statement tabs. Drives the
-   * StatCard strip (Total Revenue / Expenses / Net Profit / Total Assets)
-   * and the Financial Statements Summary card.
-   */
   financialSummary: FinancialStatementsSummary;
-  /**
-   * Complete raw payload for all 5 statements. Used by the "Generate
-   * XBRL File" action to assemble the complete IFRS instance document.
-   */
   fullStatementsData: FullStatementsData;
   /**
-   * Aggregate readiness score reported by the Financial Statements module
-   * (0–100). The Generate XBRL File button is gated on this value
-   * reaching `GATE_SCORE`.
+   * 18-field readiness breakdown — the SINGLE source of truth for the
+   * "X/18 · QAYD READY" badge, the Generate button gate, and the
+   * submission history score column. There is no /100 score anywhere.
    */
-  readinessScore: number;
-  /**
-   * Optional callback invoked when a validation report row's "Go to
-   * field →" button is clicked and the target tab is one of the 5 IFRS
-   * statement tabs (income/balance/cashflows/equity/notes). The parent
-   * `ClientDetail` page uses this to switch the active top-level tab.
-   * If omitted, in-tab targets (`generate`) still work via DOM scroll.
-   */
+  readiness: ReadinessBreakdown;
   onSwitchTab?: (tab: ValidationTargetTab) => void;
 }
 
-// Qayd MOCI portal URL — opened in a new tab from the "View Qayd Portal"
-// button. Externalised as a const so it's trivial to adjust if MOCI changes
-// the endpoint.
 const QAYD_PORTAL_URL = 'https://qayd.moci.gov.kw';
 
-/** Readiness threshold (out of 100) below which Generate XBRL is gated. */
-const GATE_SCORE = 80;
-/** Maximum readiness score — used in history rendering as `xx/100`. */
-const MAX_SCORE = 100;
+// Calmer palette (Fix 4) ------------------------------------------------
+// bronze = pending / in-progress, deep green = complete, deep red = errors.
+const COLOR_BRONZE = '#B08D3F';
+const COLOR_BRONZE_BG = '#F5EEDC';
+const COLOR_BRONZE_BORDER = '#E1CDA0';
+const COLOR_GREEN = '#2E6B4F';
+const COLOR_GREEN_BG = '#E6F1EA';
+const COLOR_GREEN_BORDER = '#B7D6C3';
+const COLOR_RED = '#8B2E2E';
 
-/**
- * Build a filesystem-safe filename for a generated XBRL submission.
- *
- * Filenames follow the pattern `{entity}_XBRL_{fiscalYearEnd}_v{n}.xml`,
- * where `n` is an incremental version number scoped to (client file,
- * fiscal_year_end). The version is supplied by the backend so it stays
- * stable across devices and sessions.
- */
 function buildXbrlFilename(
   entityName: string,
   fiscalYearEnd: string,
@@ -159,13 +122,11 @@ export default function XbrlExport({
   clientName,
   financialSummary,
   fullStatementsData,
-  readinessScore,
+  readiness,
   onSwitchTab,
 }: XbrlExportProps) {
   const { t } = useI18n();
 
-  // Entity form state — reporting entity name pre-filled from client file,
-  // accounting standard + currency locked by requirement.
   const [info, setInfo] = useState<XbrlEntityInfo>({
     reportingEntityName: clientName || '',
     commercialRegistrationNumber: '',
@@ -177,13 +138,6 @@ export default function XbrlExport({
     auditorName: '',
   });
 
-  // Entity-info persistence state. `entityInfoLoaded` flips true after the
-  // initial GET completes (success or failure) so we know whether to honor
-  // the read-only/edit toggle. `hasSavedInfo` is true once the backend has
-  // a persisted row — controls whether the form starts in read-only mode
-  // or edit mode (first-time fill). `editing` is the user-visible toggle
-  // between "view" and "edit" states. `savedSnapshot` keeps the last
-  // successfully-saved values so Cancel can revert in-memory edits.
   const [entityInfoLoaded, setEntityInfoLoaded] = useState(false);
   const [hasSavedInfo, setHasSavedInfo] = useState(false);
   const [editing, setEditing] = useState(true);
@@ -192,14 +146,10 @@ export default function XbrlExport({
     null
   );
 
-  // Submission instructions panel — collapsed by default per spec.
   const [howOpen, setHowOpen] = useState(false);
 
-  // Submission history — loaded on mount and after each generation.
   const [history, setHistory] = useState<XbrlSubmission[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
-  // Track which history row is being acted on so we can disable its buttons
-  // briefly while the network call is in-flight.
   const [busyRowId, setBusyRowId] = useState<number | null>(null);
 
   const refreshHistory = useCallback(async () => {
@@ -207,8 +157,6 @@ export default function XbrlExport({
       const items = await listXbrlSubmissions(clientId);
       setHistory(items);
     } catch (err) {
-      // Non-blocking — the rest of the export panel should still work even if
-      // the history endpoint is unreachable.
       console.error('Failed to load XBRL submission history', err);
       toast.error(t('xbrl.history.loadFailed'));
     } finally {
@@ -220,9 +168,6 @@ export default function XbrlExport({
     refreshHistory();
   }, [refreshHistory]);
 
-  // Load persisted Entity Information on mount. When a row exists, render
-  // the form in read-only mode by default; otherwise leave it in edit mode
-  // so the user can fill it in for the first time.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -246,13 +191,10 @@ export default function XbrlExport({
           setHasSavedInfo(true);
           setEditing(false);
         } else {
-          // Nothing saved yet — keep current seeded info, stay in edit mode.
           setHasSavedInfo(false);
           setEditing(true);
         }
       } catch (err) {
-        // Non-blocking — surface a subtle error but allow editing to continue
-        // so the rest of the export tab still works.
         console.error('Failed to load XBRL entity info', err);
         toast.error(t('xbrl.entity.loadFailed'));
       } finally {
@@ -264,31 +206,21 @@ export default function XbrlExport({
     };
   }, [clientId, clientName, t]);
 
-  // Generation gate — the Financial Statements module supplies an
-  // aggregate 0–100 readiness score and we additionally require the
-  // entity-information block to be fully filled in (the 8 fields needed
-  // to populate the XBRL contexts and entity facts).
+  // The Generate XBRL button is gated on ALL 18 fields being filled.
+  // Entity-info completeness is implied by readiness.entity being 6/6 —
+  // we still additionally require the two structural fields (name + CR
+  // number) so the generated XBRL always has a valid contextRef target.
   const entityInfoComplete = useMemo(() => {
     return Boolean(
       info.reportingEntityName.trim() &&
-        info.commercialRegistrationNumber.trim() &&
-        info.fiscalYearStartDate &&
-        info.fiscalYearEndDate &&
-        info.auditFirmName.trim() &&
-        info.auditorName.trim()
+        info.commercialRegistrationNumber.trim()
     );
   }, [info]);
 
-  const canGenerate = readinessScore >= GATE_SCORE && entityInfoComplete;
+  const canGenerate = readiness.isReady && entityInfoComplete;
 
-  // Validation state — populated by handleGenerate (validation pass) and
-  // consumed by the XBRL Validation Report panel rendered above the
-  // submission history. Kept null until the user clicks Generate.
   const [validationReport, setValidationReport] =
     useState<ValidationReport | null>(null);
-  // Cached XML built during the validation pass — re-used by the
-  // download CTA inside the validation report so we don't rebuild on the
-  // second click.
   const [pendingXml, setPendingXml] = useState<string>('');
 
   const handleFieldChange = <K extends keyof XbrlEntityInfo>(
@@ -298,7 +230,6 @@ export default function XbrlExport({
     setInfo((prev) => ({ ...prev, [key]: value }));
   };
 
-  /** Persist current form values via PUT and switch back to read-only mode. */
   const handleSaveInfo = async () => {
     setSavingInfo(true);
     try {
@@ -327,9 +258,9 @@ export default function XbrlExport({
       setEditing(false);
       toast.success(t('xbrl.entity.saved'), {
         style: {
-          background: '#065f46',
+          background: COLOR_GREEN,
           color: '#ffffff',
-          border: '1px solid #059669',
+          border: `1px solid ${COLOR_GREEN}`,
         },
       });
     } catch (err) {
@@ -340,7 +271,6 @@ export default function XbrlExport({
     }
   };
 
-  /** Cancel in-progress edits and revert to the last saved snapshot. */
   const handleCancelEdit = () => {
     if (savedSnapshot) {
       setInfo(savedSnapshot);
@@ -353,9 +283,6 @@ export default function XbrlExport({
       toast.error(t('xbrl.toast.completeRequired'));
       return;
     }
-    // Phase 1 — Build the candidate XBRL instance and run the 4-layer
-    // validation pass. We do NOT persist or download anything at this
-    // stage; the user confirms in the validation report panel below.
     const xml = buildFullXbrlXml(info, fullStatementsData);
     const report = validateXbrl(xml, info, fullStatementsData);
     setPendingXml(xml);
@@ -372,8 +299,6 @@ export default function XbrlExport({
   const handleConfirmDownload = async () => {
     if (!validationReport) return;
     if (validationReport.errors.length > 0) {
-      // Errors block the download — the panel renders a "Fix N errors"
-      // CTA in this branch, so this should not normally fire.
       toast.error(t('xbrl.toast.validationErrors'));
       return;
     }
@@ -400,20 +325,20 @@ export default function XbrlExport({
         filename,
         fiscal_year_start: info.fiscalYearStartDate || null,
         fiscal_year_end: info.fiscalYearEndDate || null,
-        readiness_score: readinessScore,
+        // Log the 18-field readiness (0..18) so the history table
+        // stays consistent with the rest of the app.
+        readiness_score: readiness.filled,
         xml_content: xml,
       });
       downloadXbrlFile(filename, xml);
       await refreshHistory();
-      // Clear the report after a successful download so the panel
-      // returns to its initial state for the next attempt.
       setValidationReport(null);
       setPendingXml('');
       toast.success(t('xbrl.toast.generated'), {
         style: {
-          background: '#065f46',
+          background: COLOR_GREEN,
           color: '#ffffff',
-          border: '1px solid #059669',
+          border: `1px solid ${COLOR_GREEN}`,
         },
       });
     } catch (err) {
@@ -423,10 +348,10 @@ export default function XbrlExport({
   };
 
   const handleGoToField = (check: ValidationCheck) => {
-    // The Generate XBRL tab is the deepest tab — for non-generate
-    // targets we delegate via a CustomEvent that FinancialStatements
-    // listens to in order to switch tabs and focus the field.
     if (check.targetTab !== 'generate') {
+      if (onSwitchTab) {
+        onSwitchTab(check.targetTab);
+      }
       window.dispatchEvent(
         new CustomEvent('xbrl-go-to-field', {
           detail: { tab: check.targetTab, field: check.targetField },
@@ -448,9 +373,9 @@ export default function XbrlExport({
     downloadXbrlFile(filename, xml);
     toast.success(t('xbrl.toast.sampleDownloaded'), {
       style: {
-        background: '#065f46',
+        background: COLOR_GREEN,
         color: '#ffffff',
-        border: '1px solid #059669',
+        border: `1px solid ${COLOR_GREEN}`,
       },
     });
   };
@@ -459,7 +384,6 @@ export default function XbrlExport({
     window.open(QAYD_PORTAL_URL, '_blank', 'noopener,noreferrer');
   };
 
-  /** Re-download a previously generated submission from the history table. */
   const handleDownloadHistory = async (row: XbrlSubmission) => {
     setBusyRowId(row.id);
     try {
@@ -480,7 +404,6 @@ export default function XbrlExport({
     }
   };
 
-  /** Remove a submission from the history after a confirmation prompt. */
   const handleDeleteHistory = async (row: XbrlSubmission) => {
     const confirmed = window.confirm(t('xbrl.history.deleteConfirm'));
     if (!confirmed) return;
@@ -497,9 +420,20 @@ export default function XbrlExport({
     }
   };
 
-  // Net profit colour follows the sign — positive = green, negative = red.
   const profitColor =
-    financialSummary.income.profitForPeriod >= 0 ? '#2D7A4F' : '#8B2E2E';
+    financialSummary.income.profitForPeriod >= 0 ? COLOR_GREEN : COLOR_RED;
+
+  const readyBadgeStyles = canGenerate
+    ? {
+        backgroundColor: COLOR_GREEN_BG,
+        color: COLOR_GREEN,
+        border: `1px solid ${COLOR_GREEN_BORDER}`,
+      }
+    : {
+        backgroundColor: COLOR_BRONZE_BG,
+        color: COLOR_BRONZE,
+        border: `1px solid ${COLOR_BRONZE_BORDER}`,
+      };
 
   return (
     <div className="space-y-6">
@@ -562,49 +496,39 @@ export default function XbrlExport({
               </div>
             )}
           </div>
-          {canGenerate ? (
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
-              style={{
-                backgroundColor: '#DCFCE7',
-                color: '#166534',
-                border: '1px solid #86EFAC',
-              }}
-            >
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
+            style={readyBadgeStyles}
+          >
+            {canGenerate ? (
               <Check className="w-3.5 h-3.5" />
-              {t('xbrl.qaydReady')}
-            </span>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
-              style={{
-                backgroundColor: '#FEF3C7',
-                color: '#92400E',
-                border: '1px solid #FCD34D',
-              }}
-            >
+            ) : (
               <AlertTriangle className="w-3.5 h-3.5" />
-              {t('xbrl.qaydPending')}
+            )}
+            <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+              {readiness.filled}/{readiness.total}
             </span>
-          )}
+            {canGenerate
+              ? ` · ${t('xbrl.qaydReady')}`
+              : ` · ${t('xbrl.qaydPending')}`}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-          {/* LEFT COLUMN */}
           <XbrlField
-            label={t('xbrl.entity.name')}
+            label={`${t('xbrl.entity.name')} · ${t('xbrl.required')}`}
             value={info.reportingEntityName}
             onChange={(v) => handleFieldChange('reportingEntityName', v)}
             locked={!editing}
           />
           <XbrlField
-            label={t('xbrl.entity.auditFirm')}
+            label={`${t('xbrl.entity.auditFirm')} · ${t('xbrl.required')}`}
             value={info.auditFirmName}
             onChange={(v) => handleFieldChange('auditFirmName', v)}
             locked={!editing}
           />
           <XbrlField
-            label={t('xbrl.entity.cr')}
+            label={`${t('xbrl.entity.cr')} · ${t('xbrl.required')}`}
             value={info.commercialRegistrationNumber}
             onChange={(v) =>
               handleFieldChange('commercialRegistrationNumber', v)
@@ -612,20 +536,20 @@ export default function XbrlExport({
             locked={!editing}
           />
           <XbrlField
-            label={t('xbrl.entity.auditor')}
+            label={`${t('xbrl.entity.auditor')} · ${t('xbrl.required')}`}
             value={info.auditorName}
             onChange={(v) => handleFieldChange('auditorName', v)}
             locked={!editing}
           />
           <XbrlField
-            label={t('xbrl.entity.fiscalStart')}
+            label={`${t('xbrl.entity.fiscalStart')} · ${t('xbrl.required')}`}
             type="date"
             value={info.fiscalYearStartDate}
             onChange={(v) => handleFieldChange('fiscalYearStartDate', v)}
             locked={!editing}
           />
           <XbrlField
-            label={t('xbrl.entity.fiscalEnd')}
+            label={`${t('xbrl.entity.fiscalEnd')} · ${t('xbrl.required')}`}
             type="date"
             value={info.fiscalYearEndDate}
             onChange={(v) => handleFieldChange('fiscalYearEndDate', v)}
@@ -646,19 +570,17 @@ export default function XbrlExport({
         </div>
       </section>
 
-      {/* TOP-LEVEL STAT STRIP — driven by financialSummary so the numbers
-          match the 5 IFRS statement tabs (no longer derived from invoice
-          credit/debit totals). */}
+      {/* TOP-LEVEL STAT STRIP */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           label={t('xbrl.summary.totalRevenue')}
           value={`KWD ${formatKwd3(financialSummary.income.totalRevenue)}`}
-          color="#2D7A4F"
+          color={COLOR_GREEN}
         />
         <StatCard
           label={t('xbrl.summary.totalExpenses')}
           value={`KWD ${formatKwd3(financialSummary.income.totalExpenses)}`}
-          color="#8B2E2E"
+          color={COLOR_RED}
         />
         <StatCard
           label={t('xbrl.summary.netProfit')}
@@ -674,9 +596,7 @@ export default function XbrlExport({
         />
       </section>
 
-      {/* FINANCIAL STATEMENTS SUMMARY — read-only roll-up of the 5 IFRS
-          statement tabs. Replaces the legacy invoice-category IFRS
-          Taxonomy Mapping table and the X/10 Readiness Check. */}
+      {/* FINANCIAL STATEMENTS SUMMARY */}
       <section
         className="bg-white p-7 premium-shadow"
         style={{ border: '1px solid rgba(27,42,74,0.08)' }}
@@ -689,7 +609,6 @@ export default function XbrlExport({
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Income Statement */}
           <FsSummaryCard title={t('xbrl.fsSummary.income.title')}>
             <FsSummaryRow
               label={t('xbrl.fsSummary.income.totalRevenue')}
@@ -715,7 +634,6 @@ export default function XbrlExport({
             />
           </FsSummaryCard>
 
-          {/* Balance Sheet */}
           <FsSummaryCard title={t('xbrl.fsSummary.balance.title')}>
             <FsSummaryRow
               label={t('xbrl.fsSummary.balance.totalAssets')}
@@ -740,11 +658,11 @@ export default function XbrlExport({
                 <>
                   <CheckCircle2
                     className="w-4 h-4 flex-shrink-0"
-                    style={{ color: '#166534' }}
+                    style={{ color: COLOR_GREEN }}
                   />
                   <span
                     className="font-body text-xs font-semibold"
-                    style={{ color: '#166534' }}
+                    style={{ color: COLOR_GREEN }}
                   >
                     {t('xbrl.fsSummary.balance.balanced')}
                   </span>
@@ -753,11 +671,11 @@ export default function XbrlExport({
                 <>
                   <AlertTriangle
                     className="w-4 h-4 flex-shrink-0"
-                    style={{ color: '#92400E' }}
+                    style={{ color: COLOR_BRONZE }}
                   />
                   <span
                     className="font-body text-xs font-semibold"
-                    style={{ color: '#92400E' }}
+                    style={{ color: COLOR_BRONZE }}
                   >
                     {t('xbrl.fsSummary.balance.notBalanced')}
                   </span>
@@ -766,7 +684,6 @@ export default function XbrlExport({
             </div>
           </FsSummaryCard>
 
-          {/* Cash Flows */}
           <FsSummaryCard title={t('xbrl.fsSummary.cash.title')}>
             <FsSummaryRow
               label={t('xbrl.fsSummary.cash.operating')}
@@ -794,7 +711,6 @@ export default function XbrlExport({
             />
           </FsSummaryCard>
 
-          {/* Equity */}
           <FsSummaryCard title={t('xbrl.fsSummary.equity.title')}>
             <FsSummaryRow
               label={t('xbrl.fsSummary.equity.closing')}
@@ -804,7 +720,6 @@ export default function XbrlExport({
             />
           </FsSummaryCard>
 
-          {/* Notes */}
           <FsSummaryCard title={t('xbrl.fsSummary.notes.title')} fullWidth>
             <div className="font-body text-xs uppercase tracking-wider text-navy/60 mb-1">
               {t('xbrl.fsSummary.notes.basis')}
@@ -817,35 +732,35 @@ export default function XbrlExport({
           </FsSummaryCard>
         </div>
 
-        {/* Readiness banner — shows the aggregate score from the Financial
-            Statements module so the gate behind the Generate button is
-            transparent to the accountant. */}
+        {/* Readiness banner — 18-field breakdown, no /100 anywhere. */}
         <div
           className="mt-5 p-4 rounded-sm flex items-start gap-3"
           style={{
-            backgroundColor: canGenerate ? '#DCFCE7' : '#FEF3C7',
-            border: `1px solid ${canGenerate ? '#86EFAC' : '#FCD34D'}`,
+            backgroundColor: canGenerate ? COLOR_GREEN_BG : COLOR_BRONZE_BG,
+            border: `1px solid ${
+              canGenerate ? COLOR_GREEN_BORDER : COLOR_BRONZE_BORDER
+            }`,
           }}
         >
           {canGenerate ? (
             <CheckCircle2
               className="w-5 h-5 flex-shrink-0 mt-0.5"
-              style={{ color: '#166534' }}
+              style={{ color: COLOR_GREEN }}
             />
           ) : (
             <AlertTriangle
               className="w-5 h-5 flex-shrink-0 mt-0.5"
-              style={{ color: '#92400E' }}
+              style={{ color: COLOR_BRONZE }}
             />
           )}
           <div className="flex-1">
             <div
               className="font-body text-sm font-semibold"
-              style={{ color: canGenerate ? '#166534' : '#92400E' }}
+              style={{ color: canGenerate ? COLOR_GREEN : COLOR_BRONZE }}
             >
               {t('xbrl.readiness.label')}{' '}
               <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
-                {readinessScore}/{MAX_SCORE}
+                {readiness.filled}/{readiness.total}
               </span>
               {!entityInfoComplete && (
                 <span className="ms-2 font-normal">
@@ -855,7 +770,7 @@ export default function XbrlExport({
             </div>
             <p
               className="font-body text-xs mt-1"
-              style={{ color: canGenerate ? '#166534' : '#92400E' }}
+              style={{ color: canGenerate ? COLOR_GREEN : COLOR_BRONZE }}
             >
               {canGenerate
                 ? t('xbrl.readiness.ready')
@@ -909,15 +824,12 @@ export default function XbrlExport({
         </button>
       </section>
 
-      {/* VALIDATION REPORT — appears only after the user clicks Generate */}
       {validationReport && (
         <XbrlValidationReportPanel
           report={validationReport}
           onGoToField={handleGoToField}
           onPrimaryAction={handleConfirmDownload}
           onReviewWarnings={() => {
-            // Scroll the panel into view so warnings are visible. The
-            // panel's Warnings section is open by default.
             const panel = document.querySelector(
               '[data-testid="xbrl-validation-report"]'
             );
@@ -999,11 +911,17 @@ export default function XbrlExport({
                     ? new Date(row.generated_at).toLocaleString()
                     : t('xbrl.history.periodMissing');
                   const busy = busyRowId === row.id;
-                  // Older rows may have been logged when readiness was a
-                  // 0–10 figure. We display the score as `<n>/100` either
-                  // way; legacy 0–10 values still render as `7/100` etc.,
-                  // which the user can interpret correctly.
-                  const score = row.readiness_score;
+                  // Historical rows may have been logged with a 0-100
+                  // score under the old system. Normalize any value above
+                  // 18 as "18-scale unknown" and render `— / 18` so the
+                  // history stays consistent with the 18-field system.
+                  const rawScore = row.readiness_score;
+                  const scoreLabel =
+                    typeof rawScore === 'number' &&
+                    rawScore >= 0 &&
+                    rawScore <= REQUIRED_TOTALS.total
+                      ? `${rawScore}/${REQUIRED_TOTALS.total}`
+                      : `—/${REQUIRED_TOTALS.total}`;
                   return (
                     <tr
                       key={row.id}
@@ -1032,7 +950,7 @@ export default function XbrlExport({
                         dir="ltr"
                         style={{ unicodeBidi: 'isolate' }}
                       >
-                        {score}/{MAX_SCORE}
+                        {scoreLabel}
                       </td>
                       <td
                         className="px-4 py-3 font-body text-gray-700"
@@ -1065,8 +983,8 @@ export default function XbrlExport({
                             className="inline-flex items-center justify-center p-1.5 rounded-sm transition-all hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
                             style={{
                               backgroundColor: 'transparent',
-                              color: '#B91C1C',
-                              border: '1px solid rgba(185, 28, 28, 0.5)',
+                              color: COLOR_RED,
+                              border: `1px solid ${COLOR_RED}80`,
                             }}
                             title={t('xbrl.history.col.delete')}
                             aria-label={t('xbrl.history.col.delete')}
@@ -1084,7 +1002,6 @@ export default function XbrlExport({
         )}
       </section>
 
-      {/* HOW TO SUBMIT — collapsible */}
       <section
         className="bg-white premium-shadow"
         style={{ border: '1px solid rgba(27,42,74,0.08)' }}
@@ -1132,8 +1049,6 @@ export default function XbrlExport({
   );
 }
 
-// ---------------------------------------------------------------------------
-// Small primitives
 // ---------------------------------------------------------------------------
 
 function XbrlField({
@@ -1205,11 +1120,6 @@ function StatCard({
   );
 }
 
-/**
- * Two-column summary card used inside the Financial Statements Summary
- * section. Renders a gold section header on top of a list of label/value
- * rows fed by FsSummaryRow.
- */
 function FsSummaryCard({
   title,
   children,
@@ -1235,7 +1145,6 @@ function FsSummaryCard({
   );
 }
 
-/** Single label/value row inside an FsSummaryCard. */
 function FsSummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
@@ -1251,7 +1160,6 @@ function FsSummaryRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Trim a string to `max` characters, appending an ellipsis when cut. */
 function truncate(s: string, max: number): string {
   const trimmed = (s || '').trim();
   if (trimmed.length <= max) return trimmed;

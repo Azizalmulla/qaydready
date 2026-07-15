@@ -212,7 +212,7 @@ const EN: Dict = {
   // ===================================================================
   'dashboard.title': 'Dashboard',
   'dashboard.subtitle': 'Organize your client files and prepare Qayd filings',
-  'dashboard.uploadInvoice': 'Upload Trial Balance',
+  'dashboard.uploadInvoice': 'Import Financial Data',
   'clientDetail.backToDashboard': 'Back to Dashboard',
   'clientDetail.dropTitle': 'Drag & drop invoices for {clientName}',
   'clientDetail.dropTitleFallback': 'Drag & drop invoices for this client',
@@ -298,10 +298,12 @@ const EN: Dict = {
   'newClient.notesPlaceholder': 'Short description or reference',
   'newClient.create': 'Create Client File',
   'newClient.creating': 'Creating\u2026',
-  'usage.monthlyUsage': 'MONTHLY USAGE',
-  'usage.premium': 'Premium',
-  'usage.invoicesThisMonth': 'invoices this month',
-  'usage.used': 'used',
+  'usage.clientFileAllowance': 'Client File Allowance',
+  'usage.annualPlan': 'Annual plan',
+  'usage.clientFiles': 'client files',
+  'usage.remaining': 'client files remaining',
+  'usage.atLimit':
+    'You have used all client files in your plan. Contact support to add more.',
   'net.positive': 'positive',
   'net.negative': 'negative',
   'net.zero': 'zero',
@@ -516,7 +518,7 @@ const EN: Dict = {
 
   // ── Dashboard visual rebuild (Aug 2026) ─────────────────────────────────
   'dashboard.newClientFile': 'New Client File',
-  'dashboard.uploadTrialBalance': 'Upload Trial Balance',
+  'dashboard.uploadTrialBalance': 'Import Financial Data',
   'dashboard.summary.totalClients': 'Total Client Files',
   'dashboard.summary.qaydReady': 'Qayd Ready',
   'dashboard.summary.qaydPending': 'Qayd Pending',
@@ -580,7 +582,7 @@ const EN: Dict = {
   'demo.tabs.accountant': 'Accountant View',
   'demo.tabs.firmAdmin': 'Firm Admin View',
   'demo.actions.refresh': 'Refresh',
-  'demo.actions.uploadTb': 'Upload Trial Balance',
+  'demo.actions.uploadTb': 'Import Financial Data',
   'demo.card.fye': 'Fiscal year end',
   'demo.card.fields': 'required fields',
   'demo.card.entity': 'Entity',
@@ -616,7 +618,7 @@ const EN: Dict = {
   'demo.entity.fyEnd': 'Fiscal Year End',
 
   // Trial balance importer (Income Statement tab)
-  'demo.tb.title': 'Upload Trial Balance',
+  'demo.tb.title': 'Import Financial Data',
   'demo.tb.subtitle': 'Drop an .xlsx or .csv trial balance to auto-populate the income statement fields.',
   'demo.tb.button': 'Choose File',
 
@@ -756,6 +758,11 @@ const EN: Dict = {
     'Tags follow the IFRS 2024 taxonomy as recognised by the Kuwait Ministry of Commerce & Industry (MOCI).',
   'xbrl.qaydReady': 'Qayd Ready',
   'xbrl.qaydPending': 'Qayd Pending',
+  'xbrl.required': 'Required',
+  'fs.readiness.heading': 'Filing Readiness',
+  'fs.readiness.subheading':
+    'Required XBRL fields across Entity Info + 4 IFRS statements',
+  'fs.readiness.fields': 'required',
   'xbrl.tabs.ariaLabel': 'Client file sections',
   'xbrl.toast.completeRequired':
     'Complete all required fields before generating.',
@@ -1215,10 +1222,12 @@ const AR: Dict = {
   'firm.saving': 'جارٍ الحفظ…',
   'firm.continue': 'المتابعة إلى لوحة التحكم',
   'newClient.nameRequired': 'اسم العميل مطلوب',
-  'usage.monthlyUsage': 'الاستخدام الشهري',
-  'usage.premium': 'مميز',
-  'usage.invoicesThisMonth': 'فاتورة هذا الشهر',
-  'usage.used': 'مستخدم',
+  'usage.clientFileAllowance': 'مخصصات ملفات العملاء',
+  'usage.annualPlan': 'الخطة السنوية',
+  'usage.clientFiles': 'ملفات العملاء',
+  'usage.remaining': 'ملف عميل متبقٍ',
+  'usage.atLimit':
+    'لقد استخدمت جميع ملفات العملاء المتاحة في خطتك. تواصل مع الدعم لإضافة المزيد.',
   'net.positive': 'موجب',
   'net.negative': 'سالب',
   'net.zero': 'صفر',
@@ -1436,7 +1445,7 @@ const AR: Dict = {
 
   // ── Dashboard visual rebuild (Aug 2026) — Arabic ────────────────────────
   'dashboard.newClientFile': 'ملف عميل جديد',
-  'dashboard.uploadTrialBalance': 'رفع ميزان المراجعة',
+  'dashboard.uploadTrialBalance': 'استيراد البيانات المالية',
   'dashboard.summary.totalClients': 'إجمالي ملفات العملاء',
   'dashboard.summary.qaydReady': 'جاهز لقيد',
   'dashboard.summary.qaydPending': 'قيد الانتظار',
@@ -1497,7 +1506,7 @@ const AR: Dict = {
   'demo.tabs.accountant': 'عرض المحاسب',
   'demo.tabs.firmAdmin': 'عرض مدير المكتب',
   'demo.actions.refresh': 'تحديث',
-  'demo.actions.uploadTb': 'رفع ميزان المراجعة',
+  'demo.actions.uploadTb': 'استيراد البيانات المالية',
   'demo.card.fye': 'نهاية السنة المالية',
   'demo.card.fields': 'حقول مطلوبة',
   'demo.card.entity': 'الكيان',

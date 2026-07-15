@@ -158,9 +158,11 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Monthly usage */}
+        {/* Client file allowance — replaces the old monthly usage card.
+            Uses the number of client files vs. the firm's annual
+            allowance. No invoice / monthly / Premium language. */}
         <div className="mb-6">
-          <UsageCard refreshKey={refreshKey} />
+          <UsageCard refreshKey={refreshKey} used={rows.length} />
         </div>
 
         {/* Summary tiles */}

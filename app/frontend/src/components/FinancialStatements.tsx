@@ -28,7 +28,6 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Progress } from '@/components/ui/progress';
 import XbrlExport from '@/components/XbrlExport';
 import StatementExtractUpload, {
   ConfidenceDot,
@@ -39,10 +38,10 @@ import {
   saveFinancialStatements,
   type FinStatementMap,
   type ExtractResponse,
-  type StatementSlug,
 } from '@/lib/financialStatementsApi';
 import { getXbrlEntityInfo } from '@/lib/xbrlEntityInfoApi';
 import { useI18n } from '@/contexts/I18nContext';
+import { computeReadiness } from '@/lib/clientReadiness';
 
 export type FinancialStatementsSubTab =
   | 'income'
@@ -401,12 +400,6 @@ const num = (m: FinStatementMap, k: string): number => {
 
 const sumKeys = (m: FinStatementMap, keys: string[]): number =>
   keys.reduce((acc, k) => acc + num(m, k), 0);
-
-const filledCount = (m: FinStatementMap, keys: string[]): number =>
-  keys.filter((k) => {
-    const v = m[k];
-    return v !== undefined && v !== null && v !== '' && Number(v) !== 0;
-  }).length;
 
 // Per-field confidence map (0–100) populated by the AI extractor.
 type ConfidenceMap = Record<string, number>;
@@ -815,47 +808,33 @@ export default function FinancialStatements({
     equityClosing('retained_earnings') +
     equityClosing('other_reserves');
 
-  // ---------------- Readiness scoring ----------------
-  const incomeKeys = [
-    ...INCOME_REVENUE,
-    ...INCOME_EXPENSES,
-  ].map((i) => i.key);
-  const balanceKeys = [
-    ...BS_NON_CURRENT_ASSETS,
-    ...BS_CURRENT_ASSETS,
-    ...BS_NON_CURRENT_LIAB,
-    ...BS_CURRENT_LIAB,
-    ...BS_EQUITY,
-  ].map((i) => i.key);
-  const cashKeys = [
-    ...CF_OPERATING,
-    ...CF_INVESTING,
-    ...CF_FINANCING,
-    ...CF_CASH,
-  ].map((i) => i.key);
-  const equityKeys = eqColumns.flatMap((c) => [
-    `opening_${c.key}`,
-    `dividends_${c.key}`,
-    `issuances_${c.key}`,
-  ]);
-  const incomeFilled = Math.min(filledCount(income, incomeKeys), 10);
-  const balanceFilled = Math.min(filledCount(balance, balanceKeys), 20);
-  const cashFilled = Math.min(filledCount(cashflows, cashKeys), 12);
-  const equityFilled = Math.min(filledCount(equity, equityKeys), 8);
-  const notesFilled = Math.min(
-    NOTES_FIELDS.filter((f) => {
-      const v = notesData[f.key];
-      return typeof v === 'string' && v.trim().length > 0;
-    }).length,
-    6
+  // ---------------- 18-field readiness ----------------
+  // Single source of truth for filing readiness. Computed from the same
+  // helper used by the dashboard so header, dashboard card, and Generate
+  // XBRL tab always agree. There is NO /100 score anywhere.
+  const [entityInfoForReadiness, setEntityInfoForReadiness] =
+    useState<Awaited<ReturnType<typeof getXbrlEntityInfo>>>(null);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const entity = await getXbrlEntityInfo(clientId).catch(() => null);
+      if (!cancelled) setEntityInfoForReadiness(entity);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [clientId, saving]);
+
+  const readiness = useMemo(
+    () =>
+      computeReadiness(entityInfoForReadiness, {
+        income,
+        balance,
+        cashflows,
+        notes: notesData,
+      }),
+    [entityInfoForReadiness, income, balance, cashflows, notesData]
   );
-  const readinessScore = useMemo(() => {
-    const weights = [10, 20, 12, 8, 6];
-    const filled = [incomeFilled, balanceFilled, cashFilled, equityFilled, notesFilled];
-    const totalWeight = weights.reduce((a, b) => a + b, 0);
-    const weightedFilled = weights.reduce((a, w, i) => a + (filled[i] / w) * w, 0);
-    return Math.round((weightedFilled / totalWeight) * 100);
-  }, [incomeFilled, balanceFilled, cashFilled, equityFilled, notesFilled]);
 
   // ---------------- Save handlers ----------------
   const persist = async (
@@ -965,21 +944,39 @@ export default function FinancialStatements({
             {incomeConflicts.map((c) => (
               <div
                 key={c.key}
-                className="mb-4 flex items-start gap-3 px-4 py-3 bg-amber-50 border-l-4 border-amber-500"
+                className="mb-4 flex items-start gap-3 px-4 py-3"
+                style={{
+                  backgroundColor: '#F5EEDC',
+                  borderLeft: '4px solid #B08D3F',
+                }}
               >
-                <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle
+                  className="w-5 h-5 flex-shrink-0 mt-0.5"
+                  style={{ color: '#B08D3F' }}
+                />
                 <div className="flex-1">
-                  <div className="font-body text-sm text-amber-900 font-semibold">
+                  <div
+                    className="font-body text-sm font-semibold"
+                    style={{ color: '#8A6B2E' }}
+                  >
                     {t(
                       'fsExtract.conflictTitle',
                       'Extracted value differs from invoice data — which should be used?'
                     )}
                   </div>
-                  <div className="font-body text-xs text-amber-800 mt-1">
-                    <strong>{conflictLabel(c.key)}</strong> · {t('fsExtract.invoice', 'Invoice')}:{' '}
-                    <span className="font-mono">KWD {fmtKwd(c.invoiceValue)}</span>{' '}
+                  <div
+                    className="font-body text-xs mt-1"
+                    style={{ color: '#8A6B2E' }}
+                  >
+                    <strong>{conflictLabel(c.key)}</strong> ·{' '}
+                    {t('fsExtract.invoice', 'Invoice')}:{' '}
+                    <span className="font-mono">
+                      KWD {fmtKwd(c.invoiceValue)}
+                    </span>{' '}
                     · {t('fsExtract.extracted', 'Extracted')}:{' '}
-                    <span className="font-mono">KWD {fmtKwd(c.extractedValue)}</span>
+                    <span className="font-mono">
+                      KWD {fmtKwd(c.extractedValue)}
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-2 mt-2">
                     <Button
@@ -987,7 +984,8 @@ export default function FinancialStatements({
                       size="sm"
                       variant="outline"
                       onClick={() => resolveIncomeConflict(c, 'invoice')}
-                      className="bg-white border-amber-400 text-amber-900 hover:bg-amber-100 font-body font-semibold"
+                      className="bg-white font-body font-semibold hover:opacity-90"
+                      style={{ borderColor: '#E1CDA0', color: '#8A6B2E' }}
                     >
                       {t('fsExtract.keepInvoice', 'Keep Invoice Data')}
                     </Button>
@@ -1003,7 +1001,7 @@ export default function FinancialStatements({
                 </div>
               </div>
             ))}
-
+            {/* END conflict prompts */}
             <SectionHeading>{t('fs.section.revenue', 'Revenue')}</SectionHeading>
             {INCOME_REVENUE.map((item) => (
               <NumInput
@@ -1056,7 +1054,7 @@ export default function FinancialStatements({
               value={totalComprehensiveIncome}
               bold
             />
-
+            {/* --- MARKER_INCOME_END --- */}
             <div className="flex justify-end mt-6">
               <Button
                 onClick={() =>
@@ -1580,28 +1578,51 @@ export default function FinancialStatements({
               )}
             />
 
-            {/* Readiness summary — 5 progress bars + overall score */}
+            {/* Readiness summary — 18 required XBRL fields.
+                One system, no /100. Same numbers appear on the dashboard
+                card, the client-file header, and here. */}
             <div className="bg-light-grey p-4 sm:p-6 mb-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
                 <div>
                   <div className="font-heading font-bold text-navy text-lg">
-                    Readiness Summary
+                    {t('fs.readiness.heading', 'Filing Readiness')}
                   </div>
                   <div className="font-body text-xs text-gray-500">
-                    Completion across the 5 IFRS statements
+                    {t(
+                      'fs.readiness.subheading',
+                      'Required XBRL fields across Entity Info + 4 IFRS statements'
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="text-3xl font-heading font-bold text-gold">
-                    {readinessScore}/100
+                  <div
+                    className="text-3xl font-heading font-bold text-navy"
+                    dir="ltr"
+                    style={{ unicodeBidi: 'isolate' }}
+                  >
+                    {readiness.filled}/{readiness.total}
                   </div>
-                  {readinessScore >= 80 ? (
-                    <span className="px-3 py-1 bg-green-100 text-green-800 font-body text-xs font-bold uppercase tracking-wider border border-green-300">
-                      QAYD READY
+                  {readiness.isReady ? (
+                    <span
+                      className="px-3 py-1 font-body text-xs font-bold uppercase tracking-wider border"
+                      style={{
+                        backgroundColor: '#E6F1EA',
+                        color: '#2E6B4F',
+                        borderColor: '#B7D6C3',
+                      }}
+                    >
+                      {t('readiness.qaydReady', 'Qayd Ready')}
                     </span>
                   ) : (
-                    <span className="px-3 py-1 bg-amber-100 text-amber-800 font-body text-xs font-bold uppercase tracking-wider border border-amber-300">
-                      QAYD PENDING
+                    <span
+                      className="px-3 py-1 font-body text-xs font-bold uppercase tracking-wider border"
+                      style={{
+                        backgroundColor: '#F5EEDC',
+                        color: '#B08D3F',
+                        borderColor: '#E1CDA0',
+                      }}
+                    >
+                      {t('readiness.qaydPending', 'Qayd Pending')}
                     </span>
                   )}
                 </div>
@@ -1609,33 +1630,68 @@ export default function FinancialStatements({
 
               <div className="space-y-3">
                 {[
-                  { label: 'Income Statement', filled: incomeFilled, total: 10 },
-                  { label: 'Balance Sheet', filled: balanceFilled, total: 20 },
-                  { label: 'Cash Flows', filled: cashFilled, total: 12 },
-                  { label: 'Equity', filled: equityFilled, total: 8 },
-                  { label: 'Notes', filled: notesFilled, total: 6 },
-                ].map((row) => (
-                  <div key={row.label}>
-                    <div className="flex items-center justify-between text-sm font-body mb-1">
-                      <span className="text-navy font-semibold">{row.label}</span>
-                      <span className="text-navy/60 font-mono">
-                        {row.filled}/{row.total} fields complete
-                      </span>
+                  {
+                    label: t('readiness.groupEntity', 'Entity'),
+                    filled: readiness.entity.filled,
+                    total: readiness.entity.total,
+                  },
+                  {
+                    label: t('readiness.groupIncome', 'Income'),
+                    filled: readiness.income.filled,
+                    total: readiness.income.total,
+                  },
+                  {
+                    label: t('readiness.groupBalance', 'Balance'),
+                    filled: readiness.balance.filled,
+                    total: readiness.balance.total,
+                  },
+                  {
+                    label: t('readiness.groupCash', 'Cash'),
+                    filled: readiness.cash.filled,
+                    total: readiness.cash.total,
+                  },
+                  {
+                    label: t('readiness.groupNotes', 'Notes'),
+                    filled: readiness.notes.filled,
+                    total: readiness.notes.total,
+                  },
+                ].map((row) => {
+                  const complete = row.filled === row.total;
+                  return (
+                    <div key={row.label}>
+                      <div className="flex items-center justify-between text-sm font-body mb-1">
+                        <span className="text-navy font-semibold">
+                          {row.label}
+                        </span>
+                        <span
+                          className="font-mono"
+                          style={{
+                            color: complete ? '#2E6B4F' : '#6B7280',
+                          }}
+                        >
+                          {row.filled}/{row.total}{' '}
+                          {t('fs.readiness.fields', 'required')}
+                        </span>
+                      </div>
+                      <div className="h-2 bg-navy/10 rounded-full overflow-hidden">
+                        <div
+                          className="h-full transition-all duration-500 rounded-full"
+                          style={{
+                            width: `${(row.filled / row.total) * 100}%`,
+                            backgroundColor: complete ? '#2E6B4F' : '#C9A84C',
+                          }}
+                        />
+                      </div>
                     </div>
-                    <Progress
-                      value={(row.filled / row.total) * 100}
-                      className="h-2 bg-navy/10"
-                    />
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <XbrlExport
               clientId={clientId}
               clientName={clientName}
-              invoices={invoices}
-              totals={totals}
+              readiness={readiness}
               financialSummary={{
                 income: {
                   totalRevenue:
